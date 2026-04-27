@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📺 TV Analógica · Súper Fácil · EPN</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Fredoka+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --panel2: #21262d;
+  --cyan: #58d8f5;
+  --yellow: #f9c74f;
+  --green: #43d17a;
+  --red: #f94144;
+  --purple: #c77dff;
+  --orange: #f8961e;
+  --white: #e6edf3;
+  --gray: #8b949e;
+  --border: rgba(88,216,245,0.15);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; overflow:hidden; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+}
+
+/* subtle grain */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(0deg,transparent,transparent 4px,rgba(0,0,0,0.06) 4px,rgba(0,0,0,0.06) 5px);
+  pointer-events: none; z-index:9000;
+}
+
+/* TOP BAR */
+.topbar {
+  position: fixed; top:0; left:0; right:0; height:48px; z-index:500;
+  background: rgba(13,17,23,0.97);
+  border-bottom: 2px solid var(--cyan);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px;
+}
+.tb-title { font-family:'Fredoka One',cursive; font-size:16px; color:var(--cyan); letter-spacing:1px; }
+.tb-slide { font-family:'Space Mono',monospace; font-size:14px; color:var(--yellow); font-weight:700; }
+.tb-hint { font-size:11px; color:var(--gray); font-family:'Space Mono',monospace; }
+
+/* BOTTOM BAR */
+.botbar {
+  position: fixed; bottom:0; left:0; right:0; height:52px; z-index:500;
+  background: rgba(13,17,23,0.97);
+  border-top: 1px solid rgba(88,216,245,0.2);
+  display: flex; align-items: center; padding: 0 24px; gap: 16px;
+}
+.nbtn {
+  font-family: 'Fredoka One', cursive;
+  font-size: 16px; letter-spacing:1px;
+  background: transparent; border: 2px solid var(--cyan);
+  color: var(--cyan); padding: 6px 24px; cursor: pointer;
+  border-radius: 8px; transition: all 0.15s;
+}
+.nbtn:hover { background: var(--cyan); color: var(--bg); }
+.nbtn:disabled { opacity: 0.15; pointer-events: none; }
+.pbar { flex:1; height: 6px; background: rgba(88,216,245,0.1); border-radius:3px; overflow:hidden; }
+.pfill { height:100%; background: linear-gradient(90deg,var(--cyan),var(--purple)); transition:width 0.4s; border-radius:3px; }
+
+/* SLIDES */
+.deck { position:relative; width:100vw; height:100vh; }
+.slide {
+  position: absolute; inset:0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 60px 40px 60px;
+  opacity: 0; pointer-events:none; transition: opacity 0.4s;
+  overflow: hidden;
+}
+.slide.on { opacity:1; pointer-events:all; }
+
+/* ── TYPO ── */
+.tag { font-family:'Space Mono',monospace; font-size:11px; color:var(--cyan); letter-spacing:4px; opacity:0.6; margin-bottom:6px; text-align:center; text-transform:uppercase; }
+.title { font-family:'Fredoka One',cursive; font-size: clamp(24px,3.5vw,52px); text-align:center; line-height:1.1; margin-bottom:10px; }
+.sub { font-size: clamp(14px,1.5vw,18px); color:var(--gray); text-align:center; margin-bottom:22px; line-height:1.6; max-width:800px; font-weight:600; }
+.c { color:var(--cyan); }
+.y { color:var(--yellow); }
+.g { color:var(--green); }
+.r { color:var(--red); }
+.p { color:var(--purple); }
+.o { color:var(--orange); }
+
+/* ── LAYOUT ── */
+.row { display:flex; gap:18px; width:100%; max-width:1100px; flex-wrap:wrap; justify-content:center; align-items:flex-start; }
+.col { flex:1; min-width:260px; max-width:520px; }
+.mw900 { max-width:900px; width:100%; }
+.mw1100 { max-width:1100px; width:100%; }
+
+/* ── BIG CONCEPT BOXES ── */
+.bigbox {
+  border-radius:16px; padding:28px 32px; text-align:center;
+  border: 2px solid; position:relative; overflow:hidden;
+}
+.bigbox-icon { font-size:48px; margin-bottom:12px; display:block; }
+.bigbox-title { font-family:'Fredoka One',cursive; font-size:clamp(18px,2vw,28px); margin-bottom:8px; }
+.bigbox-text { font-size:clamp(13px,1.3vw,16px); line-height:1.7; color:var(--gray); font-weight:600; }
+.bigbox-text strong { color:var(--white); }
+.bigbox.cyan { border-color:rgba(88,216,245,0.4); background:rgba(88,216,245,0.06); }
+.bigbox.cyan .bigbox-title { color:var(--cyan); }
+.bigbox.yellow { border-color:rgba(249,199,79,0.4); background:rgba(249,199,79,0.06); }
+.bigbox.yellow .bigbox-title { color:var(--yellow); }
+.bigbox.green { border-color:rgba(67,209,122,0.4); background:rgba(67,209,122,0.06); }
+.bigbox.green .bigbox-title { color:var(--green); }
+.bigbox.red { border-color:rgba(249,65,68,0.4); background:rgba(249,65,68,0.06); }
+.bigbox.red .bigbox-title { color:var(--red); }
+.bigbox.purple { border-color:rgba(199,125,255,0.4); background:rgba(199,125,255,0.06); }
+.bigbox.purple .bigbox-title { color:var(--purple); }
+
+/* ── PANEL ── */
+.panel {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px 24px;
+}
+.panel-title {
+  font-family:'Fredoka One',cursive; font-size:18px;
+  color:var(--cyan); margin-bottom:14px;
+  border-bottom: 1px solid rgba(88,216,245,0.15); padding-bottom:8px;
+}
+.panel-title.y { color:var(--yellow); border-color:rgba(249,199,79,0.15); }
+.panel-title.g { color:var(--green); border-color:rgba(67,209,122,0.15); }
+.panel-title.r { color:var(--red); }
+.panel-title.p { color:var(--purple); }
+
+/* ── SIMPLE LIST ── */
+ul.sl { list-style:none; display:flex; flex-direction:column; gap:10px; }
+ul.sl li { font-size:clamp(13px,1.3vw,15px); color:var(--gray); padding-left:22px; position:relative; line-height:1.65; font-weight:600; }
+ul.sl li::before { content:'▶'; position:absolute; left:0; color:var(--cyan); font-size:9px; top:4px; }
+ul.sl li strong { color:var(--white); }
+ul.sl.y li::before { color:var(--yellow); }
+ul.sl.g li::before { color:var(--green); }
+ul.sl.r li::before { color:var(--red); }
+ul.sl.p li::before { color:var(--purple); }
+
+/* ── HIGHLIGHT BOX ── */
+.hbox {
+  border-left: 4px solid var(--cyan); background: rgba(88,216,245,0.06);
+  border-radius: 0 8px 8px 0; padding: 14px 18px;
+  margin: 10px 0; font-size:clamp(13px,1.3vw,15px); line-height:1.7;
+  color:var(--gray); font-weight:600;
+}
+.hbox strong { color:var(--white); }
+.hbox.y { border-color:var(--yellow); background:rgba(249,199,79,0.06); }
+.hbox.g { border-color:var(--green); background:rgba(67,209,122,0.06); }
+.hbox.r { border-color:var(--red); background:rgba(249,65,68,0.06); }
+.hbox.p { border-color:var(--purple); background:rgba(199,125,255,0.06); }
+
+/* ── ANALOGY CHIP ── */
+.analogy {
+  background: rgba(249,199,79,0.08); border: 2px dashed rgba(249,199,79,0.4);
+  border-radius: 12px; padding: 16px 20px;
+  font-size:clamp(13px,1.4vw,16px); line-height:1.7; color:var(--gray); font-weight:600;
+  margin: 10px 0;
+}
+.analogy::before { content:'💡 Piénsalo así: '; color:var(--yellow); font-weight:800; }
+.analogy strong { color:var(--white); }
+
+/* ── KEY POINT ── */
+.keypoint {
+  background: linear-gradient(135deg, rgba(88,216,245,0.1), rgba(199,125,255,0.1));
+  border: 2px solid rgba(88,216,245,0.3);
+  border-radius: 16px; padding: 20px 28px; text-align:center;
+  font-family:'Fredoka One',cursive; font-size:clamp(16px,2vw,24px);
+  color:var(--white); margin: 12px 0;
+}
+
+/* ── CANVAS ── */
+.canvas-wrap { display:flex; flex-direction:column; align-items:center; }
+canvas.demo { display:block; border-radius:8px; max-width:100%; }
+.canvas-caption { font-family:'Space Mono',monospace; font-size:10px; color:var(--gray); text-align:center; margin-top:6px; letter-spacing:1px; }
+
+/* ── BUTTON ── */
+.btn {
+  font-family:'Fredoka One',cursive; font-size:16px; letter-spacing:1px;
+  background: transparent; border: 2px solid; padding: 8px 22px;
+  cursor: pointer; transition: all 0.15s; border-radius: 8px;
+}
+.btn-c { color:var(--cyan); border-color:var(--cyan); }
+.btn-c:hover { background:var(--cyan); color:#000; }
+.btn-y { color:var(--yellow); border-color:var(--yellow); }
+.btn-y:hover { background:var(--yellow); color:#000; }
+.btn-g { color:var(--green); border-color:var(--green); }
+.btn-g:hover { background:var(--green); color:#000; }
+.btn-r { color:var(--red); border-color:var(--red); }
+.btn-r:hover { background:var(--red); color:#fff; }
+.btn-p { color:var(--purple); border-color:var(--purple); }
+.btn-p:hover { background:var(--purple); color:#fff; }
+
+/* ── SLIDER WRAP ── */
+.slider-wrap { display:flex; flex-direction:column; gap:4px; margin: 6px 0; }
+.slider-label { font-family:'Space Mono',monospace; font-size:11px; color:var(--gray); letter-spacing:1px; }
+input[type=range] {
+  -webkit-appearance:none; appearance:none;
+  width:100%; height:6px; background:rgba(255,255,255,0.1);
+  border-radius:3px; cursor:pointer; outline:none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance:none; width:18px; height:18px;
+  background:var(--cyan); border-radius:50%; border:2px solid var(--bg);
+  box-shadow: 0 0 8px var(--cyan);
+}
+input[type=range].y::-webkit-slider-thumb { background:var(--yellow); box-shadow:0 0 8px var(--yellow); }
+input[type=range].g::-webkit-slider-thumb { background:var(--green); box-shadow:0 0 8px var(--green); }
+
+/* ── TABLE ── */
+.dtable { width:100%; border-collapse:collapse; font-size:clamp(11px,1.1vw,13px); }
+.dtable th { background:rgba(88,216,245,0.1); color:var(--cyan); font-family:'Fredoka One',cursive; font-size:13px; letter-spacing:1px; padding:9px 12px; text-align:left; border-bottom:1px solid rgba(88,216,245,0.2); }
+.dtable td { padding:8px 12px; border-bottom:1px solid rgba(88,216,245,0.06); color:var(--gray); font-weight:600; }
+.dtable tr:hover td { background:rgba(88,216,245,0.04); color:var(--white); }
+.dtable td strong { color:var(--white); }
+
+/* ── CARDS ── */
+.cards { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; width:100%; }
+.card {
+  background:var(--panel); border:2px solid var(--border);
+  border-radius:12px; padding:18px; flex:1; min-width:180px; max-width:260px;
+  transition:transform 0.2s; cursor:default;
+}
+.card:hover { transform:translateY(-4px); }
+.card-icon { font-size:32px; margin-bottom:8px; }
+.card-title { font-family:'Fredoka One',cursive; font-size:16px; color:var(--cyan); margin-bottom:6px; }
+.card-title.y { color:var(--yellow); }
+.card-title.g { color:var(--green); }
+.card-title.r { color:var(--red); }
+.card-title.p { color:var(--purple); }
+.card-txt { font-size:13px; color:var(--gray); line-height:1.65; font-weight:600; }
+
+/* ── QUIZ ── */
+.quiz-wrap { width:100%; max-width:820px; }
+.qtxt { font-size:clamp(14px,1.5vw,17px); color:var(--white); margin-bottom:18px; border-left:4px solid var(--cyan); padding-left:16px; line-height:1.6; font-weight:700; }
+.qopts { display:flex; flex-direction:column; gap:10px; }
+.qopt { background:var(--panel); border:2px solid var(--border); padding:13px 18px; border-radius:10px; cursor:pointer; font-size:clamp(13px,1.3vw,15px); transition:all 0.2s; display:flex; align-items:center; gap:12px; font-weight:600; }
+.qopt:hover { border-color:var(--cyan); background:rgba(88,216,245,0.08); }
+.qopt.ok { border-color:var(--green); background:rgba(67,209,122,0.1); color:var(--green); }
+.qopt.fail { border-color:var(--red); background:rgba(249,65,68,0.08); color:var(--red); }
+.qopt.lock { cursor:not-allowed; opacity:0.5; }
+.qltr { font-family:'Fredoka One',cursive; font-size:16px; width:30px; height:30px; border:2px solid currentColor; display:flex; align-items:center; justify-content:center; flex-shrink:0; border-radius:6px; }
+.qfb { margin-top:14px; padding:14px 18px; border-radius:10px; font-size:clamp(12px,1.2vw,14px); line-height:1.7; display:none; font-weight:600; }
+.qfb.show { display:block; }
+.qfb.ok { background:rgba(67,209,122,0.1); border:2px solid var(--green); color:#7fffa0; }
+.qfb.fail { background:rgba(249,65,68,0.08); border:2px solid var(--red); color:#ffaaaa; }
+.qnum { font-family:'Space Mono',monospace; font-size:12px; color:var(--gray); margin-bottom:8px; }
+.score-big { font-family:'Fredoka One',cursive; font-size:80px; color:var(--cyan); text-align:center; }
+
+/* ── COVER ── */
+.cover-emoji { font-size:80px; margin-bottom:10px; animation: bob 3s ease-in-out infinite; }
+@keyframes bob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-12px);} }
+.cover-title { font-family:'Fredoka One',cursive; font-size:clamp(36px,6vw,80px); text-align:center; line-height:1; margin-bottom:8px; }
+.cover-sub { font-size:clamp(14px,1.6vw,20px); color:var(--gray); text-align:center; font-weight:700; margin-bottom:24px; line-height:1.5; }
+.chips { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+.chip { font-family:'Fredoka One',cursive; font-size:14px; padding:6px 16px; border:2px solid; border-radius:20px; }
+.chip-c { color:var(--cyan); border-color:rgba(88,216,245,0.4); }
+.chip-y { color:var(--yellow); border-color:rgba(249,199,79,0.4); }
+.chip-g { color:var(--green); border-color:rgba(67,209,122,0.4); }
+
+/* ── STEP LIST ── */
+.steps { display:flex; flex-direction:column; gap:12px; width:100%; }
+.step {
+  display:flex; gap:16px; align-items:flex-start;
+  background:var(--panel); border-radius:12px; padding:14px 18px;
+  border-left: 4px solid var(--cyan);
+}
+.step.y { border-color:var(--yellow); }
+.step.g { border-color:var(--green); }
+.step-num { font-family:'Fredoka One',cursive; font-size:28px; color:var(--cyan); min-width:36px; line-height:1; }
+.step-num.y { color:var(--yellow); }
+.step-num.g { color:var(--green); }
+.step-title { font-family:'Fredoka One',cursive; font-size:16px; color:var(--white); margin-bottom:4px; }
+.step-text { font-size:13px; color:var(--gray); line-height:1.65; font-weight:600; }
+.step-text strong { color:var(--white); }
+
+/* Timeline */
+.tl { display:flex; flex-direction:column; gap:10px; width:100%; max-width:960px; }
+.tl-row {
+  display:flex; gap:14px; background:var(--panel);
+  border-left:4px solid var(--cyan); padding:12px 18px;
+  border-radius:0 10px 10px 0; transition: border-color 0.2s;
+}
+.tl-row:hover { border-color:var(--yellow); }
+.tl-year { font-family:'Fredoka One',cursive; font-size:22px; color:var(--yellow); min-width:54px; }
+.tl-txt { font-size:clamp(12px,1.2vw,14px); color:var(--gray); line-height:1.6; font-weight:600; }
+.tl-txt strong { color:var(--white); }
+
+/* CHECKPOINT */
+.checkpoint {
+  background:rgba(67,209,122,0.08); border:2px solid rgba(67,209,122,0.4);
+  border-radius:12px; padding:14px 20px; text-align:center;
+  font-family:'Fredoka One',cursive; font-size:clamp(14px,1.5vw,18px);
+  color:var(--green); margin: 12px 0;
+}
+
+/* Responsive */
+@media(max-width:768px){.slide{padding:58px 12px 58px;}.title{font-size:24px;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tb-title">📺 TV Analógica · EPN · Desde Cero</div>
+  <div class="tb-slide" id="ctr">01 / 28</div>
+  <div class="tb-hint">← → navegar</div>
+</div>
+
+<div class="deck" id="deck">
+
+<!-- ══════════════════ 01 PORTADA ══════════════════ -->
+<div class="slide on" id="s1">
+  <div class="cover-emoji">📺</div>
+  <div class="cover-title">
+    <span class="c">TELEVISIÓN</span><br>
+    <span class="y" style="font-size:60%;">ANALÓGICA</span>
+  </div>
+  <div class="cover-sub">
+    Clase 1 · Solo TV analógica · 2 horas<br>
+    <span style="color:var(--green);">Explicado tan simple que no puede fallar</span>
+  </div>
+  <div class="chips">
+    <div class="chip chip-c">¿Por qué "analógica"?</div>
+    <div class="chip chip-y">Cómo funciona la pantalla</div>
+    <div class="chip chip-g">NTSC · PAL · SECAM</div>
+  </div>
+</div>
+
+<!-- ══════════════════ 02 PUNTO DE PARTIDA ══════════════════ -->
+<div class="slide" id="s2">
+  <div class="tag">empecemos por lo básico</div>
+  <div class="title">¿Qué hace la <span class="c">televisión</span>?</div>
+  <div class="sub">Una sola oración. Sin términos técnicos.</div>
+  <div class="keypoint" style="max-width:800px;font-size:clamp(18px,2.5vw,32px);">
+    La TV captura imágenes en un lugar,<br>
+    las convierte en señal eléctrica,<br>
+    las manda por el aire,<br>
+    y las <span class="c">reconstruye</span> en tu pantalla.
+  </div>
+  <div class="analogy" style="max-width:800px;">
+    Como cuando le describes algo por teléfono a una persona. Tú "conviertes" lo que ves en palabras (señal), lo mandas por el aire, y la otra persona reconstruye la imagen en su cabeza.
+  </div>
+  <div class="checkpoint">✅ Guarda esto — todo lo demás es solo el detalle de cómo</div>
+</div>
+
+<!-- ══════════════════ 03 ¿QUÉ ES "ANALÓGICO"? — PARTE 1 ══════════════════ -->
+<div class="slide" id="s3">
+  <div class="tag">la pregunta más importante</div>
+  <div class="title">¿Qué significa la palabra <span class="y">"ANALÓGICO"</span>?</div>
+  <div class="sub">Antes de hablar de TV, entendamos esta palabra</div>
+  <div class="row" style="max-width:900px;">
+    <div class="bigbox cyan" style="flex:1;min-width:220px;">
+      <span class="bigbox-icon">🌡️</span>
+      <div class="bigbox-title">Termómetro de mercurio</div>
+      <div class="bigbox-text">Cuando sube la temperatura, el mercurio sube <strong>de forma continua</strong>. Si hace 25.3°C, el mercurio está exactamente en 25.3. Es una <strong>representación física</strong> de la temperatura.</div>
+    </div>
+    <div class="bigbox yellow" style="flex:1;min-width:220px;">
+      <span class="bigbox-icon">🕐</span>
+      <div class="bigbox-title">Reloj de agujas</div>
+      <div class="bigbox-text">Las agujas se mueven <strong>de forma continua</strong>, igual que el tiempo. A las 3:27:45 las agujas están en 3:27:45 exacto. Son una <strong>analogía</strong> del tiempo.</div>
+    </div>
+    <div class="bigbox green" style="flex:1;min-width:220px;">
+      <span class="bigbox-icon">📺</span>
+      <div class="bigbox-title">TV Analógica</div>
+      <div class="bigbox-text">El <strong>voltaje de la señal</strong> sube y baja de forma continua, igual que el brillo de la imagen. Es una <strong>analogía eléctrica</strong> de la luz. De ahí el nombre.</div>
+    </div>
+  </div>
+  <div class="keypoint" style="max-width:800px;margin-top:16px;">
+    "Analógico" = una señal que <span class="c">imita de forma continua</span> a otra cosa
+  </div>
+</div>
+
+<!-- ══════════════════ 04 ¿QUÉ ES "ANALÓGICO"? — DEMO INTERACTIVA ══════════════════ -->
+<div class="slide" id="s4">
+  <div class="tag">demo interactiva</div>
+  <div class="title">Mira la diferencia: <span class="y">Analógico</span> vs <span class="c">Digital</span></div>
+  <div class="sub">Haz clic en cada botón y observa cómo luce la señal</div>
+  <div class="row" style="max-width:1000px;align-items:stretch;">
+    <div class="col" style="text-align:center;">
+      <div class="panel" style="height:100%;">
+        <div class="panel-title y">🌊 SEÑAL ANALÓGICA</div>
+        <canvas id="cvAna" class="demo" width="400" height="150" style="border:1px solid rgba(249,199,79,0.3);border-radius:8px;background:#000;"></canvas>
+        <div class="canvas-caption">CUALQUIER valor entre 0V y 0.7V — como una ola de mar</div>
+        <div class="analogy" style="margin-top:12px;font-size:13px;">Como el acelerador de un auto: puedes ir a <strong>cualquier velocidad</strong> — 23 km/h, 47.5 km/h, 100 km/h. Valores continuos.</div>
+      </div>
+    </div>
+    <div class="col" style="text-align:center;">
+      <div class="panel" style="height:100%;">
+        <div class="panel-title">⬛ SEÑAL DIGITAL</div>
+        <canvas id="cvDig" class="demo" width="400" height="150" style="border:1px solid rgba(88,216,245,0.3);border-radius:8px;background:#000;"></canvas>
+        <div class="canvas-caption">SOLO 0 o 1 — como un interruptor de luz</div>
+        <div class="analogy" style="margin-top:12px;font-size:13px;">Como un interruptor de luz: o está <strong>encendido</strong> o está <strong>apagado</strong>. No hay "medio encendido".</div>
+      </div>
+    </div>
+  </div>
+  <div class="hbox y" style="max-width:900px;margin-top:14px;text-align:center;font-size:16px;">
+    <strong>La TV analógica usa voltajes continuos.</strong> El brillo de cada punto de la imagen se convierte en un voltaje proporcional. 0V = negro. 0.7V = blanco. 0.35V = gris.
+  </div>
+</div>
+
+<!-- ══════════════════ 05 EL GRAN PROBLEMA ══════════════════ -->
+<div class="slide" id="s5">
+  <div class="tag">el desafío de la tv</div>
+  <div class="title">¿Por qué es difícil transmitir <span class="r">una imagen</span>?</div>
+  <div class="sub">Enviar texto es fácil. Enviar imágenes es otro planeta.</div>
+  <div class="row" style="max-width:1000px;">
+    <div class="col">
+      <div class="bigbox red">
+        <span class="bigbox-icon">😤</span>
+        <div class="bigbox-title">El problema</div>
+        <div class="bigbox-text">
+          Una imagen tiene <strong>miles de puntos con distintos brillos, todos al mismo tiempo.</strong><br><br>
+          Un frame NTSC tiene <strong>~400,000 puntos</strong>.<br><br>
+          Y hay que enviar <strong>30 frames cada segundo.</strong><br><br>
+          ¿Cómo haces eso con <strong>un solo cable?</strong>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="bigbox green">
+        <span class="bigbox-icon">💡</span>
+        <div class="bigbox-title">La solución genial</div>
+        <div class="bigbox-text">
+          En vez de enviar todos los puntos a la vez...<br><br>
+          <strong>Envíalos uno por uno, muy rápido.</strong><br><br>
+          Punto 1 → Punto 2 → Punto 3...<br><br>
+          El ojo no nota la diferencia porque tiene <strong>"persistencia de visión"</strong> — retiene la imagen unos milisegundos.
+        </div>
+      </div>
+      <div class="analogy" style="margin-top:12px;">
+        Como describir un cuadro por teléfono: "esquina arriba izquierda: rojo. El de al lado: azul..." Si lo haces suficientemente rápido, <strong>la persona lo ve como imagen.</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 06 PERSISTENCIA DE VISIÓN ══════════════════ -->
+<div class="slide" id="s6">
+  <div class="tag">por qué funciona</div>
+  <div class="title">La <span class="y">Persistencia de Visión</span> — el truco del cerebro</div>
+  <div class="sub">Sin esto, la TV nunca habría funcionado</div>
+  <div class="row" style="max-width:1000px;">
+    <div class="col" style="text-align:center;">
+      <div class="panel">
+        <div class="panel-title y">🎬 LA DEMO</div>
+        <canvas id="cvPersist" class="demo" width="380" height="200" style="border:1px solid rgba(249,199,79,0.2);border-radius:8px;background:#000;max-width:100%;"></canvas>
+        <div class="canvas-caption">Varios puntos moviéndose rápido → el ojo los ve como uno solo</div>
+        <div style="margin-top:10px;font-size:13px;color:var(--gray);font-weight:600;">
+          El rastro brillante que ves = tu ojo <strong>retiene</strong> la imagen pasada
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="panel">
+        <div class="panel-title">¿Qué es la persistencia de visión?</div>
+        <ul class="sl">
+          <li>Cuando una imagen desaparece, tu ojo la <strong>"retiene" por 50 a 100 milisegundos</strong></li>
+          <li>Si ves <strong>más de 16 imágenes por segundo</strong>, el cerebro las une como movimiento fluido</li>
+          <li>Por eso el cine funciona con <strong>24 fotos por segundo</strong></li>
+          <li>La TV analógica usa <strong>25 o 30 fotos por segundo</strong> — suficiente para engañar al cerebro</li>
+        </ul>
+        <div class="analogy" style="margin-top:12px;">
+          Agita rápido un lápiz de un lado a otro. <strong>Parece que se dobla</strong>, pero no se dobla — tu ojo está mezclando las posiciones pasadas.
+        </div>
+        <div class="checkpoint" style="margin-top:12px;font-size:14px;">✅ Por eso la TV no envía la imagen completa de una vez — la "dibuja" punto a punto y el ojo completa el truco</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 07 EL BARRIDO ══════════════════ -->
+<div class="slide" id="s7">
+  <div class="tag">cómo se dibuja la imagen</div>
+  <div class="title">El <span class="c">Barrido</span> — leer la imagen como un libro</div>
+  <div class="sub">La cámara y la pantalla leen la imagen exactamente igual — de izquierda a derecha, de arriba a abajo</div>
+  <div class="row" style="max-width:1050px;">
+    <div class="col" style="text-align:center;">
+      <div class="panel">
+        <div class="panel-title">📺 Demo del barrido en vivo</div>
+        <canvas id="cvCRT" class="demo" width="380" height="240" style="border:1px solid rgba(88,216,245,0.3);border-radius:8px;background:#000;max-width:100%;"></canvas>
+        <div class="canvas-caption" id="crtCap">El punto brillante "dibuja" la imagen punto a punto</div>
+        <div style="display:flex;gap:8px;margin-top:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-c" onclick="toggleCRT()">▶ Iniciar barrido</button>
+          <button class="btn btn-y" onclick="switchCRTMode()">MODO: PROGRESIVO</button>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="panel">
+        <div class="panel-title y">¿Cómo funciona el barrido?</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <div class="step-title">Empieza arriba a la izquierda</div>
+              <div class="step-text">El punto de luz <strong>empieza en la esquina superior izquierda</strong> de la pantalla.</div>
+            </div>
+          </div>
+          <div class="step y">
+            <div class="step-num y">2</div>
+            <div>
+              <div class="step-title">Va hacia la derecha</div>
+              <div class="step-text">Recorre toda la primera fila <strong>de izquierda a derecha</strong>, dibujando el brillo de cada punto.</div>
+            </div>
+          </div>
+          <div class="step g">
+            <div class="step-num g">3</div>
+            <div>
+              <div class="step-title">Salta a la siguiente fila</div>
+              <div class="step-text">Termina la fila, <strong>vuelve a la izquierda</strong> y baja una fila. Repite 525 veces.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div>
+              <div class="step-title">30 veces por segundo</div>
+              <div class="step-text">Cuando termina todas las filas, <strong>vuelve arriba y empieza de nuevo</strong> — 30 veces cada segundo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 08 PROGRESIVO vs ENTRELAZADO ══════════════════ -->
+<div class="slide" id="s8">
+  <div class="tag">dos formas de barrer</div>
+  <div class="title"><span class="g">Progresivo</span> vs <span class="y">Entrelazado</span></div>
+  <div class="sub">La TV analógica inventó un truco para ahorrar ancho de banda sin que el ojo lo note</div>
+  <div class="row" style="max-width:1050px;">
+    <div class="col" style="text-align:center;">
+      <div class="panel" style="border:2px solid rgba(67,209,122,0.3);">
+        <div class="panel-title g">✅ PROGRESIVO — "La imagen completa"</div>
+        <canvas id="cvProg" class="demo" width="320" height="180" style="border:1px solid rgba(67,209,122,0.3);border-radius:8px;background:#000;max-width:100%;"></canvas>
+        <div class="canvas-caption">Líneas: 1, 2, 3, 4, 5... hasta 480</div>
+        <ul class="sl g" style="margin-top:10px;text-align:left;">
+          <li>Dibuja <strong>TODAS las filas</strong> en orden: 1, 2, 3, 4...</li>
+          <li>La imagen es <strong>siempre completa</strong></li>
+          <li>Notación: <strong>480p</strong>, 720p, 1080p</li>
+          <li>La "p" = <em>progressive</em> (progresivo)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col" style="text-align:center;">
+      <div class="panel" style="border:2px solid rgba(249,199,79,0.3);">
+        <div class="panel-title y">⚡ ENTRELAZADO — "La trampa"</div>
+        <canvas id="cvInter" class="demo" width="320" height="180" style="border:1px solid rgba(249,199,79,0.3);border-radius:8px;background:#000;max-width:100%;"></canvas>
+        <div class="canvas-caption">Campo 1: filas 1,3,5... → Campo 2: filas 2,4,6...</div>
+        <ul class="sl y" style="margin-top:10px;text-align:left;">
+          <li>Primero dibuja solo las filas <strong>impares</strong> (1, 3, 5...)</li>
+          <li>Luego dibuja solo las filas <strong>pares</strong> (2, 4, 6...)</li>
+          <li>Usa <strong>la mitad del ancho de banda</strong> — ¡y el ojo no lo nota!</li>
+          <li>Notación: <strong>576i</strong>, 1080i</li>
+          <li>La "i" = <em>interlaced</em> (entrelazado)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="analogy" style="max-width:900px;margin-top:12px;">
+    El entrelazado es como pintar una pared primero con rayas horizontales (filas impares) y luego rellenando los espacios (filas pares). Si lo haces rápido, <strong>parece que pintaste todo de una sola vez.</strong>
+  </div>
+</div>
+
+<!-- ══════════════════ 09 LA LUMINANCIA ══════════════════ -->
+<div class="slide" id="s9">
+  <div class="tag">el brillo de la imagen</div>
+  <div class="title">La <span class="y">Luminancia (Y)</span> — la señal de brillo</div>
+  <div class="sub">Antes de hablar de color, hay que entender el brillo. Es lo que ve un TV en blanco y negro.</div>
+  <div class="row" style="max-width:1050px;">
+    <div class="col">
+      <div class="panel">
+        <div class="panel-title y">¿Qué es la Luminancia?</div>
+        <ul class="sl y">
+          <li>Luminancia = <strong>cuánta luz tiene cada punto</strong> de la imagen</li>
+          <li>Es como la fotocopia en blanco y negro de una foto a color</li>
+          <li>En la señal: <strong>0 voltios = negro total</strong></li>
+          <li><strong>0.7 voltios = blanco total</strong></li>
+          <li>Todo lo demás es un gris intermedio</li>
+          <li>Un TV en b/n solo necesita esto — ¡nada más!</li>
+        </ul>
+        <div class="analogy" style="margin-top:12px;">
+          Toma una foto a color e imprímela en blanco y negro. Eso es la luminancia — <strong>toda la información de brillo, sin el color.</strong>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="panel">
+        <div class="panel-title">🎛️ Calculadora de Luminancia</div>
+        <div style="font-size:13px;color:var(--gray);font-weight:600;margin-bottom:10px;">Mueve los colores y ve cómo cambia el brillo Y</div>
+        <div class="slider-wrap">
+          <div class="slider-label" style="color:#ff7070;">🔴 ROJO (R) — <span id="rV">180</span></div>
+          <input type="range" min="0" max="255" value="180" id="rS" oninput="calcY()" class="y">
+        </div>
+        <div class="slider-wrap" style="margin-top:8px;">
+          <div class="slider-label" style="color:#70ff70;">🟢 VERDE (G) — <span id="gV">120</span></div>
+          <input type="range" min="0" max="255" value="120" id="gS" oninput="calcY()" class="g">
+        </div>
+        <div class="slider-wrap" style="margin-top:8px;">
+          <div class="slider-label" style="color:#7090ff;">🔵 AZUL (B) — <span id="bV">60</span></div>
+          <input type="range" min="0" max="255" value="60" id="bS" oninput="calcY()">
+        </div>
+        <div style="display:flex;gap:10px;margin-top:14px;">
+          <div style="flex:1;text-align:center;">
+            <div style="height:60px;border-radius:8px;border:2px solid rgba(255,255,255,0.1);transition:background 0.15s;" id="colorBox"></div>
+            <div style="font-size:11px;color:var(--gray);margin-top:4px;font-family:'Space Mono',monospace;">COLOR REAL</div>
+          </div>
+          <div style="flex:1;text-align:center;">
+            <div style="height:60px;border-radius:8px;border:2px solid rgba(255,255,255,0.1);transition:background 0.15s;" id="yBox"></div>
+            <div style="font-size:11px;color:var(--gray);margin-top:4px;font-family:'Space Mono',monospace;">TV BLANCO Y NEGRO (Y)</div>
+          </div>
+        </div>
+        <div style="background:rgba(249,199,79,0.08);border:1px solid rgba(249,199,79,0.3);border-radius:8px;padding:10px;margin-top:10px;font-family:'Space Mono',monospace;font-size:13px;color:var(--yellow);text-align:center;" id="yFormula">
+          Y = ?
+        </div>
+        <div style="font-size:12px;color:var(--gray);text-align:center;margin-top:6px;font-weight:600;">
+          ¿Por qué G pesa más (58.7%)? → Tus ojos son más sensibles al verde
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 10 EL COLOR ══════════════════ -->
+<div class="slide" id="s10">
+  <div class="tag">añadiendo el color</div>
+  <div class="title">¿Cómo metieron el <span class="c">color</span> sin romper los TV en b/n?</div>
+  <div class="sub">En 1954 había millones de televisores en b/n. La TV en color tenía que ser compatible con ellos.</div>
+  <div class="row" style="max-width:1050px;">
+    <div class="col">
+      <div class="bigbox yellow">
+        <span class="bigbox-icon">🧠</span>
+        <div class="bigbox-title">El truco inteligente</div>
+        <div class="bigbox-text">
+          En vez de enviar <strong>Rojo + Verde + Azul por separado</strong> (lo cual rompería los TV b/n)...<br><br>
+          Enviaron: <strong>Y</strong> (brillo) + <strong>Cb</strong> (¿cuánto azul hay?) + <strong>Cr</strong> (¿cuánto rojo hay?)<br><br>
+          Un TV en b/n solo usa <strong>Y</strong> — ve bien.<br>
+          Un TV en color usa <strong>Y + Cb + Cr</strong> — ve en color.
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="panel">
+        <div class="panel-title">🎨 El color como suma de luces</div>
+        <canvas id="cvColor" class="demo" width="360" height="200" style="border:1px solid var(--border);border-radius:8px;background:#000;max-width:100%;"></canvas>
+        <div class="canvas-caption">Rojo + Verde + Azul = cualquier color</div>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;justify-content:center;">
+          <button class="btn btn-r" onclick="showColorMix('r')" style="font-size:13px;">🔴 Solo R</button>
+          <button class="btn btn-g" onclick="showColorMix('g')" style="font-size:13px;">🟢 Solo G</button>
+          <button class="btn btn-c" onclick="showColorMix('b')" style="font-size:13px;">🔵 Solo B</button>
+          <button class="btn btn-y" onclick="showColorMix('all')" style="font-size:13px;">✨ R+G+B</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="analogy" style="max-width:900px;margin-top:12px;">
+    La señal de color va "montada encima" de la señal de brillo Y, como una radio dentro de otra radio. Los TV en b/n <strong>solo escuchan el canal Y</strong> y los TV color <strong>escuchan todo.</strong>
+  </div>
+</div>
+
+<!-- ══════════════════ 11 LA SEÑAL COMPUESTA ══════════════════ -->
+<div class="slide" id="s11">
+  <div class="tag">todo junto en un cable</div>
+  <div class="title">La <span class="c">Señal Compuesta</span> — el menú completo</div>
+  <div class="sub">Una sola señal lleva TODO: imagen, color, sincronismo y audio. Vamos parte por parte.</div>
+  <div class="row" style="max-width:1050px;">
+    <div class="col" style="text-align:center;">
+      <div class="panel">
+        <div class="panel-title">📈 Osciloscopio — una línea de TV</div>
+        <canvas id="cvOsc" class="demo" width="400" height="200" style="border:1px solid rgba(88,216,245,0.2);border-radius:8px;background:#000;max-width:100%;"></canvas>
+        <div style="display:flex;gap:8px;margin-top:8px;justify-content:center;align-items:center;flex-wrap:wrap;">
+          <button class="btn btn-c" onclick="toggleOsc()">▶ Animar</button>
+          <div style="flex:1;min-width:120px;">
+            <div style="font-size:11px;color:var(--gray);font-family:'Space Mono',monospace;margin-bottom:4px;">BRILLO</div>
+            <input type="range" min="0" max="255" value="160" id="oscBright" oninput="updateOscB()">
+          </div>
+          <span style="font-family:'Space Mono',monospace;font-size:13px;color:var(--green);" id="oscBV">160</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:11px;font-family:'Space Mono',monospace;">
+          <span style="color:var(--red);">■ Sync (−0.3V)</span>
+          <span style="color:var(--yellow);">■ Video Y</span>
+          <span style="color:var(--green);">■ Burst color</span>
+          <span style="color:var(--gray);">■ Blanking</span>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="panel">
+        <div class="panel-title y">¿Qué es cada parte?</div>
+        <div class="steps">
+          <div class="step r" style="border-color:var(--red);">
+            <div class="step-num" style="color:var(--red);">!</div>
+            <div>
+              <div class="step-title" style="color:var(--red);">Pulso de Sync (−0.3V)</div>
+              <div class="step-text">Dice: <strong>"¡Empieza una nueva fila!"</strong> Es la señal de reloj que sincroniza el transmisor y el receptor.</div>
+            </div>
+          </div>
+          <div class="step y">
+            <div class="step-num y">Y</div>
+            <div>
+              <div class="step-title">Video Y — el brillo (0 a 0.7V)</div>
+              <div class="step-text">El voltaje sube y baja <strong>igual que el brillo de cada punto</strong> de la línea. Esto es lo "analógico".</div>
+            </div>
+          </div>
+          <div class="step g">
+            <div class="step-num g">C</div>
+            <div>
+              <div class="step-title">Burst de color</div>
+              <div class="step-text"><strong>8-10 ciclos</strong> de la señal de color al inicio de cada línea. Le dice al TV cómo interpretar el color.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 12 ¿POR QUÉ DISTINTOS ESTÁNDARES? ══════════════════ -->
+<div class="slide" id="s12">
+  <div class="tag">por qué existen 3 sistemas</div>
+  <div class="title">¿Por qué hay <span class="r">3 estándares</span> diferentes en el mundo?</div>
+  <div class="sub">¿Por qué no todos usaron el mismo sistema? La respuesta mezcla técnica, política e historia.</div>
+  <div class="cards" style="max-width:1000px;">
+    <div class="card" style="border-color:rgba(249,199,79,0.4);">
+      <div class="card-icon">🇺🇸</div>
+      <div class="card-title y">Razón 1: Red eléctrica</div>
+      <div class="card-txt">EE.UU. y Ecuador usan <strong>60 Hz</strong> en la red eléctrica → TV a <strong>30 fps</strong> (60÷2). Europa usa <strong>50 Hz</strong> → TV a <strong>25 fps</strong> (50÷2). Si no hacían esto, la red eléctrica causaba una barra oscura que se movía por la pantalla.</div>
+    </div>
+    <div class="card" style="border-color:rgba(67,209,122,0.4);">
+      <div class="card-icon">🧪</div>
+      <div class="card-title g">Razón 2: Cada país mejoró el anterior</div>
+      <div class="card-txt">NTSC (1954) fue el primero. PAL (1967) corrigió el problema de color del NTSC. SECAM (1967) de Francia usó un enfoque completamente diferente. <strong>Cada uno pensaba tener la mejor solución.</strong></div>
+    </div>
+    <div class="card" style="border-color:rgba(199,125,255,0.4);">
+      <div class="card-icon">🏛️</div>
+      <div class="card-title p">Razón 3: Política e industria</div>
+      <div class="card-txt">Francia no quería depender de tecnología alemana (PAL) ni americana (NTSC). Rusia adoptó SECAM también. Los fabricantes de TV en cada país protegían su mercado. <strong>La tecnología nunca es solo técnica.</strong></div>
+    </div>
+    <div class="card" style="border-color:rgba(249,65,68,0.4);">
+      <div class="card-icon">😤</div>
+      <div class="card-title r">La consecuencia</div>
+      <div class="card-txt">Una cinta de video de Europa (PAL) <strong>no se veía</strong> en un televisor de Ecuador (NTSC). Incompatibilidad total. Hubo conversores caros. Esto no se resolvió hasta la era digital.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 13 NTSC ══════════════════ -->
+<div class="slide" id="s13">
+  <div class="tag">estándar 1 de 3</div>
+  <div class="title"><span class="y">NTSC</span> — El que usó Ecuador</div>
+  <div class="sub">National Television System Committee · EE.UU. 1954 · Usado en Ecuador hasta el 2023</div>
+  <div class="row" style="max-width:1050px;">
+    <div class="col">
+      <div class="panel" style="border:2px solid rgba(249,199,79,0.3);">
+        <div class="panel-title y">📐 ¿Qué tiene NTSC?</div>
+        <table class="dtable">
+          <tbody>
+            <tr><td>Filas por imagen</td><td><strong>525 filas</strong> (480 visibles)</td></tr>
+            <tr><td>Imágenes por segundo</td><td><strong>29.97 fps</strong> ≈ 30 fps</td></tr>
+            <tr><td>Ancho del canal</td><td><strong>6 MHz</strong></td></tr>
+            <tr><td>Señal de color</td><td><strong>3.58 MHz</strong></td></tr>
+            <tr><td>Audio</td><td><strong>FM a 4.5 MHz</strong></td></tr>
+            <tr><td>Relación imagen</td><td><strong>4:3</strong> (casi cuadrada)</td></tr>
+          </tbody>
+        </table>
+        <div class="hbox y" style="margin-top:12px;">
+          <strong>¿Por qué 29.97 y no 30?</strong> Al agregar el color en 1954, causaba interferencia con el audio. La solución fue mover el FPS a 30/1.001 = 29.97. Sí, fue así de específico.
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="panel">
+        <div class="panel-title">🌍 ¿Quién usó NTSC?</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+          <div style="background:rgba(249,199,79,0.08);border:1px solid rgba(249,199,79,0.2);border-radius:8px;padding:10px;font-size:13px;color:var(--gray);font-weight:600;">🇺🇸 Estados Unidos</div>
+          <div style="background:rgba(249,199,79,0.08);border:1px solid rgba(249,199,79,0.2);border-radius:8px;padding:10px;font-size:13px;color:var(--gray);font-weight:600;">🇨🇦 Canadá</div>
+          <div style="background:rgba(249,199,79,0.08);border:1px solid rgba(249,199,79,0.2);border-radius:8px;padding:10px;font-size:13px;color:var(--gray);font-weight:600;">🇲🇽 México</div>
+          <div style="background:rgba(249,199,79,0.08);border:1px solid rgba(249,199,79,0.2);border-radius:8px;padding:10px;font-size:13px;color:var(--yellow);font-weight:700;">🇪🇨 Ecuador ✓</div>
+          <div style="background:rgba(249,199,79,0.08);border:1px solid rgba(249,199,79,0.2);border-radius:8px;padding:10px;font-size:13px;color:var(--gray);font-weight:600;">🇯🇵 Japón</div>
+          <div style="background:rgba(249,199,79,0.08);border:1px solid rgba(249,199,79,0.2);border-radius:8px;padding:10px;font-size:13px;color:var(--gray);font-weight:600;">🇨🇴 Colombia</div>
+          <div style="background:rgba(249,199,79,0.08);border:1px solid rgba(249,199,79,0.2);border-radius:8px;padding:10px;font-size:13px;color:var(--gray);font-weight:600;">🇻🇪 Venezuela</div>
+          <div style="background:rgba(249,199,79,0.08);border:1px solid rgba(249,199,79,0.2);border-radius:8px;padding:10px;font-size:13px;color:var(--gray);font-weight:600;">🇵🇪 Perú</div>
+        </div>
+        <div class="hbox y">
+          <strong>El problema de NTSC:</strong> Los colores podían cambiar de tono dependiendo de la temperatura o la distancia. Por eso los TV NTSC tenían un botón extra llamado <strong>"HUE" o "TINT"</strong> para corregir el color manualmente. Lo llamaban "Never The Same Color".
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 14 PAL ══════════════════ -->
+<div class="slide" id="s14">
+  <div class="tag">estándar 2 de 3</div>
+  <div class="title"><span class="c">PAL</span> — La mejora europea</div>
+  <div class="sub">Phase Alternating Line · Alemania 1967 · Corrigió el problema de color del NTSC</div>
+  <div class="row" style="max-width:1050px;">
+    <div class="col">
+      <div class="panel" style="border:2px solid rgba(88,216,245,0.3);">
+        <div class="panel-title">📐 ¿Qué tiene PAL?</div>
+        <table class="dtable">
+          <tbody>
+            <tr><td>Filas por imagen</td><td><strong>625 filas</strong> (576 visibles)</td></tr>
+            <tr><td>Imágenes por segundo</td><td><strong>25 fps</strong></td></tr>
+            <tr><td>Ancho del canal</td><td><strong>8 MHz</strong></td></tr>
+            <tr><td>Señal de color</td><td><strong>4.43 MHz</strong></td></tr>
+            <tr><td>Red eléctrica</td><td><strong>50 Hz</strong> (Europa)</td></tr>
+          </tbody>
+        </table>
+        <div class="hbox" style="margin-top:10px;">
+          <strong>PAL tiene MÁS filas que NTSC</strong> (625 vs 525) → imagen más nítida. Y el color es más estable — no necesita botón "HUE".
+        </div>
+        <div class="analogy" style="margin-top:10px;">
+          Si NTSC es como una foto revelada en un laboratorio que a veces queda con colores raros, PAL es como la misma foto pero con <strong>corrección automática de color.</strong>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="panel">
+        <div class="panel-title g">💡 ¿Cómo corrige el color PAL?</div>
+        <div class="bigbox green" style="margin-bottom:12px;">
+          <span class="bigbox-icon">🔄</span>
+          <div class="bigbox-title">Phase Alternating = Fase Alternada</div>
+          <div class="bigbox-text">Cada fila de imagen invierte la señal de color. La fila 1 va normal. La fila 2 va al revés. El TV promedia las dos → los errores se cancelan solos.</div>
+        </div>
+        <div class="panel-title g" style="margin-top:12px;">🌍 Variantes PAL</div>
+        <table class="dtable">
+          <thead><tr><th>VARIANTE</th><th>DÓNDE</th></tr></thead>
+          <tbody>
+            <tr><td><strong>PAL-B/G</strong></td><td>Europa Occidental, Australia</td></tr>
+            <tr><td><strong>PAL-I</strong></td><td>Reino Unido, Irlanda</td></tr>
+            <tr><td><strong>PAL-M</strong></td><td>🇧🇷 Brasil (único con 525 líneas)</td></tr>
+            <tr><td><strong>PAL-N</strong></td><td>🇦🇷 Argentina, Uruguay</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 15 SECAM ══════════════════ -->
+<div class="slide" id="s15">
+  <div class="tag">estándar 3 de 3</div>
+  <div class="title"><span class="r">SECAM</span> — La solución radical de Francia</div>
+  <div class="sub">Séquentiel Couleur À Mémoire · Francia 1967 · Usó un enfoque completamente diferente</div>
+  <div class="row" style="max-width:1050px;">
+    <div class="col">
+      <div class="panel" style="border:2px solid rgba(249,65,68,0.3);">
+        <div class="panel-title r">¿Cómo funciona SECAM?</div>
+        <div class="bigbox red" style="margin-bottom:12px;">
+          <span class="bigbox-icon">🔁</span>
+          <div class="bigbox-title">Color en líneas alternas</div>
+          <div class="bigbox-text">
+            Fila 1: transmite solo el componente <strong>Rojo</strong><br>
+            Fila 2: transmite solo el componente <strong>Azul</strong><br>
+            Fila 3: transmite Rojo nuevamente...<br><br>
+            El TV <strong>guarda la fila anterior en memoria</strong> y combina ambos colores.
+          </div>
+        </div>
+        <div class="hbox r">
+          <strong>¿Por qué FM y no QAM?</strong> NTSC y PAL usan QAM (amplitud y fase) para el color — eso crea problemas de estabilidad. SECAM usa FM (frecuencia modulada) que es más resistente al ruido y errores de fase.
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="panel">
+        <div class="panel-title">🌍 ¿Quién usó SECAM?</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+          <div style="background:rgba(249,65,68,0.08);border:1px solid rgba(249,65,68,0.2);border-radius:8px;padding:10px;font-size:13px;color:var(--gray);font-weight:600;">🇫🇷 Francia</div>
+          <div style="background:rgba(249,65,68,0.08);border:1px solid rgba(249,65,68,0.2);border-radius:8px;padding:10px;font-size:13px;color:var(--gray);font-weight:600;">🇷🇺 Rusia/URSS</div>
+          <div style="background:rgba(249,65,68,0.08);border:1px solid rgba(249,65,68,0.2);border-radius:8px;padding:10px;font-size:13px;color:var(--gray);font-weight:600;">🇵🇱 Polonia</div>
+          <div style="background:rgba(249,65,68,0.08);border:1px solid rgba(249,65,68,0.2);border-radius:8px;padding:10px;font-size:13px;color:var(--gray);font-weight:600;">🇲🇦 Marruecos</div>
+          <div style="background:rgba(249,65,68,0.08);border:1px solid rgba(249,65,68,0.2);border-radius:8px;padding:10px;font-size:13px;color:var(--gray);font-weight:600;">🇸🇳 Senegal</div>
+          <div style="background:rgba(249,65,68,0.08);border:1px solid rgba(249,65,68,0.2);border-radius:8px;padding:10px;font-size:13px;color:var(--gray);font-weight:600;">🇮🇷 Irán/Irak</div>
+        </div>
+        <div class="hbox r">
+          <strong>El problema político:</strong> Francia inventó SECAM para no depender de tecnología alemana (PAL) ni americana (NTSC). La Unión Soviética lo adoptó por la misma razón. La tecnología siempre estuvo entrelazada con la política de la Guerra Fría.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 16 COMPARATIVA ══════════════════ -->
+<div class="slide" id="s16">
+  <div class="tag">los tres juntos</div>
+  <div class="title"><span class="y">NTSC</span> vs <span class="c">PAL</span> vs <span class="r">SECAM</span> — Todo en una tabla</div>
+  <div class="mw1100">
+    <table class="dtable">
+      <thead>
+        <tr>
+          <th>¿Qué?</th>
+          <th style="color:var(--yellow);">🇺🇸 NTSC</th>
+          <th style="color:var(--cyan);">🇩🇪 PAL</th>
+          <th style="color:var(--red);">🇫🇷 SECAM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Año</td><td>1954</td><td>1967</td><td>1967</td></tr>
+        <tr><td>Filas por imagen</td><td><strong class="y">525</strong> (480 visibles)</td><td><strong class="c">625</strong> (576 visibles)</td><td><strong class="r">625</strong> (576 visibles)</td></tr>
+        <tr><td>Imágenes por segundo</td><td><strong class="y">29.97 fps</strong></td><td><strong class="c">25 fps</strong></td><td><strong class="r">25 fps</strong></td></tr>
+        <tr><td>Ancho del canal</td><td>6 MHz</td><td>8 MHz</td><td>8 MHz</td></tr>
+        <tr><td>Red eléctrica sincronizada</td><td>60 Hz (EE.UU.)</td><td>50 Hz (Europa)</td><td>50 Hz (Europa)</td></tr>
+        <tr><td>Cómo transmite el color</td><td>QAM (fase+amplitud)</td><td>QAM + fase alternada</td><td>FM en líneas alternas</td></tr>
+        <tr><td>Estabilidad del color</td><td>⚠️ A veces varía</td><td>✅ Automático</td><td>✅ Muy estable</td></tr>
+        <tr><td>¿Necesita botón de tono?</td><td><strong class="r">Sí</strong> (botón "HUE")</td><td><strong class="g">No</strong></td><td><strong class="g">No</strong></td></tr>
+        <tr><td>Ecuador</td><td><strong class="y">✅ Sí (NTSC-M)</strong></td><td>❌ No</td><td>❌ No</td></tr>
+        <tr><td>Apodo</td><td>"Never The Same Color"</td><td>"Peace At Last"</td><td>"Sistema Existente Contra América"</td></tr>
+      </tbody>
+    </table>
+    <div class="hbox y" style="margin-top:14px;text-align:center;">
+      <strong>Una cinta VHS grabada en Ecuador (NTSC) NO se veía en un televisor de España (PAL).</strong> Incompatibles totalmente. Necesitabas un conversor especial costoso.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 17 PROBLEMAS DEL ANALÓGICO ══════════════════ -->
+<div class="slide" id="s17">
+  <div class="tag">las fallas de lo analógico</div>
+  <div class="title">¿Por qué la TV analógica tenía <span class="r">"nieve"</span>?</div>
+  <div class="sub">El mayor problema de lo analógico: el ruido se mezcla con la señal y no hay forma de separarlos</div>
+  <div class="row" style="max-width:1050px;">
+    <div class="col">
+      <div class="panel" style="border:2px solid rgba(249,65,68,0.3);">
+        <div class="panel-title r">⚠️ Los problemas típicos</div>
+        <ul class="sl r">
+          <li><strong>Nieve:</strong> Señal débil → el TV amplifica también el ruido → puntos blancos y negros aleatorios</li>
+          <li><strong>Fantasma (Ghost):</strong> La señal llega por dos caminos — directo y rebotado en edificios → imagen duplicada desplazada</li>
+          <li><strong>Barra de hum:</strong> La red eléctrica (60 Hz) se mezcla con la señal → barra oscura que se mueve hacia arriba</li>
+          <li><strong>Interferencia:</strong> Otro transmisor en la misma frecuencia → rayas diagonales</li>
+        </ul>
+        <div class="hbox r" style="margin-top:12px;">
+          <strong>El problema RAÍZ:</strong> En analógico, <strong>no puedes distinguir la señal del ruido</strong> — ambos son voltajes continuos. El receptor amplifica todo junto.
+        </div>
+      </div>
+    </div>
+    <div class="col" style="text-align:center;">
+      <div class="panel">
+        <div class="panel-title g">🎛️ Simulador de interferencias</div>
+        <canvas id="cvNoise" class="demo" width="340" height="210" style="border:1px solid rgba(67,209,122,0.2);border-radius:8px;background:#000;max-width:100%;"></canvas>
+        <div style="margin-top:10px;">
+          <div style="font-size:12px;color:var(--gray);font-family:'Space Mono',monospace;margin-bottom:6px;">DISTANCIA AL TRANSMISOR</div>
+          <input type="range" min="0" max="100" value="10" id="noiseSlider" oninput="setNoise()" class="g">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray);font-family:'Space Mono',monospace;margin-top:2px;">
+            <span>CERCA (señal perfecta)</span><span id="noisePct">10%</span><span>LEJOS (pura nieve)</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-g" onclick="setNoiseMode('snow')" style="font-size:13px;">NIEVE</button>
+          <button class="btn btn-y" onclick="setNoiseMode('ghost')" style="font-size:13px;">FANTASMA</button>
+          <button class="btn btn-c" onclick="setNoiseMode('hum')" style="font-size:13px;">HUM BAR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 18 HISTORIA COMPACTA ══════════════════ -->
+<div class="slide" id="s18">
+  <div class="tag">historia</div>
+  <div class="title">De <span class="y">1884</span> a <span class="c">2023</span> — La historia completa</div>
+  <div class="tl">
+    <div class="tl-row"><div class="tl-year">1884</div><div class="tl-txt"><strong>Nipkow (Alemania):</strong> Patenta el primer sistema de TV con un disco mecánico giratorio con agujeros en espiral. Nunca funcionó bien en la práctica — la tecnología electrónica aún no existía.</div></div>
+    <div class="tl-row"><div class="tl-year">1897</div><div class="tl-txt"><strong>Braun (Alemania):</strong> Inventa el Tubo de Rayos Catódicos (CRT) — un cañón de electrones que se puede dirigir magnéticamente. La base de todos los televisores hasta el año 2000.</div></div>
+    <div class="tl-row"><div class="tl-year">1926</div><div class="tl-txt"><strong>Baird (Escocia):</strong> Primera demostración pública de TV real. Solo 30 filas, 12.5 fps. Imagen borrosa pero reconocible. La gente vio una cara humana moverse en pantalla por primera vez.</div></div>
+    <div class="tl-row"><div class="tl-year">1936</div><div class="tl-txt"><strong>BBC (Londres):</strong> Primer servicio de TV pública del mundo. 405 filas. Solo había 400 televisores en toda Londres. Un televisor costaba el equivalente a un auto.</div></div>
+    <div class="tl-row"><div class="tl-year">1954</div><div class="tl-txt"><strong>NTSC Color (EE.UU.):</strong> Primera TV en color comercial. Compatible con los TV en b/n existentes. Ecuador comenzó a usarlo. El estándar dominó toda América.</div></div>
+    <div class="tl-row"><div class="tl-year">1967</div><div class="tl-txt"><strong>PAL y SECAM:</strong> Europa lanza sus propios sistemas, corrigiendo defectos del NTSC. El mundo queda dividido en 3 sistemas incompatibles entre sí.</div></div>
+    <div class="tl-row"><div class="tl-year">2023</div><div class="tl-txt"><strong>Ecuador apaga la TV analógica.</strong> Después de 60 años de NTSC, se completa la transición a TV digital ISDB-T. Lo que estudiamos hoy es historia — pero es la base de todo lo digital.</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════ 19 EL CRT POR DENTRO ══════════════════ -->
+<div class="slide" id="s19">
+  <div class="tag">cómo dibuja la pantalla</div>
+  <div class="title">El <span class="c">CRT</span> — la pantalla del televisor antiguo</div>
+  <div class="sub">CRT = Cathode Ray Tube = Tubo de Rayos Catódicos. Toda pantalla de TV antigua funcionaba así.</div>
+  <div class="row" style="max-width:1050px;">
+    <div class="col">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">🔥 Cátodo caliente — emite electrones</div>
+            <div class="step-text">Un filamento se calienta (como el de una bombilla). Al calentarse, <strong>dispara partículas llamadas electrones</strong> hacia adelante.</div>
+          </div>
+        </div>
+        <div class="step y">
+          <div class="step-num y">2</div>
+          <div>
+            <div class="step-title">⚡ El "cañón" — acelera el haz</div>
+            <div class="step-text">Los electrones son acelerados por <strong>voltajes muy altos</strong> (hasta 30,000 voltios) y se enfocan en un haz muy fino — como concentrar luz solar con una lupa.</div>
+          </div>
+        </div>
+        <div class="step g">
+          <div class="step-num g">3</div>
+          <div>
+            <div class="step-title">🧲 Las bobinas — mueven el haz</div>
+            <div class="step-text">Imanes (bobinas de deflexión) desvían el haz hacia izquierda/derecha y arriba/abajo. <strong>La señal de video controla la intensidad</strong> del haz — más intensidad = más brillo.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div>
+            <div class="step-title">✨ El fósforo — emite luz</div>
+            <div class="step-text">La pantalla tiene una capa de material <strong>"fósforo"</strong> — cuando el haz la toca, brilla. Más electrones = más brillo. En color: 3 tipos de fósforo (rojo, verde, azul).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col" style="text-align:center;">
+      <div class="panel">
+        <div class="panel-title">⚡ Demo CRT</div>
+        <canvas id="cvCRT2" class="demo" width="360" height="240" style="border:1px solid rgba(88,216,245,0.3);border-radius:8px;background:#000;max-width:100%;"></canvas>
+        <div class="canvas-caption" id="crt2Cap">El punto verde = el haz de electrones</div>
+        <div style="margin-top:10px;">
+          <button class="btn btn-c" onclick="toggleCRT2()">▶ Ver el haz</button>
+        </div>
+      </div>
+      <div class="analogy" style="margin-top:12px;">
+        El CRT es como una <strong>pistola de luz</strong> que dispara a una pared fosforescente. La pared brilla donde la toca y el brillo dura un instante — suficiente para que el ojo lo vea.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 20 RESUMEN VISUAL ══════════════════ -->
+<div class="slide" id="s20">
+  <div class="tag">todo junto</div>
+  <div class="title">El camino completo de la <span class="c">señal analógica</span></div>
+  <div class="sub">Desde que la cámara captura la imagen hasta que la pantalla la muestra</div>
+  <div class="mw1100">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:16px;">
+      <div class="bigbox yellow" style="flex:1;min-width:160px;max-width:220px;padding:16px;">
+        <span class="bigbox-icon" style="font-size:36px;">🎬</span>
+        <div class="bigbox-title" style="font-size:16px;">1. Cámara</div>
+        <div class="bigbox-text" style="font-size:12px;">Captura la imagen y la convierte en señal de voltaje Y + color</div>
+      </div>
+      <div style="display:flex;align-items:center;font-size:24px;color:var(--gray);">→</div>
+      <div class="bigbox cyan" style="flex:1;min-width:160px;max-width:220px;padding:16px;">
+        <span class="bigbox-icon" style="font-size:36px;">📦</span>
+        <div class="bigbox-title" style="font-size:16px;">2. Codificación</div>
+        <div class="bigbox-text" style="font-size:12px;">Y + color + sync + audio se combinan en la señal compuesta</div>
+      </div>
+      <div style="display:flex;align-items:center;font-size:24px;color:var(--gray);">→</div>
+      <div class="bigbox purple" style="flex:1;min-width:160px;max-width:220px;padding:16px;">
+        <span class="bigbox-icon" style="font-size:36px;">📡</span>
+        <div class="bigbox-title" style="font-size:16px;">3. Transmisor</div>
+        <div class="bigbox-text" style="font-size:12px;">La señal se monta sobre una onda de radio (AM-VSB) en VHF o UHF</div>
+      </div>
+      <div style="display:flex;align-items:center;font-size:24px;color:var(--gray);">→</div>
+      <div class="bigbox green" style="flex:1;min-width:160px;max-width:220px;padding:16px;">
+        <span class="bigbox-icon" style="font-size:36px;">🏠</span>
+        <div class="bigbox-title" style="font-size:16px;">4. Antena + TV</div>
+        <div class="bigbox-text" style="font-size:12px;">El TV sintoniza el canal, extrae la señal y el CRT dibuja la imagen</div>
+      </div>
+    </div>
+    <div class="checkpoint">✅ Cada flecha es una asignatura completa de telecomunicaciones. Hoy cubrimos el panorama.</div>
+    <div class="row" style="margin-top:12px;">
+      <div class="hbox y" style="flex:1;min-width:220px;">
+        <strong>NTSC (Ecuador):</strong> 525 filas · 29.97 fps · 6 MHz · señal de color a 3.58 MHz · audio FM a 4.5 MHz
+      </div>
+      <div class="hbox" style="flex:1;min-width:220px;">
+        <strong>PAL (Europa):</strong> 625 filas · 25 fps · 8 MHz · señal de color a 4.43 MHz · fase alternada
+      </div>
+      <div class="hbox r" style="flex:1;min-width:220px;">
+        <strong>SECAM (Francia):</strong> 625 filas · 25 fps · 8 MHz · FM en líneas alternadas · necesita memoria
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 21-25 QUIZ ══════════════════ -->
+<div class="slide" id="s21">
+  <div class="tag">⚡ quiz final</div>
+  <div class="title">¿Cuánto <span class="c">entendiste</span>?</div>
+  <div id="qWrap" class="quiz-wrap"></div>
+</div>
+
+</div><!-- end deck -->
+
+<div class="botbar">
+  <button class="nbtn" id="pBtn" onclick="go(-1)" disabled>◀ Anterior</button>
+  <div class="pbar"><div class="pfill" id="pf" style="width:4.76%"></div></div>
+  <div class="phint" style="font-size:10px;color:var(--gray);font-family:'Space Mono',monospace;">← →</div>
+  <button class="nbtn" id="nBtn" onclick="go(1)">Siguiente ▶</button>
+</div>
+
+<script>
+// ═══ NAVIGATION ═══════════════════════
+const TOTAL = 21; let cur = 1;
+function go(d) {
+  const nx = cur + d;
+  if (nx < 1 || nx > TOTAL) return;
+  document.getElementById('s'+cur).classList.remove('on');
+  cur = nx;
+  document.getElementById('s'+cur).classList.add('on');
+  document.getElementById('ctr').textContent = String(cur).padStart(2,'0') + ' / ' + String(TOTAL).padStart(2,'0');
+  document.getElementById('pf').style.width = (cur/TOTAL*100) + '%';
+  document.getElementById('pBtn').disabled = cur === 1;
+  document.getElementById('nBtn').disabled = cur === TOTAL;
+  const map = {4:drawBothSignals, 6:initPersist, 7:initCRT, 8:initScanDemos, 9:calcY, 10:drawColorCircles, 11:initOsc, 17:initNoise, 19:initCRT2, 21:initQuiz};
+  if (map[cur]) map[cur]();
+}
+document.addEventListener('keydown', e => {
+  if (e.key==='ArrowRight'||e.key===' ') go(1);
+  if (e.key==='ArrowLeft') go(-1);
+});
+let tx=0;
+document.addEventListener('touchstart', e => tx = e.touches[0].clientX);
+document.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) go(dx<0?1:-1); });
+
+// ═══ ANALOG vs DIGITAL SIGNALS ══════
+function drawBothSignals() {
+  // Analog
+  const ca = document.getElementById('cvAna');
+  const da = ca.getContext('2d');
+  da.fillStyle='#000'; da.fillRect(0,0,400,150);
+  da.strokeStyle='rgba(249,199,79,0.9)'; da.lineWidth=2.5; da.beginPath();
+  for(let x=0;x<400;x++){
+    const t=x/400;
+    const y=75-(Math.sin(t*Math.PI*5)*0.65+Math.sin(t*Math.PI*13)*0.25+Math.cos(t*Math.PI*2.3)*0.3)*55;
+    x===0?da.moveTo(x,y):da.lineTo(x,y);
+  }
+  da.stroke();
+  // Grid
+  da.strokeStyle='rgba(255,255,255,0.06)'; da.lineWidth=0.5;
+  [25,50,75,100,125].forEach(y=>{da.beginPath();da.moveTo(0,y);da.lineTo(400,y);da.stroke();});
+  da.fillStyle='rgba(249,199,79,0.5)'; da.font='11px Space Mono,monospace';
+  da.fillText('0.7V →',2,22); da.fillText('0V →',2,80); da.fillText('Cualquier valor intermedio',10,140);
+
+  // Digital
+  const cd = document.getElementById('cvDig');
+  const dd = cd.getContext('2d');
+  dd.fillStyle='#000'; dd.fillRect(0,0,400,150);
+  const bits=[1,1,0,1,0,0,1,1,0,1,1,0,0,1,0,1,1,0,1,0];
+  dd.strokeStyle='rgba(88,216,245,0.9)'; dd.lineWidth=2.5; dd.beginPath();
+  bits.forEach((b,i)=>{
+    const x=i*20, y=b?25:115;
+    if(i===0){dd.moveTo(x,y);}else{dd.lineTo(x,y);}
+    dd.lineTo(x+20,y);
+  });
+  dd.stroke();
+  dd.fillStyle='rgba(88,216,245,0.15)'; dd.fillRect(0,0,400,50);
+  dd.fillStyle='rgba(0,0,0,0.3)'; dd.fillRect(0,90,400,60);
+  dd.fillStyle='rgba(88,216,245,0.5)'; dd.font='11px Space Mono,monospace';
+  dd.fillText('1 (HIGH)',4,40); dd.fillText('0 (LOW)',4,138);
+}
+drawBothSignals();
+
+// ═══ PERSISTENCE OF VISION ══════════
+let pT=0;
+function initPersist(){
+  const cv=document.getElementById('cvPersist'); if(!cv)return;
+  const ctx=cv.getContext('2d');
+  function fr(){
+    ctx.fillStyle='rgba(0,0,0,0.15)'; ctx.fillRect(0,0,380,200);
+    for(let i=0;i<12;i++){
+      const age=i/12;
+      const x=30+(pT-i*10+380)%320;
+      const y=100+Math.sin((pT-i*10)/28)*60;
+      ctx.beginPath(); ctx.arc(x,y,6,0,Math.PI*2);
+      ctx.fillStyle=`rgba(249,199,79,${1-age})`; ctx.fill();
+    }
+    ctx.fillStyle='rgba(249,199,79,0.3)';ctx.font='11px Space Mono,monospace';
+    ctx.fillText('← el rastro que ves es la persistencia de visión',10,185);
+    pT+=1.8; requestAnimationFrame(fr);
+  }
+  fr();
+}
+
+// ═══ CRT MAIN DEMO ══════════════════
+let crtOn=false, crtLine=0, crtMode='progressive';
+function initCRT(){drawCRTFrame(0);}
+function toggleCRT(){
+  crtOn=!crtOn;
+  document.querySelector('button[onclick="toggleCRT()"]').textContent=crtOn?'⏸ Pausar':'▶ Iniciar barrido';
+  if(crtOn)animCRT();
+}
+function switchCRTMode(){
+  crtMode=crtMode==='progressive'?'interlaced':'progressive';
+  document.querySelector('button[onclick="switchCRTMode()"]').textContent='MODO: '+(crtMode==='progressive'?'PROGRESIVO':'ENTRELAZADO');
+}
+function animCRT(){if(!crtOn)return;crtLine=(crtLine+1)%525;drawCRTFrame(crtLine);document.getElementById('crtCap').textContent=(crtMode==='progressive'?'PROGRESIVO':'ENTRELAZADO')+' — Línea '+crtLine+' de 525';requestAnimationFrame(animCRT);}
+function drawCRTFrame(line){
+  const cv=document.getElementById('cvCRT');if(!cv)return;
+  const ctx=cv.getContext('2d');const W=380,H=240;
+  ctx.fillStyle='rgba(0,0,0,0.05)';ctx.fillRect(0,0,W,H);
+  const lH=H/525;
+  let by=crtMode==='progressive'?(line/525)*H:(line%2===0?(Math.floor(line/2)/262.5)*H:((Math.floor(line/2)+.5)/262.5)*H);
+  const g=ctx.createLinearGradient(0,by,W,by);
+  g.addColorStop(0,'transparent');g.addColorStop(.15,'rgba(88,216,245,0.7)');g.addColorStop(.85,'rgba(88,216,245,0.7)');g.addColorStop(1,'transparent');
+  ctx.fillStyle=g;ctx.fillRect(0,by,W,Math.max(2,lH*2));
+  const bx=((line%525)/525)*W*6%W;
+  const dg=ctx.createRadialGradient(bx,by,0,bx,by,12);
+  dg.addColorStop(0,'rgba(255,255,200,1)');dg.addColorStop(.3,'rgba(88,216,245,0.9)');dg.addColorStop(1,'transparent');
+  ctx.fillStyle=dg;ctx.beginPath();ctx.arc(bx,by,12,0,Math.PI*2);ctx.fill();
+}
+
+// ═══ SCAN DEMOS ═════════════════════
+function initScanDemos(){
+  let tP=0,tI=0;
+  function prog(){
+    const cv=document.getElementById('cvProg');if(!cv)return;
+    const ctx=cv.getContext('2d');const W=320,H=180;
+    ctx.fillStyle='rgba(0,0,0,0.05)';ctx.fillRect(0,0,W,H);
+    const line=Math.floor(tP)%H;
+    ctx.fillStyle='rgba(0,0,0,0.4)';ctx.fillRect(0,0,W,line);
+    const g=ctx.createLinearGradient(0,line-1,0,line+3);
+    g.addColorStop(0,'transparent');g.addColorStop(.5,'rgba(67,209,122,0.9)');g.addColorStop(1,'transparent');
+    ctx.fillStyle=g;ctx.fillRect(0,line,W,4);
+    ctx.fillStyle='rgba(67,209,122,0.5)';ctx.font='11px Space Mono,monospace';
+    ctx.fillText('Fila '+Math.floor(tP%480),4,H-6);
+    tP+=0.8;requestAnimationFrame(prog);
+  }
+  function inter(){
+    const cv=document.getElementById('cvInter');if(!cv)return;
+    const ctx=cv.getContext('2d');const W=320,H=180;
+    ctx.fillStyle='rgba(0,0,0,0.05)';ctx.fillRect(0,0,W,H);
+    const field=Math.floor(tI/90)%2;
+    const lineF=Math.floor(tI)%90;
+    const actualL=field===0?lineF*2:lineF*2+1;
+    const yPos=(actualL/180)*H;
+    ctx.fillStyle='rgba(0,0,0,0.4)';ctx.fillRect(0,0,W,yPos);
+    const g=ctx.createLinearGradient(0,yPos,0,yPos+3);
+    g.addColorStop(0,'transparent');g.addColorStop(.5,field===0?'rgba(249,199,79,0.9)':'rgba(88,216,245,0.9)');g.addColorStop(1,'transparent');
+    ctx.fillStyle=g;ctx.fillRect(0,yPos,W,4);
+    ctx.fillStyle=field===0?'rgba(249,199,79,0.6)':'rgba(88,216,245,0.6)';ctx.font='11px Space Mono,monospace';
+    ctx.fillText(field===0?'Campo 1: filas IMPARES (1,3,5...)':'Campo 2: filas PARES (2,4,6...)',4,H-6);
+    tI+=0.5;requestAnimationFrame(inter);
+  }
+  prog();inter();
+}
+
+// ═══ Y CALCULATOR ═══════════════════
+function calcY(){
+  const r=+document.getElementById('rS').value,g=+document.getElementById('gS').value,b=+document.getElementById('bS').value;
+  document.getElementById('rV').textContent=r;
+  document.getElementById('gV').textContent=g;
+  document.getElementById('bV').textContent=b;
+  const Y=Math.round(.299*r+.587*g+.114*b);
+  document.getElementById('colorBox').style.background=`rgb(${r},${g},${b})`;
+  document.getElementById('yBox').style.background=`rgb(${Y},${Y},${Y})`;
+  const V=(Y/255*.7).toFixed(3);
+  document.getElementById('yFormula').textContent=`Y = 0.299×${r} + 0.587×${g} + 0.114×${b} = ${Y}  →  ${V}V`;
+}
+calcY();
+
+// ═══ COLOR DEMO ══════════════════════
+let colorMode='all';
+function showColorMix(m){colorMode=m;drawColorCircles();}
+function drawColorCircles(){
+  const cv=document.getElementById('cvColor');if(!cv)return;
+  const ctx=cv.getContext('2d');const W=360,H=200;
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  const r=60,cx=W/2,cy=H/2;
+  const pos=[{x:cx-40,y:cy-30,color:'rgba(255,50,50,alpha)'},{x:cx+40,y:cy-30,color:'rgba(50,255,80,alpha)'},{x:cx,y:cy+40,color:'rgba(50,100,255,alpha)'}];
+  const colors=['r','g','b'];
+  const opacity=colorMode==='all'?0.7:0.3;
+  pos.forEach((p,i)=>{
+    if(colorMode==='all'||colorMode===colors[i]){
+      ctx.globalCompositeOperation='screen';
+      ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);
+      ctx.fillStyle=p.color.replace('alpha','0.8');
+      ctx.fill();
+    }
+  });
+  ctx.globalCompositeOperation='source-over';
+  ctx.fillStyle='rgba(255,255,255,0.6)';ctx.font='11px Space Mono,monospace';
+  if(colorMode==='all'){ctx.fillText('R+G+B = Blanco',cx-42,cy-5);}
+  else if(colorMode==='r'){ctx.fillStyle='rgba(255,100,100,0.8)';ctx.fillText('Solo Rojo',cx-30,cy+80);}
+  else if(colorMode==='g'){ctx.fillStyle='rgba(100,255,100,0.8)';ctx.fillText('Solo Verde',cx-32,cy+80);}
+  else if(colorMode==='b'){ctx.fillStyle='rgba(100,150,255,0.8)';ctx.fillText('Solo Azul',cx-28,cy+80);}
+}
+
+// ═══ OSCILLOSCOPE ════════════════════
+let oscOn=false,oscT=0,oscBright=160;
+function initOsc(){drawOscFrame(0);}
+function toggleOsc(){oscOn=!oscOn;document.querySelector('button[onclick="toggleOsc()"]').textContent=oscOn?'⏸ Pausar':'▶ Animar';if(oscOn)animOsc();}
+function updateOscB(){oscBright=+document.getElementById('oscBright').value;document.getElementById('oscBV').textContent=oscBright;}
+function animOsc(){if(!oscOn)return;oscT++;drawOscFrame(oscT);requestAnimationFrame(animOsc);}
+function drawOscFrame(t){
+  const cv=document.getElementById('cvOsc');if(!cv)return;
+  const ctx=cv.getContext('2d');const W=400,H=200;
+  ctx.fillStyle='#000a06';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(255,255,255,0.05)';ctx.lineWidth=0.5;
+  for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  const off=(t*2)%W,yc=H*.48,vS=65;
+  function seg(startX){
+    ctx.beginPath();let first=true;
+    for(let x=0;x<W;x++){
+      const rx=x/W;
+      let v,clr;
+      if(rx<.07){v=0;clr='rgba(100,110,130,0.7)';}
+      else if(rx<.13){v=-.43;clr='rgba(249,65,68,0.9)';}
+      else if(rx<.2){v=0;clr='rgba(100,110,130,0.7)';}
+      else if(rx<.28){v=Math.sin((rx-.2)*80)*.22;clr='rgba(67,209,122,0.9)';}
+      else if(rx<.93){const vp=(rx-.28)/.65;v=(oscBright/255)*.7+Math.sin(vp*Math.PI*2*8)*.1;clr='rgba(249,199,79,0.9)';}
+      else{v=0;clr='rgba(100,110,130,0.7)';}
+      const sy=yc-v*vS,sx=((startX+x)%W+W)%W;
+      if(first){ctx.moveTo(sx,sy);ctx.strokeStyle=clr;ctx.lineWidth=2.5;ctx.stroke();ctx.beginPath();ctx.moveTo(sx,sy);first=false;}else ctx.lineTo(sx,sy);
+    }
+    ctx.stroke();
+  }
+  seg(-off);seg(W-off);
+  ctx.font='10px Space Mono,monospace';
+  ctx.fillStyle='rgba(249,65,68,0.6)';ctx.fillText('sync',2,H-5);
+  ctx.fillStyle='rgba(249,199,79,0.6)';ctx.fillText('video Y',60,H-5);
+  ctx.fillStyle='rgba(67,209,122,0.6)';ctx.fillText('burst',180,H-5);
+}
+
+// ═══ NOISE DEMO ══════════════════════
+let noiseLevel=10,noiseMode='snow',noiseFrame=0;
+function setNoise(){noiseLevel=+document.getElementById('noiseSlider').value;document.getElementById('noisePct').textContent=noiseLevel+'%';}
+function setNoiseMode(m){noiseMode=m;}
+function initNoise(){animNoise();}
+function animNoise(){
+  const cv=document.getElementById('cvNoise');if(!cv){requestAnimationFrame(animNoise);return;}
+  const ctx=cv.getContext('2d');const W=340,H=210,nl=noiseLevel/100;
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  const bars=['#fff','#ff0','#0ff','#0f0','#f0f','#f00','#00f','#000'];
+  if(noiseMode==='snow'){
+    bars.forEach((c,i)=>{ctx.fillStyle=c;ctx.globalAlpha=(1-nl)*.9;ctx.fillRect(i*(W/8),0,W/8,H);});
+    ctx.globalAlpha=1;
+    for(let y=0;y<H;y+=2){for(let x=0;x<W;x+=2){if(Math.random()<nl){const v=Math.floor(Math.random()*255);ctx.fillStyle=`rgb(${v},${v},${v})`;ctx.fillRect(x,y,2,2);}}}
+  }else if(noiseMode==='ghost'){
+    bars.forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(i*(W/8),0,W/8,H);});
+    const gx=Math.round(nl*55);ctx.globalAlpha=nl*.65;
+    bars.forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(i*(W/8)+gx,5,W/8,H);});
+    ctx.globalAlpha=1;
+  }else{
+    bars.forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(i*(W/8),0,W/8,H);});
+    const by=(noiseFrame*1.5)%H;
+    ctx.fillStyle='rgba(255,255,255,0.55)';ctx.fillRect(0,by,W,22);
+    ctx.fillStyle='rgba(0,0,0,0.35)';ctx.fillRect(0,(by+22)%H,W,6);
+  }
+  ctx.fillStyle='rgba(0,0,0,0.18)';
+  for(let y=0;y<H;y+=2)ctx.fillRect(0,y,W,1);
+  noiseFrame++;requestAnimationFrame(animNoise);
+}
+
+// ═══ CRT 2 (slide 19) ═══════════════
+let crt2On=false,crt2Line=0;
+function initCRT2(){drawCRT2Frame(0);}
+function toggleCRT2(){crt2On=!crt2On;document.querySelector('button[onclick="toggleCRT2()"]').textContent=crt2On?'⏸ Pausar':'▶ Ver el haz';if(crt2On)animCRT2();}
+function animCRT2(){if(!crt2On)return;crt2Line=(crt2Line+1)%525;drawCRT2Frame(crt2Line);document.getElementById('crt2Cap').textContent='Línea '+crt2Line+' — el haz de electrones pinta punto a punto';requestAnimationFrame(animCRT2);}
+function drawCRT2Frame(line){
+  const cv=document.getElementById('cvCRT2');if(!cv)return;
+  const ctx=cv.getContext('2d');const W=360,H=240;
+  ctx.fillStyle='rgba(0,0,0,0.06)';ctx.fillRect(0,0,W,H);
+  const by=(line/525)*H;
+  const g=ctx.createLinearGradient(0,by,W,by);
+  g.addColorStop(0,'transparent');g.addColorStop(.15,'rgba(67,209,122,0.6)');g.addColorStop(.85,'rgba(67,209,122,0.6)');g.addColorStop(1,'transparent');
+  ctx.fillStyle=g;ctx.fillRect(0,by,W,2);
+  const bx=((line%525)/525)*W*6%W;
+  const dg=ctx.createRadialGradient(bx,by,0,bx,by,14);
+  dg.addColorStop(0,'rgba(255,255,255,1)');dg.addColorStop(.3,'rgba(67,209,122,0.9)');dg.addColorStop(1,'transparent');
+  ctx.fillStyle=dg;ctx.beginPath();ctx.arc(bx,by,14,0,Math.PI*2);ctx.fill();
+}
+
+// ═══ QUIZ ════════════════════════════
+const Qs=[
+  {
+    q:"¿Por qué la televisión se llama 'ANALÓGICA'?",
+    opts:[
+      "Porque fue inventada antes de que existieran las computadoras digitales",
+      "Porque el voltaje de la señal varía de forma continua y proporcional al brillo — igual que el mercurio de un termómetro imita la temperatura",
+      "Porque usa antenas que captan señales del aire de forma analógica",
+      "Porque la imagen se almacena en formato analógico antes de transmitirse"
+    ],
+    ok:1,
+    fb:"✅ Exacto. 'Analógico' significa que una señal imita a otra de forma continua. El voltaje de la señal de TV es una analogía eléctrica del brillo de la imagen — sube y baja exactamente igual que varía el brillo de cada punto. Como el mercurio del termómetro que sube igual que la temperatura, o las agujas del reloj que se mueven igual que el tiempo."
+  },
+  {
+    q:"Ecuador usó el estándar NTSC. ¿Por qué los fps de NTSC son 29.97 y NO un número redondo como 30?",
+    opts:[
+      "Para ahorrar ancho de banda y meter más canales en el espectro",
+      "Porque la red eléctrica de EE.UU. trabaja a 59.97 Hz y no a 60 Hz exactos",
+      "Al agregar el color en 1954, la subportadora interfería con el audio, y mover el FPS a 30÷1.001=29.97 eliminó esa interferencia",
+      "Fue un error de cálculo que quedó así para siempre por compatibilidad"
+    ],
+    ok:2,
+    fb:"✅ Correcto. Cuando NTSC agregó el color en 1954, la subportadora de color (3.579545 MHz) generaba interferencia visible con la subportadora de audio (4.5 MHz). La solución fue mover ligeramente la frecuencia de cuadros a 30÷1.001 = 29.97 fps. Esto 'entrelazó' las frecuencias de tal forma que la interferencia cayó en zonas no visibles."
+  },
+  {
+    q:"¿Cuál es la diferencia PRINCIPAL entre PAL y NTSC en cuanto al color?",
+    opts:[
+      "PAL tiene más filas (625 vs 525) lo que da mejor color automáticamente",
+      "PAL invierte la fase de la señal de color en cada fila — los errores de fase se cancelan solos, sin botón de tono manual",
+      "PAL usa menos frecuencia para el color (4.43 MHz vs 3.58 MHz), reduciendo interferencias",
+      "PAL transmite el color en un canal separado del brillo, evitando mezclas"
+    ],
+    ok:1,
+    fb:"✅ Correcto. PAL = Phase Alternating Line (Línea de Fase Alternada). La señal de color invierte su fase 180° en cada fila horizontal. El receptor promedia la fila actual con la fila anterior — los errores de fase se cancelan. Por eso los TV PAL no necesitaban el botón 'HUE' que sí tenían los NTSC. De ahí el apodo 'Never The Same Color' para NTSC."
+  },
+  {
+    q:"El entrelazado (interlaced) fue un invento para ahorrar ancho de banda. ¿Qué hace exactamente?",
+    opts:[
+      "Comprime las filas horizontalmente para que quepan más en el mismo espacio",
+      "Reduce el número de colores de cada imagen a la mitad",
+      "Envía primero las filas IMPARES (1,3,5...) y luego las PARES (2,4,6...) en vez de toda la imagen de una vez",
+      "Repite cada fila dos veces para rellenar el espacio libre"
+    ],
+    ok:2,
+    fb:"✅ Exacto. El entrelazado divide cada imagen en dos 'campos': Campo 1 contiene solo las filas impares (1,3,5...) y Campo 2 solo las pares (2,4,6...). Cada campo es media imagen. El ojo no nota la diferencia porque los campos se muestran tan rápido que el cerebro los une. En PAL: 25 imágenes/seg = 50 campos/seg. Se ahorra la mitad del ancho de banda."
+  },
+  {
+    q:"¿Por qué la 'nieve' en un televisor analógico empeoraba cuando estabas lejos del transmisor?",
+    opts:[
+      "Porque el TV se calienta más trabajando con señal débil y eso genera interferencia interna",
+      "Porque la señal débil obliga al TV a amplificar más — y al amplificar, también amplifica el ruido eléctrico que se mezcla con la señal",
+      "Porque la señal débil cambia de frecuencia al viajar lejos y el sintonizador ya no la encuentra",
+      "Porque la antena empieza a generar su propio ruido cuando no recibe señal suficiente"
+    ],
+    ok:1,
+    fb:"✅ Correcto. Este es el problema fundamental del analógico: el ruido y la señal útil son indistinguibles — ambos son voltajes continuos. Una señal débil necesita más amplificación para ser procesable. Pero el amplificador no puede distinguir entre los voltajes de la imagen y el ruido térmico o electromagnético, así que amplifica todo. Resultado: la imagen se ve pero con puntos aleatorios ('nieve')."
+  },
+  {
+    q:"¿Por qué Francia inventó SECAM en vez de adoptar PAL o NTSC?",
+    opts:[
+      "Porque SECAM da mejor calidad de imagen con menos ancho de banda",
+      "Por una mezcla de política (independencia tecnológica de Alemania y EE.UU.) y técnica (la FM para el color era más estable que QAM)",
+      "Porque los televisores franceses ya estaban fabricados para ese sistema y no podían cambiarlos",
+      "Porque SECAM fue el primer estándar inventado — PAL y NTSC copiaron algunas ideas de él"
+    ],
+    ok:1,
+    fb:"✅ Correcto. Francia quería independencia tecnológica — no depender de tecnología alemana (PAL, Telefunken) ni americana (NTSC, RCA). Además había razones técnicas válidas: SECAM usa FM para el color en vez de QAM, lo que lo hace inherentemente inmune a problemas de fase. La Unión Soviética adoptó SECAM por las mismas razones políticas. La tecnología y la política siempre han estado entrelazadas."
+  }
+];
+
+let qi=0,score=0,answered=false;
+function initQuiz(){qi=0;score=0;answered=false;renderQ();}
+function renderQ(){
+  const w=document.getElementById('qWrap');
+  if(qi>=Qs.length){
+    const pct=Math.round(score/Qs.length*100);
+    const g=pct>=85?'🏆 Excelente!':pct>=67?'✅ Bien hecho':pct>=50?'👍 Pasaste':'📺 Repasa las diapositivas';
+    w.innerHTML=`<div class="score-big">${score}/${Qs.length}</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:24px;color:var(--gray);text-align:center;margin-bottom:18px;">${pct}% — ${g}</div>
+      <div style="display:flex;gap:14px;justify-content:center;margin-bottom:16px;">
+        <div style="background:var(--panel);border:2px solid rgba(67,209,122,0.4);border-radius:12px;padding:14px 22px;text-align:center;">
+          <div style="font-family:'Fredoka One',cursive;font-size:32px;color:var(--green);">${score}</div>
+          <div style="font-size:11px;color:var(--gray);font-family:'Space Mono',monospace;">CORRECTAS</div>
+        </div>
+        <div style="background:var(--panel);border:2px solid rgba(249,65,68,0.4);border-radius:12px;padding:14px 22px;text-align:center;">
+          <div style="font-family:'Fredoka One',cursive;font-size:32px;color:var(--red);">${Qs.length-score}</div>
+          <div style="font-size:11px;color:var(--gray);font-family:'Space Mono',monospace;">INCORRECTAS</div>
+        </div>
+      </div>
+      <div style="text-align:center;"><button class="btn btn-c" onclick="initQuiz()" style="font-size:18px;padding:10px 30px;">⟳ Reintentar</button></div>`;
+    return;
+  }
+  const q=Qs[qi],lets=['A','B','C','D'];
+  w.innerHTML=`
+    <div class="qnum">Pregunta ${qi+1} de ${Qs.length} · Puntaje: ${score}</div>
+    <div class="qtxt">${q.q}</div>
+    <div class="qopts">${q.opts.map((o,i)=>`<div class="qopt" id="o${i}" onclick="pick(${i})"><div class="qltr">${lets[i]}</div><div>${o}</div></div>`).join('')}</div>
+    <div class="qfb" id="qfb"></div>
+    <div style="margin-top:12px;display:flex;"><button class="btn btn-c" id="nqb" onclick="nextQ()" style="display:none;margin-left:auto;font-size:16px;">Siguiente →</button></div>`;
+  answered=false;
+}
+function pick(i){
+  if(answered)return;answered=true;
+  const q=Qs[qi];
+  document.querySelectorAll('.qopt').forEach(o=>o.classList.add('lock'));
+  const fb=document.getElementById('qfb');
+  if(i===q.ok){document.getElementById('o'+i).classList.add('ok');fb.textContent=q.fb;fb.className='qfb show ok';score++;}
+  else{document.getElementById('o'+i).classList.add('fail');document.getElementById('o'+q.ok).classList.add('ok');fb.textContent='❌ No exactamente. '+q.fb;fb.className='qfb show fail';}
+  document.getElementById('nqb').style.display='block';
+}
+function nextQ(){qi++;renderQ();}
+
+// Init on load
+window.addEventListener('load',()=>{drawBothSignals();calcY();drawColorCircles();});
+</script>
+</body>
+</html>
