@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoja de cálculo: funciones lógicas, SI, validación y formato condicional</title>
+<style>
+:root{--g:#217346;--g2:#185C37;--g3:#E9F5EE;--line:#D4D4D4;--grid:#E8E8E8;--hdr:#F3F3F3;--txt:#252423;--mut:#605E5C;--red:#9C0006;--redbg:#FFC7CE;--grn:#006100;--grnbg:#C6EFCE;--yel:#FFEB9C;--blue:#0563C1}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;height:100vh;overflow:hidden;font-family:"Segoe UI",Calibri,"Helvetica Neue",Arial,sans-serif;color:var(--txt);background:#fff}
+#app{display:grid;grid-template-rows:40px 34px auto 30px 1fr 32px 26px;height:100vh}
+/* barra de título */
+#titlebar{background:var(--g);color:#fff;display:flex;align-items:center;gap:14px;padding:0 12px;font-size:13px}
+.logo{width:24px;height:24px;background:#fff;color:var(--g);font-weight:800;display:grid;place-items:center;border-radius:3px;font-size:15px}
+.tb-save{opacity:.9}
+.tb-file{flex:1;text-align:center;font-weight:600}
+.tb-search{background:rgba(255,255,255,.18);border-radius:4px;padding:4px 12px;width:240px;color:#E8F3EC}
+.tb-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;font:inherit;font-size:12px;padding:3px 10px;border-radius:3px;cursor:pointer}
+.tb-btn:hover{background:rgba(255,255,255,.28)}
+.avatar{width:26px;height:26px;border-radius:50%;background:#C8E6D4;color:var(--g2);display:grid;place-items:center;font-weight:700;font-size:11px}
+/* pestañas de cinta */
+#tabs{display:flex;align-items:flex-end;gap:2px;padding:0 8px;background:#F3F2F1}
+.tab{padding:7px 12px 5px;font-size:13px;cursor:pointer;color:#323130;border-bottom:3px solid transparent;user-select:none}
+.tab:hover{background:#E9E8E6}
+.tab.on{color:var(--g2);border-bottom-color:var(--g);font-weight:600}
+.tab.file{color:var(--g);font-weight:600}
+#ribbon{background:#F3F2F1;border-bottom:1px solid var(--line);display:flex;padding:4px 8px 2px;min-height:88px;overflow-x:auto}
+.grp{display:flex;flex-direction:column;padding:0 8px;border-right:1px solid #DCDAD8}
+.grp-b{display:flex;gap:2px;flex:1;align-items:flex-start}
+.grp-l{font-size:11px;color:var(--mut);text-align:center;padding:2px 0}
+.rb{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 7px;border:1px solid transparent;border-radius:4px;background:none;font:inherit;font-size:12px;color:#323130;cursor:pointer;max-width:98px;text-align:center;line-height:1.15}
+.rb:hover{background:#E1DFDD;border-color:#C8C6C4}
+.rb svg{width:30px;height:30px}
+.rb.dim{opacity:.55;cursor:default}
+.rb.dim:hover{background:none;border-color:transparent}
+/* barra de fórmulas */
+#fbar{display:flex;align-items:center;border-bottom:1px solid var(--line);background:#fff;font-size:14px}
+#namebox{width:130px;height:100%;border-right:1px solid var(--line);display:flex;align-items:center;padding:0 8px;font-weight:600;white-space:nowrap;overflow:hidden}
+.fx{display:flex;gap:12px;padding:0 10px;color:#8A8886;border-right:1px solid var(--line);height:100%;align-items:center}
+.fx i{color:var(--txt);font-family:Georgia,serif}
+#formula{flex:1;padding:0 10px;font-family:Consolas,"Courier New",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* hoja */
+.sheet{position:relative;display:grid;grid-template-columns:44px 1fr;grid-template-rows:22px 1fr;overflow:hidden;min-height:0}
+.corner{background:var(--hdr);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+#colhdr{display:flex;overflow:hidden;background:var(--hdr);border-bottom:1px solid var(--line)}
+#colhdr div{flex:0 0 96px;text-align:center;font-size:12px;line-height:21px;color:#444;border-right:1px solid #DADADA}
+#rowhdr{overflow:hidden;background:var(--hdr);border-right:1px solid var(--line)}
+#rowhdr div{height:26px;font-size:12px;line-height:26px;text-align:center;color:#444;border-bottom:1px solid #DADADA}
+#colhdr div.hh,#rowhdr div.hh{background:#D3F0E0;color:var(--g2);font-weight:700}
+#colhdr div.hh{box-shadow:inset 0 -2px 0 var(--g)}
+#rowhdr div.hh{box-shadow:inset -2px 0 0 var(--g)}
+.stage{position:relative;overflow:hidden;min-height:0;background:#fff}
+.slide{position:absolute;inset:0;overflow:auto;padding:1.4rem 2rem 3rem;display:none;background-color:#fff;background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:96px 26px;background-attachment:local}
+.slide.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wrap{max-width:1420px;margin:0 auto}
+.ttl{font-family:"Segoe UI Light","Segoe UI","Calibri Light",Calibri,sans-serif;font-weight:300;font-size:2.4rem;color:var(--g2);border-bottom:3px solid var(--g);padding:0 1rem .25rem 0;margin:0 0 .5rem;background:rgba(255,255,255,.94);display:inline-block}
+.sub{font-size:1.08rem;color:var(--mut);margin:0 0 1.1rem;background:rgba(255,255,255,.94);display:inline-block;padding-right:.5rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.card{background:#fff;border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.08);padding:1rem 1.2rem}
+.card h3{margin:0 0 .6rem;font-size:1.22rem;color:var(--g2);font-weight:600}
+.card p,.card li{font-size:1.02rem;line-height:1.5;margin:.3rem 0}
+.code{font-family:Consolas,"Courier New",monospace;background:#F7F7F7;border:1px solid var(--line);border-left:4px solid var(--g);padding:.5rem .8rem;font-size:1.05rem;margin:.5rem 0;overflow-x:auto;white-space:nowrap}
+.mono{font-family:Consolas,"Courier New",monospace}
+.chip{display:inline-block;padding:.12rem .55rem;font-weight:600;font-size:.95rem;font-family:Consolas,monospace;border:1px solid transparent}
+.t{background:var(--grnbg);color:var(--grn)}.f{background:var(--redbg);color:var(--red)}.n{background:var(--yel);color:#9C5700}
+table.xl{border-collapse:collapse;font-size:1rem;width:100%}
+table.xl th{background:var(--hdr);color:#444;font-weight:400;font-size:.82rem;border:1px solid #D4D4D4;padding:.15rem .4rem}
+table.xl td{border:1px solid #E1E1E1;padding:.3rem .55rem;background:#fff;height:2.1rem;position:relative}
+table.xl td.h{font-weight:700;background:#E9F5EE;color:var(--g2)}
+table.xl td.num{text-align:right}
+table.xl td.click{cursor:pointer}
+table.xl td.click:hover{background:#F2FAF5}
+table.xl td.sel{outline:2px solid var(--g);outline-offset:-2px}
+table.xl td.rg{background:#DDEFE4}
+table.xl tr.act td{background:#FFF7D6}
+.btn{font:inherit;font-size:.95rem;padding:.38rem .85rem;border:1px solid #8A8886;background:#fff;border-radius:2px;cursor:pointer;color:var(--txt)}
+.btn:hover{background:#F3F2F1}
+.btn.pri{background:var(--g);color:#fff;border-color:var(--g)}
+.btn.pri:hover{background:var(--g2)}
+.btn.on{background:var(--g3);border-color:var(--g);color:var(--g2);font-weight:600}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+input.cell,select.cell,textarea.cell{font:inherit;font-size:1rem;border:1px solid #C8C6C4;padding:.3rem .5rem;width:100%;background:#fff}
+input.cell:focus,select.cell:focus,textarea.cell:focus{outline:2px solid var(--g);outline-offset:-1px}
+td input.cell{border:none;padding:0;text-align:right;background:transparent}
+input[type=range]{accent-color:var(--g);width:100%}
+.lbl{font-size:.86rem;color:var(--mut)}
+.big{font-size:2rem;font-weight:700}
+.spot{outline:3px solid #F7A600 !important;outline-offset:-3px;animation:pulse .8s ease 4}
+@keyframes pulse{50%{outline-color:transparent}}
+/* pestañas de hojas */
+#sheettabs{display:flex;align-items:stretch;background:#F3F2F1;border-top:1px solid var(--line);font-size:13px;overflow:hidden}
+.navbtn{width:30px;border:none;background:none;cursor:pointer;color:#555;font-size:13px}
+.navbtn:hover{background:#E1DFDD}
+#tabsWrap{display:flex;overflow-x:auto;scrollbar-width:none;flex:1}
+#tabsWrap::-webkit-scrollbar{display:none}
+.stab{padding:6px 14px;cursor:pointer;white-space:nowrap;border-right:1px solid #E1DFDD;color:#323130;user-select:none}
+.stab:hover{background:#E9E8E6}
+.stab.on{background:#fff;color:var(--g2);font-weight:600;box-shadow:inset 0 -3px 0 var(--g)}
+#status{background:#F3F2F1;border-top:1px solid #E1DFDD;display:flex;align-items:center;gap:18px;padding:0 12px;font-size:12px;color:#444}
+#status .sp{flex:1}
+#zoom{width:110px;accent-color:var(--g)}
+/* portada */
+.cover-band{background:var(--g);color:#fff;padding:2rem 2.2rem;margin-bottom:1.1rem;position:relative;overflow:hidden}
+.cover-band h1{font-family:"Segoe UI Light","Segoe UI",sans-serif;font-weight:300;font-size:3.2rem;margin:.3rem 0 .5rem;line-height:1.1}
+.cover-band p{margin:0;font-size:1.15rem;opacity:.95}
+.cover-band .k{font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.cover-band .deco{position:absolute;right:2rem;top:1.4rem;display:grid;grid-template-columns:repeat(5,34px);gap:3px;opacity:.35}
+.cover-band .deco span{height:22px;border:1px solid #fff}
+.cover-band .deco span.x{background:#fff}
+a.lnk{color:var(--blue);text-decoration:underline;cursor:pointer}
+/* componentes */
+.comp{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.8rem}
+.def{background:var(--g3);border-left:4px solid var(--g);padding:.8rem 1rem;min-height:6.5rem}
+.def b{color:var(--g2)}
+/* lógica */
+.tt td,.tt th{text-align:center}
+.tt tr.act td{background:#FFF2B3;font-weight:700}
+.cond{display:flex;gap:1rem;flex-wrap:wrap;margin:.5rem 0}
+.cond div{background:#fff;border:1px solid var(--line);padding:.45rem .8rem}
+/* SI */
+.anat{display:flex;gap:.25rem;align-items:stretch;flex-wrap:wrap;font-family:Consolas,monospace;font-size:1.15rem;margin:.5rem 0 1rem}
+.anat .seg{padding:.5rem .7rem;border:2px solid;display:flex;flex-direction:column;gap:.2rem}
+.anat .seg small{font-family:"Segoe UI",sans-serif;font-size:.78rem}
+.anat .fixed{align-self:center;padding:0 .1rem}
+.s1{background:#DCE9F7;border-color:#2F6DB5;color:#174A85}
+.s2{background:#DDF1E4;border-color:#2E8B57;color:#1E5E3A}
+.s3{background:#FBE0E0;border-color:#C0392B;color:#8E2016}
+.fml{font-family:Consolas,monospace;font-size:1.15rem;background:#F7F7F7;border:1px solid var(--line);padding:.6rem .8rem;overflow-x:auto;white-space:nowrap}
+.fml span{padding:.05rem .15rem;transition:all .25s}
+.fml .win{background:#FFE36E;font-weight:700;outline:2px solid #D4A900}
+.fml .dim{opacity:.4}
+.steps{counter-reset:s;list-style:none;padding:0;margin:.6rem 0}
+.steps li{counter-increment:s;padding:.25rem 0 .25rem 2.1rem;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.25rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--g);color:#fff;font-size:.85rem;display:grid;place-items:center}
+.result{border:2px solid var(--g);padding:.6rem 1rem;display:flex;gap:1rem;align-items:center;background:#fff}
+.result .lbl{min-width:3rem}
+/* flujo SI anidado */
+.flow{display:flex;align-items:flex-start;gap:.4rem;margin:.8rem 0;overflow-x:auto;padding-bottom:.3rem}
+.fcol{display:flex;flex-direction:column;align-items:center;gap:.35rem;min-width:9.5rem}
+.dec{border:2px solid #8A8886;background:#fff;padding:.6rem .7rem;font-family:Consolas,monospace;font-size:1rem;text-align:center;width:100%;transform:skewX(-8deg)}
+.dec>span{display:inline-block;transform:skewX(8deg)}
+.dec.yes{border-color:#2E8B57;background:#DDF1E4}
+.dec.no{border-color:#C0392B;background:#FBE0E0}
+.out{border:1px dashed #8A8886;padding:.45rem .7rem;width:100%;text-align:center;background:#fff;font-weight:600}
+.out.win{border:2px solid #D4A900;background:#FFE36E}
+.arr{color:var(--mut);font-size:.85rem;text-align:center}
+.harr{align-self:flex-start;margin-top:.7rem;color:var(--mut);font-size:.85rem;white-space:nowrap}
+.harr b{display:block;font-size:1.3rem;line-height:1}
+/* validación */
+.dlg{background:#fff;border:1px solid #8A8886;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.dlg-t{display:flex;justify-content:space-between;align-items:center;padding:.45rem .8rem;font-size:.95rem;border-bottom:1px solid var(--line)}
+.dtabs{display:flex;border-bottom:1px solid var(--line);padding:0 .6rem}
+.dtab{padding:.45rem .8rem;cursor:pointer;font-size:.92rem;border:1px solid transparent;border-bottom:none;margin-bottom:-1px}
+.dtab.on{border-color:var(--line);background:#fff;font-weight:600;color:var(--g2)}
+.dpane{padding:.9rem 1rem;display:none}
+.dpane.on{display:block}
+.frm{display:grid;grid-template-columns:7.5rem 1fr;gap:.5rem .7rem;align-items:center}
+.frm label{font-size:.92rem}
+.chk{display:flex;gap:.5rem;align-items:flex-start;font-size:.95rem;margin-bottom:.7rem}
+.presets{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.8rem}
+.presets .btn{font-size:.85rem;padding:.28rem .6rem}
+.vcellwrap{position:relative;max-width:360px}
+#vTip{position:absolute;left:1rem;top:calc(100% + 6px);background:#FFFFE1;border:1px solid #8A8886;padding:.5rem .7rem;font-size:.92rem;box-shadow:2px 2px 4px rgba(0,0,0,.15);display:none;z-index:5;width:300px}
+#vTip b{display:block}
+td.circ{box-shadow:inset 0 0 0 2px #E00000;border-radius:50%}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.25);display:none;place-items:center;z-index:50}
+.modal.on{display:grid}
+.alert{background:#fff;border:1px solid #8A8886;box-shadow:0 10px 30px rgba(0,0,0,.3);width:min(520px,92vw)}
+.alert-t{padding:.5rem .9rem;font-size:.95rem;border-bottom:1px solid #E1DFDD;display:flex;justify-content:space-between}
+.alert-b{display:flex;gap:1rem;padding:1.1rem 1.2rem;font-size:1rem;align-items:flex-start}
+.alert-b svg{flex:0 0 40px;width:40px;height:40px}
+.alert-f{display:flex;gap:.5rem;justify-content:flex-end;padding:.7rem 1rem;background:#F3F2F1}
+/* formato condicional */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.8rem}
+.gal .btn{text-align:left;display:flex;gap:.6rem;align-items:center;padding:.5rem .65rem}
+.gal .sw{width:2.2rem;height:1.4rem;flex:0 0 2.2rem;border:1px solid #BBB}
+td .bar{position:absolute;left:2px;top:4px;bottom:4px;border-radius:1px;opacity:.85}
+td .val{position:relative}
+td .ico{font-size:.9rem;margin-right:.35rem}
+.info{background:var(--g3);border-left:4px solid var(--g);padding:.7rem .9rem;font-size:.98rem;min-height:5.5rem}
+/* administrar reglas */
+.mgr tr.pick td{background:#CDE6F7 !important}
+.mgr td{cursor:pointer}
+.swt{display:inline-block;padding:.05rem .5rem;border:1px solid #BBB;font-size:.9rem}
+.trace{font-size:.93rem;margin:.3rem 0 0;padding-left:1.1rem}
+.trace li{margin:.2rem 0}
+.tag{font-size:.78rem;padding:.05rem .4rem;border-radius:2px;margin-left:.3rem}
+.tag.ap{background:var(--grnbg);color:var(--grn)}.tag.ig{background:var(--yel);color:#9C5700}.tag.sk{background:#E1DFDD;color:#444}
+/* quiz */
+.q{margin-bottom:.9rem}
+.q .opts{display:flex;flex-wrap:wrap;gap:.45rem;margin:.45rem 0}
+.q .btn.ok{background:var(--grnbg);border-color:var(--grn);color:var(--grn);font-weight:600}
+.q .btn.bad{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.q .exp{font-size:.95rem;color:var(--mut);display:none}
+.q.done .exp{display:block}
+/* errores */
+.err{cursor:pointer;min-height:11rem;transition:transform .2s}
+.err:hover{transform:translateY(-2px)}
+.err .etag{display:inline-block;background:#FDE7E9;color:#A4262C;border:1px solid #A4262C;font-family:Consolas,monospace;font-weight:700;padding:.1rem .5rem;margin-bottom:.4rem}
+.err .back{display:none}
+.err.flip .front{display:none}
+.err.flip .back{display:block}
+.err.flip{background:#F2FAF5;border-color:var(--g)}
+.hint{font-size:.82rem;color:var(--mut);margin-top:.5rem}
+/* tarea */
+.task{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem .3rem;border-bottom:1px solid #EEE;font-size:1.02rem}
+.task input{width:1.2rem;height:1.2rem;accent-color:var(--g);margin-top:.2rem}
+.task.done span{text-decoration:line-through;color:var(--mut)}
+.prog{height:1rem;background:#E1DFDD;margin:.6rem 0}
+.prog div{height:100%;background:var(--g);width:0;transition:width .3s}
+@media (max-width:900px){.grid2,.grid3,.gal{grid-template-columns:1fr}.tb-search{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="titlebar">
+  <div class="logo">X</div>
+  <span class="tb-save">Autoguardado ●</span>
+  <div class="tb-file">Clase_Logica_Validacion_Formato.xlsx · Guardado</div>
+  <div class="tb-search">🔍 Buscar (Alt + Q)</div>
+  <button class="tb-btn" id="fsBtn" title="Pantalla completa">⛶ Presentar</button>
+  <div class="avatar" title="Cristian David Zuñiga López">CZ</div>
+</div>
+<div id="tabs"></div>
+<div id="ribbon"></div>
+<div id="fbar">
+  <div id="namebox">A1</div>
+  <div class="fx"><span>✕</span><span>✓</span><i>fx</i></div>
+  <div id="formula"></div>
+</div>
+<div class="sheet">
+  <div class="corner"></div>
+  <div id="colhdr"></div>
+  <div id="rowhdr"></div>
+  <div class="stage" id="stage">
+
+<!-- ============ 1. PORTADA ============ -->
+<section class="slide" id="portada" data-name="Portada" data-tab="inicio" data-ref="A1" data-f='="Bienvenidos a la clase de Ofimática"'>
+<div class="wrap">
+  <div class="cover-band">
+    <div class="deco"><span></span><span class="x"></span><span></span><span></span><span class="x"></span><span class="x"></span><span></span><span></span><span class="x"></span><span></span><span></span><span class="x"></span><span class="x"></span><span></span><span></span></div>
+    <div class="k">Ofimática · Curso de Nivelación SII-2026 · ESPE</div>
+    <h1>Hoja de cálculo: lógica,<br>decisiones y reglas</h1>
+    <p>Componentes · Funciones Y, O, NO · SI simple y anidado · Validación de datos · Formato condicional y administración de reglas</p>
+  </div>
+  <div class="grid2" style="grid-template-columns:1fr 1.2fr">
+    <div class="card">
+      <h3>Información</h3>
+      <table class="xl">
+        <tr><td class="h">Docente</td><td>Cristian David Zuñiga López</td></tr>
+        <tr><td class="h">Institución</td><td>ESPE · Universidad de las Fuerzas Armadas</td></tr>
+        <tr><td class="h">Curso</td><td>Ofimática · Nivelación SII-2026</td></tr>
+        <tr><td class="h">Herramienta</td><td>Microsoft Excel (en español)</td></tr>
+        <tr><td class="h">Navegación</td><td>← → del teclado o pestañas de hojas (abajo)</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Contenido (haz clic para ir a la hoja)</h3>
+      <table class="xl">
+        <tr><td class="h" style="width:3rem">1</td><td><a class="lnk" data-go="componentes">Componentes de la hoja de cálculo</a></td></tr>
+        <tr><td class="h">2</td><td><a class="lnk" data-go="formulas">Fórmulas, operadores y referencias</a></td></tr>
+        <tr><td class="h">3</td><td><a class="lnk" data-go="logicas">Funciones lógicas Y, O, NO</a> · <a class="lnk" data-go="caso">caso práctico</a></td></tr>
+        <tr><td class="h">4</td><td><a class="lnk" data-go="si-simple">Función SI simple</a> · <a class="lnk" data-go="si-anidado">SI anidado</a></td></tr>
+        <tr><td class="h">5</td><td><a class="lnk" data-go="validacion">Validación de datos</a></td></tr>
+        <tr><td class="h">6</td><td><a class="lnk" data-go="formato">Formato condicional</a> · <a class="lnk" data-go="reglas">Administrar reglas</a></td></tr>
+        <tr><td class="h">7</td><td><a class="lnk" data-go="quiz">Autoevaluación</a> · <a class="lnk" data-go="errores">Errores comunes</a> · <a class="lnk" data-go="tarea">Práctica</a></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 2. COMPONENTES ============ -->
+<section class="slide" id="componentes" data-name="Componentes" data-tab="inicio" data-ref="A1" data-f="Haz clic en una celda o arrastra para seleccionar un rango">
+<div class="wrap">
+  <h2 class="ttl">Componentes de la hoja de cálculo</h2><br>
+  <p class="sub">Haz clic en una celda, arrastra para formar un rango, o pulsa un componente para ubicarlo en la pantalla.</p>
+  <div class="grid2" style="grid-template-columns:1.15fr 1fr">
+    <div class="card">
+      <h3>Practica: celdas, filas, columnas y rangos</h3>
+      <table class="xl" id="cgrid" style="user-select:none"></table>
+      <p class="lbl" id="cinfo" style="margin-top:.6rem">Mira cómo cambian el cuadro de nombres, la barra de fórmulas y la barra de estado.</p>
+    </div>
+    <div class="card">
+      <h3>Partes de la ventana de Excel</h3>
+      <div class="comp" id="comps"></div>
+      <div class="def" id="cdef"><b>Elige un componente.</b><br>Se resaltará en la interfaz (arriba o abajo de esta hoja).</div>
+      <p class="lbl" style="margin-top:.7rem">Dato: una hoja tiene 1 048 576 filas y 16 384 columnas (de A a XFD).</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 3. FÓRMULAS ============ -->
+<section class="slide" id="formulas" data-name="Fórmulas y referencias" data-tab="formulas" data-ref="C2" data-f="=A1>B1">
+<div class="wrap">
+  <h2 class="ttl">Toda fórmula empieza con =</h2><br>
+  <p class="sub">Las funciones lógicas comparan valores. Cambia A1 y B1 y observa cada resultado.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Operadores de comparación</h3>
+      <div class="row" style="margin-bottom:.6rem">
+        <span class="lbl">A1</span><input class="cell" id="fa" value="8" style="width:6rem">
+        <span class="lbl">B1</span><input class="cell" id="fb" value="7" style="width:6rem">
+      </div>
+      <table class="xl" id="opsT"></table>
+      <p class="lbl">El resultado de una comparación siempre es VERDADERO o FALSO: con eso trabajan Y, O, NO y SI.</p>
+    </div>
+    <div class="card">
+      <h3>Referencias: ¿qué pasa al copiar hacia abajo?</h3>
+      <p>El peso del parcial está en <b>F1 = 0,4</b>. Las notas están en B2:B5.</p>
+      <div class="row" id="refBtns" style="margin:.4rem 0 .6rem">
+        <button class="btn on" data-r="rel">Relativa B2*F1</button>
+        <button class="btn" data-r="abs">Absoluta B2*$F$1</button>
+        <button class="btn" data-r="mix">Mixta B2*F$1</button>
+      </div>
+      <table class="xl" id="refT"></table>
+      <div class="info" id="refInfo" style="margin-top:.6rem"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 4. Y O NO ============ -->
+<section class="slide" id="logicas" data-name="Y · O · NO" data-tab="formulas" data-ref="D2" data-f="=Y(B2>=7;C2>=70%)">
+<div class="wrap">
+  <h2 class="ttl">Funciones lógicas: Y, O, NO</h2><br>
+  <p class="sub">Mueve la nota y la asistencia: las tres funciones se recalculan y la fila activa de cada tabla se ilumina.</p>
+  <div class="card" style="margin-bottom:1rem">
+    <div class="grid2">
+      <div><span class="lbl">Nota (B2)</span> <b id="lgNv" class="mono">8,0</b><input type="range" id="lgN" min="0" max="10" step="0.1" value="8"></div>
+      <div><span class="lbl">Asistencia (C2)</span> <b id="lgAv" class="mono">65%</b><input type="range" id="lgA" min="0" max="100" step="1" value="65"></div>
+    </div>
+    <div class="cond"><div>Condición 1 <span class="mono">B2&gt;=7</span> → <span id="c1"></span></div><div>Condición 2 <span class="mono">C2&gt;=70%</span> → <span id="c2"></span></div></div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>Y — todas deben cumplirse</h3>
+      <div class="code">=Y(B2&gt;=7;C2&gt;=70%)</div>
+      <p>Devuelve VERDADERO solo si <b>todas</b> las condiciones son verdaderas.</p>
+      <div class="result"><span class="lbl">D2</span><span id="oY"></span></div>
+      <table class="xl tt" id="tY" style="margin-top:.6rem"></table></div>
+    <div class="card"><h3>O — basta con una</h3>
+      <div class="code">=O(B2&gt;=7;C2&gt;=70%)</div>
+      <p>Devuelve VERDADERO si <b>al menos una</b> condición es verdadera.</p>
+      <div class="result"><span class="lbl">E2</span><span id="oO"></span></div>
+      <table class="xl tt" id="tO" style="margin-top:.6rem"></table></div>
+    <div class="card"><h3>NO — invierte el resultado</h3>
+      <div class="code">=NO(B2&gt;=7)</div>
+      <p>Convierte VERDADERO en FALSO y viceversa. Útil para expresar “no cumple”.</p>
+      <div class="result"><span class="lbl">F2</span><span id="oN"></span></div>
+      <table class="xl tt" id="tN" style="margin-top:.6rem"></table>
+      <p class="lbl">Sintaxis: =Y(lógico1;[lógico2];…) admite hasta 255 condiciones; O igual. NO recibe solo una.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 5. CASO ============ -->
+<section class="slide" id="caso" data-name="Caso: becas" data-tab="formulas" data-ref="D2" data-f="=Y(B2>=8;C2>=80%)">
+<div class="wrap">
+  <h2 class="ttl">Caso práctico: becas y tutorías</h2><br>
+  <p class="sub">Edita las celdas blancas de promedio y asistencia. Haz clic en un resultado para ver su fórmula en la barra de fórmulas.</p>
+  <div class="grid2" style="grid-template-columns:1.5fr 1fr">
+    <div class="card"><table class="xl" id="casoT"></table>
+      <p class="lbl" style="margin-top:.5rem">D: beca = promedio ≥ 8 <b>Y</b> asistencia ≥ 80% · E: mención = promedio ≥ 9 <b>O</b> asistencia ≥ 95% · F: tutoría = <b>NO</b>(promedio ≥ 7)</p></div>
+    <div class="card"><h3>Responde antes de revelar</h3>
+      <div class="q"><b>1.</b> ¿Quién obtiene la beca?<div class="row" style="margin:.35rem 0"><button class="btn" data-ans="Y">Ver respuesta</button><span id="ansY"></span></div></div>
+      <div class="q"><b>2.</b> ¿Quién recibe mención de honor?<div class="row" style="margin:.35rem 0"><button class="btn" data-ans="O">Ver respuesta</button><span id="ansO"></span></div></div>
+      <div class="q"><b>3.</b> ¿Quién necesita tutoría?<div class="row" style="margin:.35rem 0"><button class="btn" data-ans="N">Ver respuesta</button><span id="ansN"></span></div></div>
+      <div class="info">Reto: cambia los datos para que <b>todos</b> obtengan la beca. ¿Qué condición fue la más difícil de cumplir?</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 6. SI SIMPLE ============ -->
+<section class="slide" id="si-simple" data-name="SI simple" data-tab="formulas" data-ref="D2" data-f='=SI(B2>=7;"Aprobado";"Supletorio")'>
+<div class="wrap">
+  <h2 class="ttl">Función condicional SI</h2><br>
+  <p class="sub">SI evalúa una prueba lógica y devuelve un valor si es VERDADERA y otro si es FALSA.</p>
+  <div class="anat">
+    <span class="fixed">=SI(</span>
+    <span class="seg s1"><small>prueba_lógica</small>B2&gt;=7</span><span class="fixed">;</span>
+    <span class="seg s2"><small>valor_si_verdadero</small>"Aprobado"</span><span class="fixed">;</span>
+    <span class="seg s3"><small>valor_si_falso</small>"Supletorio"</span><span class="fixed">)</span>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Simulador: SI simple</h3>
+      <div><span class="lbl">Nota (B2)</span> <b id="siNv" class="mono">6,4</b><input type="range" id="siN" min="0" max="10" step="0.1" value="6.4"></div>
+      <div class="frm" style="grid-template-columns:auto 1fr auto 1fr;margin:.5rem 0">
+        <label>Umbral</label><input class="cell" id="siU" value="7">
+        <label>Si es falso</label><input class="cell" id="siF" value="Supletorio">
+        <label>Si es verdadero</label><input class="cell" id="siV" value="Aprobado">
+      </div>
+      <div class="fml" id="siFml"></div>
+      <ol class="steps" id="siSteps"></ol>
+      <div class="result"><span class="lbl">D2</span><span class="big" id="siR"></span></div>
+    </div>
+    <div class="card"><h3>SI combinado con Y</h3>
+      <p>Para aprobar se exige nota ≥ 7 <b>y</b> asistencia ≥ 70%. La función Y va dentro de la prueba lógica.</p>
+      <div><span class="lbl">Asistencia (C2)</span> <b id="siAv" class="mono">80%</b><input type="range" id="siA" min="0" max="100" step="1" value="80"></div>
+      <div class="fml" id="siFml2"></div>
+      <ol class="steps" id="siSteps2"></ol>
+      <div class="result"><span class="lbl">E2</span><span class="big" id="siR2"></span></div>
+      <p class="lbl" style="margin-top:.6rem">El texto siempre va entre comillas: "Aprobado". Los números y las referencias, sin comillas.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 7. SI ANIDADO ============ -->
+<section class="slide" id="si-anidado" data-name="SI anidado" data-tab="formulas" data-ref="E2" data-f='=SI(B2>=9;"Excelente";SI(B2>=7;"Bueno";SI(B2>=5;"Regular";"Insuficiente")))'>
+<div class="wrap">
+  <h2 class="ttl">SI anidado: decisiones en cascada</h2><br>
+  <p class="sub">Un SI dentro de otro permite más de dos resultados. Excel evalúa de izquierda a derecha y se detiene en la primera prueba VERDADERA.</p>
+  <div class="card">
+    <div class="row" id="naBtns" style="margin-bottom:.7rem">
+      <button class="btn on" data-m="ok">SI anidado (orden correcto)</button>
+      <button class="btn" data-m="ifs">SI.CONJUNTO (Excel 2019 / 365)</button>
+      <button class="btn" data-m="bad">⚠ Orden incorrecto</button>
+    </div>
+    <div class="grid2" style="grid-template-columns:2fr 1fr;align-items:end">
+      <div><span class="lbl">Nota (B2)</span> <b id="naNv" class="mono">8,4</b><input type="range" id="naN" min="0" max="10" step="0.1" value="8.4"></div>
+      <div class="result"><span class="lbl">E2</span><span class="big" id="naR"></span></div>
+    </div>
+    <div class="flow" id="naFlow"></div>
+    <div class="fml" id="naFml"></div>
+    <div class="info" id="naInfo" style="margin-top:.7rem"></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 8. VALIDACIÓN ============ -->
+<section class="slide" id="validacion" data-name="Validación de datos" data-tab="datos" data-ref="B2" data-f="Datos › Herramientas de datos › Validación de datos">
+<div class="wrap">
+  <h2 class="ttl">Validación de datos</h2><br>
+  <p class="sub">Controla qué se puede escribir en una celda. Configura la regla a la izquierda y pruébala a la derecha.</p>
+  <div class="grid2" style="grid-template-columns:1fr 1fr">
+    <div class="dlg">
+      <div class="dlg-t"><span>Validación de datos</span><span>?&nbsp;&nbsp;✕</span></div>
+      <div class="dtabs"><div class="dtab on" data-p="p1">Configuración</div><div class="dtab" data-p="p2">Mensaje de entrada</div><div class="dtab" data-p="p3">Mensaje de error</div></div>
+      <div class="dpane on" id="p1">
+        <p class="lbl" style="margin-top:0">Criterio de validación</p>
+        <div class="frm">
+          <label>Permitir:</label>
+          <select class="cell" id="vType"><option value="any">Cualquier valor</option><option value="whole">Número entero</option><option value="decimal" selected>Decimal</option><option value="list">Lista</option><option value="date">Fecha</option><option value="length">Longitud del texto</option><option value="custom">Personalizada</option></select>
+          <label class="vOp">Datos:</label>
+          <select class="cell vOp" id="vOp"><option value="between">entre</option><option value="notBetween">no está entre</option><option value="eq">igual a</option><option value="neq">no igual a</option><option value="gt">mayor que</option><option value="lt">menor que</option><option value="gte">mayor o igual que</option><option value="lte">menor o igual que</option></select>
+          <label class="vMin" id="vMinL">Mínimo:</label><input class="cell vMin" id="vMin" value="0">
+          <label class="vMax" id="vMaxL">Máximo:</label><input class="cell vMax" id="vMax" value="10">
+          <label class="vSrc">Origen:</label><input class="cell vSrc" id="vSrc" value="A;B;C;D">
+          <label class="vCus">Fórmula:</label>
+          <select class="cell vCus" id="vCus"><option value="num">=ESNUMERO(B2)</option><option value="dup">=CONTAR.SI($B$2:$B$20;B2)=1</option><option value="ced">=Y(LARGO(B2)=10;ESNUMERO(--B2))</option></select>
+        </div>
+        <p class="lbl" style="margin:.8rem 0 .2rem">Ejemplos listos para el aula:</p>
+        <div class="presets" id="vPre">
+          <button class="btn" data-pre="nota">Nota 0–10</button><button class="btn" data-pre="edad">Edad 16–60</button><button class="btn" data-pre="par">Paralelo (lista)</button><button class="btn" data-pre="fecha">Fecha de entrega</button><button class="btn" data-pre="ced">Cédula: 10 caracteres</button><button class="btn" data-pre="dup">Sin duplicados</button>
+        </div>
+      </div>
+      <div class="dpane" id="p2">
+        <label class="chk"><input type="checkbox" id="vInOn" checked> Mostrar mensaje de entrada al seleccionar la celda</label>
+        <div class="frm"><label>Título:</label><input class="cell" id="vInT" value="Nota del parcial"><label>Mensaje:</label><textarea class="cell" id="vInM" rows="3">Ingrese una nota entre 0 y 10. Use coma decimal (ej.: 8,5).</textarea></div>
+      </div>
+      <div class="dpane" id="p3">
+        <label class="chk"><input type="checkbox" id="vErOn" checked> Mostrar mensaje de error si se escriben datos no válidos</label>
+        <div class="frm"><label>Estilo:</label><select class="cell" id="vErS"><option value="stop">Detener</option><option value="warn">Advertencia</option><option value="info">Información</option></select>
+        <label>Título:</label><input class="cell" id="vErT" value="Nota no válida"><label>Mensaje:</label><textarea class="cell" id="vErM" rows="3">La nota debe estar entre 0 y 10.</textarea></div>
+        <div class="info" id="vErInfo" style="margin-top:.7rem"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Prueba la regla en la celda B2</h3>
+      <div class="vcellwrap">
+        <div class="row" style="flex-wrap:nowrap"><span class="mono" style="background:var(--hdr);border:1px solid var(--line);padding:.3rem .6rem">B2</span>
+        <input class="cell" id="vCell" list="vList" placeholder="Escribe un valor y pulsa Enter" autocomplete="off"><datalist id="vList"></datalist>
+        <button class="btn pri" id="vGo">Ingresar</button></div>
+        <div id="vTip"></div>
+      </div>
+      <p class="lbl" style="margin:.7rem 0 .3rem">Registro de valores aceptados en la columna</p>
+      <table class="xl" id="vLog"></table>
+      <div class="row" style="margin-top:.7rem">
+        <button class="btn" id="vCirc">⭕ Rodear con un círculo datos no válidos</button>
+        <button class="btn" id="vClr">Borrar círculos</button>
+        <button class="btn" id="vReset">Vaciar</button>
+      </div>
+      <p class="lbl" style="margin-top:.5rem">“Rodear con un círculo” revisa los datos ya escritos con la regla <b>actual</b>: cambia la regla y vuelve a probar.</p>
+    </div>
+  </div>
+</div>
+<div class="modal" id="vModal"><div class="alert" id="vAlert"></div></div>
+</section>
+
+<!-- ============ 9. FORMATO CONDICIONAL ============ -->
+<section class="slide" id="formato" data-name="Formato condicional" data-tab="inicio" data-ref="B2:D9" data-f="Inicio › Estilos › Formato condicional">
+<div class="wrap">
+  <h2 class="ttl">Formato condicional</h2><br>
+  <p class="sub">El formato de la celda cambia solo cuando se cumple una condición. Activa y desactiva cada tipo de regla.</p>
+  <div class="grid2" style="grid-template-columns:1.05fr 1fr">
+    <div>
+      <div class="gal" id="fcGal"></div>
+      <div class="info" id="fcInfo"><b>Elige un tipo de regla.</b> Todas están en Inicio › Estilos › Formato condicional.</div>
+    </div>
+    <div class="card"><table class="xl" id="fcT"></table></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 10. ADMINISTRAR REGLAS ============ -->
+<section class="slide" id="reglas" data-name="Administrar reglas" data-tab="inicio" data-ref="A2:E9" data-f="Inicio › Formato condicional › Administrar reglas">
+<div class="wrap">
+  <h2 class="ttl">Administración de reglas</h2><br>
+  <p class="sub">Las reglas se aplican de arriba hacia abajo. Si dos reglas cambian lo mismo (p. ej. el relleno), gana la de mayor prioridad.</p>
+  <div class="grid2" style="grid-template-columns:1.2fr 1fr">
+    <div class="dlg">
+      <div class="dlg-t"><span>Administrador de reglas de formato condicionales</span><span>?&nbsp;&nbsp;✕</span></div>
+      <div style="padding:.8rem 1rem">
+        <div class="row" style="margin-bottom:.6rem"><span class="lbl">Mostrar reglas de formato para:</span><select class="cell" style="width:auto"><option>Esta hoja</option><option>Selección actual</option></select></div>
+        <div class="row" style="margin-bottom:.6rem">
+          <button class="btn" id="rNew">＋ Nueva regla…</button><button class="btn" id="rDel">✕ Eliminar regla</button>
+          <button class="btn" id="rUp" title="Subir prioridad">▲</button><button class="btn" id="rDn" title="Bajar prioridad">▼</button>
+          <button class="btn" id="rReset">Restablecer</button>
+        </div>
+        <table class="xl mgr" id="rMgr"></table>
+        <p class="lbl" style="margin-top:.5rem">Selecciona una regla haciendo clic en su fila. “Nueva regla” se agrega <b>arriba</b>, con la prioridad más alta.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:.8rem"><table class="xl" id="rT"></table></div>
+      <div class="info" id="rTrace"><b>Haz clic en una celda de la tabla</b> para ver qué reglas se evaluaron, cuáles se aplicaron y cuáles se ignoraron.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 11. QUIZ ============ -->
+<section class="slide" id="quiz" data-name="Autoevaluación" data-tab="revisar" data-ref="A1" data-f='=CONTAR.SI(Respuestas;"Correcta")'>
+<div class="wrap">
+  <h2 class="ttl">Autoevaluación</h2><br>
+  <p class="sub">Elige una opción por pregunta. Puntaje: <b id="qScore">0 / 8</b> <button class="btn" id="qReset" style="margin-left:.6rem">Reiniciar</button></p>
+  <div class="grid2" id="qBox"></div>
+</div>
+</section>
+
+<!-- ============ 12. ERRORES ============ -->
+<section class="slide" id="errores" data-name="Errores comunes" data-tab="formulas" data-ref="A1" data-f="=SI.ERROR(fórmula;&quot;revisar&quot;)">
+<div class="wrap">
+  <h2 class="ttl">Errores comunes</h2><br>
+  <p class="sub">Haz clic en cada tarjeta para ver la causa y la solución.</p>
+  <div class="grid3" id="eBox"></div>
+</div>
+</section>
+
+<!-- ============ 13. TAREA ============ -->
+<section class="slide" id="tarea" data-name="Práctica" data-tab="inicio" data-ref="A1" data-f="Práctica: Registro_de_calificaciones.xlsx">
+<div class="wrap">
+  <h2 class="ttl">Práctica: registro de calificaciones</h2><br>
+  <p class="sub">Construye este libro en Excel y marca cada paso cuando lo termines.</p>
+  <div class="grid2" style="grid-template-columns:1.4fr 1fr">
+    <div class="card" id="tBox"></div>
+    <div class="card"><h3>Progreso</h3><div class="prog"><div id="tBar"></div></div><p id="tTxt">0 de 9 pasos</p>
+      <h3 style="margin-top:1rem">Estructura sugerida</h3>
+      <table class="xl"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+        <tr><th>1</th><td class="h">Estudiante</td><td class="h">Paralelo</td><td class="h">Nota 1</td><td class="h">Nota 2</td></tr>
+        <tr><th></th><th>E</th><th>F</th><th>G</th><th>H</th></tr>
+        <tr><th>1</th><td class="h">Promedio</td><td class="h">Asistencia</td><td class="h">Estado</td><td class="h">Equivalencia</td></tr></table>
+      <p class="lbl" style="margin-top:.8rem">Recuerda: en Excel en español con configuración regional de Ecuador, los argumentos se separan con punto y coma (;).</p>
+    </div>
+  </div>
+</div>
+</section>
+
+  </div>
+</div>
+<div id="sheettabs"><button class="navbtn" id="prevBtn" title="Hoja anterior">◀</button><button class="navbtn" id="nextBtn" title="Hoja siguiente">▶</button><div id="tabsWrap"></div><button class="navbtn" title="Nueva hoja">＋</button></div>
+<div id="status"><span id="mode">Listo</span><span id="pos"></span><span class="sp"></span><span id="agg"></span><span>Zoom</span><input type="range" id="zoom" min="70" max="160" value="100"><span id="zv">100%</span></div>
+</div>
+
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const num=s=>parseFloat(String(s).trim().replace(',','.'));
+const fmt=(n,d=1)=>(Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace('.',',');
+const BV=v=>v?'VERDADERO':'FALSO';
+const chip=v=>`<span class="chip ${v?'t':'f'}">${BV(v)}</span>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;};
+
+/* ---------- encabezados de la hoja ---------- */
+function buildHeaders(){
+  const st=$('#stage');const w=st.clientWidth,h=st.clientHeight;
+  $('#colhdr').innerHTML=Array.from({length:Math.ceil(w/96)+1},(_,i)=>`<div>${L(i)}</div>`).join('');
+  $('#rowhdr').innerHTML=Array.from({length:Math.ceil(h/26)+1},(_,i)=>`<div>${i+1}</div>`).join('');
+}
+function hiHdr(ref){
+  $$('#colhdr div.hh,#rowhdr div.hh').forEach(d=>d.classList.remove('hh'));
+  const m=/^\$?([A-Z]+)\$?(\d+)(?::\$?([A-Z]+)\$?(\d+))?$/.exec(ref||'');if(!m)return;
+  const ci=s=>s.split('').reduce((a,c)=>a*26+c.charCodeAt(0)-64,0)-1;
+  const c1=ci(m[1]),r1=+m[2],c2=m[3]?ci(m[3]):c1,r2=m[4]?+m[4]:r1;
+  const ch=$('#colhdr').children,rh=$('#rowhdr').children;
+  for(let c=Math.min(c1,c2);c<=Math.max(c1,c2);c++)if(ch[c])ch[c].classList.add('hh');
+  for(let r=Math.min(r1,r2);r<=Math.max(r1,r2);r++)if(rh[r-1])rh[r-1].classList.add('hh');
+}
+function setNB(ref,f){ $('#namebox').textContent=ref; $('#formula').textContent=f||''; hiHdr(ref); }
+function spot(el){ if(!el)return; el.classList.remove('spot'); void el.offsetWidth; el.classList.add('spot'); setTimeout(()=>el.classList.remove('spot'),3400); }
+
+/* ---------- cinta de opciones ---------- */
+const I={
+ paste:'<svg viewBox="0 0 32 32"><rect x="7" y="5" width="18" height="23" rx="2" fill="#F3D9A4" stroke="#9C6B12"/><rect x="11" y="3" width="10" height="5" rx="1" fill="#fff" stroke="#555"/></svg>',
+ font:'<svg viewBox="0 0 32 32"><text x="4" y="22" font-size="18" font-weight="700" fill="#333">N</text><text x="17" y="22" font-size="18" font-style="italic" fill="#333">K</text><rect x="4" y="25" width="24" height="3" fill="#C00000"/></svg>',
+ num:'<svg viewBox="0 0 32 32"><rect x="3" y="8" width="26" height="16" fill="#fff" stroke="#777"/><text x="6" y="21" font-size="11" fill="#333">0,00</text></svg>',
+ cond:'<svg viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="24" fill="#fff" stroke="#777"/><rect x="5" y="6" width="10" height="6" fill="#FFC7CE"/><rect x="17" y="6" width="10" height="6" fill="#C6EFCE"/><rect x="5" y="14" width="16" height="5" fill="#5B9BD5"/><rect x="5" y="21" width="8" height="5" fill="#5B9BD5"/></svg>',
+ rules:'<svg viewBox="0 0 32 32"><rect x="3" y="5" width="18" height="4" fill="#777"/><rect x="3" y="14" width="18" height="4" fill="#777"/><rect x="3" y="23" width="18" height="4" fill="#777"/><path d="M26 4l4 6h-8zM26 28l4-6h-8z" fill="#217346"/></svg>',
+ style:'<svg viewBox="0 0 32 32"><rect x="3" y="6" width="12" height="9" fill="#C6EFCE" stroke="#777"/><rect x="17" y="6" width="12" height="9" fill="#FFEB9C" stroke="#777"/><rect x="3" y="18" width="12" height="9" fill="#FFC7CE" stroke="#777"/><rect x="17" y="18" width="12" height="9" fill="#fff" stroke="#777"/></svg>',
+ fx:'<svg viewBox="0 0 32 32"><text x="5" y="23" font-size="20" font-style="italic" font-family="Georgia" fill="#217346">fx</text></svg>',
+ logic:'<svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="2" fill="#E9F5EE" stroke="#217346"/><text x="11" y="23" font-size="18" font-weight="700" fill="#217346">?</text></svg>',
+ sum:'<svg viewBox="0 0 32 32"><text x="7" y="24" font-size="22" fill="#333">Σ</text></svg>',
+ valid:'<svg viewBox="0 0 32 32"><rect x="3" y="4" width="20" height="22" fill="#fff" stroke="#777"/><path d="M6 10h14M6 16h14M6 22h8" stroke="#BBB"/><circle cx="24" cy="23" r="6" fill="#217346"/><path d="M21 23l2 2 4-4" stroke="#fff" stroke-width="2" fill="none"/></svg>',
+ circle:'<svg viewBox="0 0 32 32"><rect x="3" y="8" width="26" height="16" fill="#fff" stroke="#777"/><ellipse cx="16" cy="16" rx="11" ry="7" fill="none" stroke="#E00000" stroke-width="2"/></svg>',
+ sort:'<svg viewBox="0 0 32 32"><text x="3" y="14" font-size="11" fill="#333">A</text><text x="3" y="27" font-size="11" fill="#333">Z</text><path d="M20 5v20m-4-4l4 5 4-5" stroke="#217346" stroke-width="2" fill="none"/></svg>',
+ check:'<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="3" fill="#fff" stroke="#777"/><path d="M9 16l5 5 9-10" stroke="#217346" stroke-width="3" fill="none"/></svg>',
+ full:'<svg viewBox="0 0 32 32"><path d="M4 12V4h8M20 4h8v8M28 20v8h-8M12 28H4v-8" stroke="#333" stroke-width="2.5" fill="none"/></svg>',
+ table:'<svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" fill="#fff" stroke="#777"/><rect x="3" y="5" width="26" height="6" fill="#217346"/><path d="M3 17h26M3 22h26M12 11v16M21 11v16" stroke="#BBB"/></svg>'
+};
+const RB={
+ inicio:[['Portapapeles',[['paste','Pegar']]],['Fuente',[['font','Fuente']]],['Número',[['num','General']]],['Estilos',[['cond','Formato condicional','formato'],['rules','Administrar reglas','reglas'],['style','Estilos de celda']]],['Edición',[['sum','Autosuma']]]],
+ insertar:[['Tablas',[['table','Tabla']]],['Ilustraciones',[['style','Formas']]]],
+ disposicion:[['Configurar página',[['num','Márgenes']]]],
+ formulas:[['Biblioteca de funciones',[['fx','Insertar función','si-simple'],['sum','Autosuma'],['logic','Lógicas','logicas'],['logic','SI anidado','si-anidado']]],['Referencias',[['table','Referencias','formulas']]]],
+ datos:[['Ordenar y filtrar',[['sort','Ordenar']]],['Herramientas de datos',[['valid','Validación de datos','validacion'],['circle','Rodear con un círculo datos no válidos','validacion:circ']]]],
+ revisar:[['Revisión',[['check','Autoevaluación','quiz'],['check','Errores comunes','errores']]]],
+ vista:[['Ventana',[['full','Pantalla completa','*fs']]]]
+};
+const TABS=[['archivo','Archivo'],['inicio','Inicio'],['insertar','Insertar'],['disposicion','Disposición de página'],['formulas','Fórmulas'],['datos','Datos'],['revisar','Revisar'],['vista','Vista']];
+$('#tabs').innerHTML=TABS.map(([k,t])=>`<div class="tab${k==='archivo'?' file':''}" data-t="${k}">${t}</div>`).join('');
+function showRibbon(k){
+  if(!RB[k])k='inicio';
+  $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.t===k));
+  $('#ribbon').innerHTML=RB[k].map(([g,bs])=>`<div class="grp"><div class="grp-b">${bs.map(([ic,t,go])=>`<button class="rb${go?'':' dim'}" ${go?`data-rgo="${go}"`:''}>${I[ic]}<span>${t}</span></button>`).join('')}</div><div class="grp-l">${g}</div></div>`).join('');
+}
+$('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;if(t.dataset.t==='archivo'){go(0);return;}showRibbon(t.dataset.t);});
+$('#ribbon').addEventListener('click',e=>{const b=e.target.closest('[data-rgo]');if(!b)return;const g=b.dataset.rgo;
+  if(g==='*fs'){toggleFS();return;}
+  const [id,act]=g.split(':');goId(id);if(act==='circ')setTimeout(()=>$('#vCirc').click(),300);});
+
+/* ---------- navegación ---------- */
+const slides=$$('.slide');let cur=0;
+$('#tabsWrap').innerHTML=slides.map((s,i)=>`<div class="stab" data-i="${i}">${s.dataset.name}</div>`).join('');
+const stabs=$$('.stab');
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  slides[cur].classList.remove('on');cur=i;const s=slides[i];s.classList.add('on');s.scrollTop=0;
+  stabs.forEach((t,j)=>t.classList.toggle('on',j===i));stabs[i].scrollIntoView({block:'nearest',inline:'nearest'});
+  showRibbon(s.dataset.tab);setNB(s.dataset.ref||'A1',s.dataset.f||'');
+  $('#pos').textContent=`Hoja ${i+1} de ${slides.length}`;$('#agg').textContent='';
+  try{history.replaceState(null,'','#'+s.id);}catch(e){}
+}
+function goId(id){const i=slides.findIndex(s=>s.id===id);if(i>=0)go(i);}
+$('#tabsWrap').addEventListener('click',e=>{const t=e.target.closest('.stab');if(t)go(+t.dataset.i);});
+$('#prevBtn').onclick=()=>go(cur-1);$('#nextBtn').onclick=()=>go(cur+1);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();goId(a.dataset.go);}});
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,select,textarea')||$('#vModal').classList.contains('on'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}
+  else if(e.key==='Home'){go(0);}else if(e.key==='End'){go(slides.length-1);}
+});
+function toggleFS(){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}catch(e){}}
+$('#fsBtn').onclick=toggleFS;
+$('#zoom').oninput=e=>{const v=+e.target.value;document.documentElement.style.fontSize=(16*v/100)+'px';$('#zv').textContent=v+'%';};
+window.addEventListener('resize',buildHeaders);
+
+/* ---------- datos compartidos ---------- */
+const DS=[['Ana',8.6,9.2,''],['Luis',6.4,7.0,''],['María',9.5,9.1,''],['Jorge',4.2,5.0,'Retirado'],['Sofía',7.8,6.9,''],['Pedro',3.9,4.8,''],['Valeria',9.0,8.4,''],['Diego',6.9,4.5,'Retirado']]
+ .map(([a,b,c,r])=>{const d=(b+c)/2;return{A:a,B:b,C:c,D:d,E:r||(d>=7?'Aprobado':'Supletorio')};});
+const COLS=['A','B','C','D','E'],HEAD={A:'Estudiante',B:'Nota 1',C:'Nota 2',D:'Promedio',E:'Estado'};
+
+/* ===== 2. Componentes ===== */
+(function(){
+  const data=[['Estudiante','Nota','Asistencia','Estado'],['Ana',8.6,.92],['Luis',6.4,.98],['María',9.3,.76],['Jorge',5.5,.85],['Sofía',7.8,.90],['Promedio']];
+  const cell=(r,c)=>{ // r,c 0-based
+    if(r===0)return{v:data[0][c],f:data[0][c]};
+    if(r===6){if(c===0)return{v:'Promedio',f:'Promedio'};
+      if(c===1){const a=data.slice(1,6).map(x=>x[1]);const m=a.reduce((s,x)=>s+x,0)/5;return{v:fmt(m,2),f:'=PROMEDIO(B2:B6)',n:m};}
+      if(c===2){const a=data.slice(1,6).map(x=>x[2]);const m=a.reduce((s,x)=>s+x,0)/5;return{v:Math.round(m*100)+'%',f:'=PROMEDIO(C2:C6)',n:m};}
+      return{v:'',f:''};}
+    const row=data[r];
+    if(c===0)return{v:row[0],f:row[0]};
+    if(c===1)return{v:fmt(row[1]),f:fmt(row[1]),n:row[1]};
+    if(c===2)return{v:Math.round(row[2]*100)+'%',f:Math.round(row[2]*100)+'%',n:row[2]};
+    return{v:row[1]>=7?'Aprobado':'Supletorio',f:`=SI(B${r+1}>=7;"Aprobado";"Supletorio")`};
+  };
+  const t=$('#cgrid');let h='<tr><th></th>'+['A','B','C','D'].map((l,c)=>`<th data-col="${c}" style="cursor:pointer">${l}</th>`).join('')+'</tr>';
+  for(let r=0;r<7;r++){h+=`<tr><th data-row="${r}" style="cursor:pointer">${r+1}</th>`;for(let c=0;c<4;c++){const x=cell(r,c);h+=`<td data-r="${r}" data-c="${c}" class="click${r===0?' h':''}${(c===1||c===2)&&r>0?' num':''}">${esc(x.v)}</td>`;}h+='</tr>';}
+  t.innerHTML=h;
+  let a=null,b=null,drag=false;
+  function paint(){
+    const r1=Math.min(a[0],b[0]),r2=Math.max(a[0],b[0]),c1=Math.min(a[1],b[1]),c2=Math.max(a[1],b[1]);
+    $$('td',t).forEach(td=>{const r=+td.dataset.r,c=+td.dataset.c;td.classList.toggle('rg',r>=r1&&r<=r2&&c>=c1&&c<=c2&&!(r===a[0]&&c===a[1]));td.classList.toggle('sel',r===a[0]&&c===a[1]);});
+    const ref1=L(c1)+(r1+1),ref2=L(c2)+(r2+1);const single=r1===r2&&c1===c2;const x=cell(a[0],a[1]);
+    setNB(single?ref1:ref1+':'+ref2,x.f);
+    const nums=[];let cnt=0;for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++){const y=cell(r,c);if(y.v!=='')cnt++;if(y.n!==undefined&&r<6)nums.push(y.n);}
+    if(single){$('#cinfo').innerHTML=`Celda activa <b>${ref1}</b>: columna ${L(a[1])}, fila ${a[0]+1}. ${String(x.f).startsWith('=')?'La celda muestra el <b>resultado</b>; la barra de fórmulas muestra la <b>fórmula</b>.':''}`;$('#agg').textContent='';}
+    else{const nr=r2-r1+1,nc=c2-c1+1;$('#cinfo').innerHTML=`Rango <b>${ref1}:${ref2}</b> = ${nr*nc} celdas (${nr} filas × ${nc} columnas).`;
+      $('#agg').textContent=nums.length?`Promedio: ${fmt(nums.reduce((s,v)=>s+v,0)/nums.length,2)}   Recuento: ${cnt}   Suma: ${fmt(nums.reduce((s,v)=>s+v,0),2)}`:`Recuento: ${cnt}`;}
+  }
+  t.addEventListener('mousedown',e=>{const td=e.target.closest('td');if(td){a=b=[+td.dataset.r,+td.dataset.c];drag=true;paint();return;}
+    const th=e.target.closest('th');if(!th)return;
+    if(th.dataset.col!==undefined){const c=+th.dataset.col;a=[0,c];b=[6,c];paint();setNB(L(c)+':'+L(c),'');$('#cinfo').innerHTML=`Columna <b>${L(c)}</b> completa (en Excel: ${L(c)}1:${L(c)}1048576).`;}
+    if(th.dataset.row!==undefined){const r=+th.dataset.row;a=[r,0];b=[r,3];paint();setNB((r+1)+':'+(r+1),'');$('#cinfo').innerHTML=`Fila <b>${r+1}</b> completa (en Excel: A${r+1}:XFD${r+1}).`;}
+  });
+  t.addEventListener('mouseover',e=>{if(!drag)return;const td=e.target.closest('td');if(td){b=[+td.dataset.r,+td.dataset.c];paint();}});
+  document.addEventListener('mouseup',()=>drag=false);
+  const C=[
+    ['Libro','Archivo de Excel (.xlsx) que contiene una o varias hojas. Su nombre aparece en la barra de título.','#titlebar'],
+    ['Hoja','Cada pestaña inferior es una hoja: una cuadrícula de filas y columnas. Puedes renombrarlas, moverlas o agregar más con ＋.','#sheettabs'],
+    ['Celda','Intersección de una columna y una fila. Se nombra con su referencia: columna + fila (B3).','cell'],
+    ['Rango','Conjunto rectangular de celdas, escrito con dos puntos: B2:C4 significa “desde B2 hasta C4”.','range'],
+    ['Columna','Se identifica con letras (A, B, C… XFD) en el encabezado superior.','#colhdr'],
+    ['Fila','Se identifica con números (1, 2, 3… 1 048 576) en el encabezado izquierdo.','#rowhdr'],
+    ['Cuadro de nombres','Muestra la referencia de la celda activa o el nombre de un rango. También sirve para saltar a una celda escribiendo su referencia.','#namebox'],
+    ['Barra de fórmulas','Muestra el contenido real de la celda: si hay una fórmula, aquí se ve la fórmula y en la celda, el resultado.','#fbar'],
+    ['Cinta de opciones','Pestañas (Inicio, Fórmulas, Datos…) con grupos de comandos. Formato condicional está en Inicio; Validación de datos, en Datos.','#ribbon'],
+    ['Barra de estado','Muestra el modo (Listo, Introducir) y cálculos rápidos del rango seleccionado: promedio, recuento y suma.','#status']
+  ];
+  $('#comps').innerHTML=C.map((x,i)=>`<button class="btn" data-ci="${i}">${x[0]}</button>`).join('');
+  $('#comps').addEventListener('click',e=>{const bt=e.target.closest('[data-ci]');if(!bt)return;const x=C[+bt.dataset.ci];
+    $$('#comps .btn').forEach(z=>z.classList.toggle('on',z===bt));$('#cdef').innerHTML=`<b>${x[0]}</b><br>${x[1]}`;
+    if(x[2]==='cell'){a=b=[2,1];paint();spot($('#cgrid td[data-r="2"][data-c="1"]'));}
+    else if(x[2]==='range'){a=[1,1];b=[3,2];paint();spot($('#cgrid'));}
+    else{spot($(x[2]));if(x[2]==='#ribbon')spot($('#tabs'));}
+  });
+})();
+
+/* ===== 3. Fórmulas ===== */
+(function(){
+  const ops=[['=','igual a',(a,b)=>a===b],['>','mayor que',(a,b)=>a>b],['<','menor que',(a,b)=>a<b],['>=','mayor o igual que',(a,b)=>a>=b],['<=','menor o igual que',(a,b)=>a<=b],['<>','distinto de',(a,b)=>a!==b]];
+  function draw(){const a=num($('#fa').value),b=num($('#fb').value);
+    $('#opsT').innerHTML='<tr><th>Operador</th><th>Significado</th><th>Fórmula</th><th>Resultado</th></tr>'+ops.map(([o,m,fn],i)=>`<tr><td class="mono" style="text-align:center;font-weight:700">${esc(o)}</td><td>${m}</td><td class="mono">=A1${esc(o)}B1</td><td class="click" data-i="${i}">${isNaN(a)||isNaN(b)?'<span class="chip n">#¡VALOR!</span>':chip(fn(a,b))}</td></tr>`).join('');}
+  $('#fa').oninput=draw;$('#fb').oninput=draw;draw();
+  $('#opsT').addEventListener('click',e=>{const td=e.target.closest('td[data-i]');if(td)setNB('C'+(+td.dataset.i+2),'=A1'+ops[+td.dataset.i][0]+'B1');});
+  const notas=[8.6,6.4,9.3,5.5],base={rel:'=B2*F1',abs:'=B2*$F$1',mix:'=B2*F$1'};
+  const info={rel:'<b>Relativa:</b> al copiar, <i>todas</i> las filas avanzan. F1 se convierte en F2, F3… que están vacías: el resultado es 0. Error típico.',
+    abs:'<b>Absoluta:</b> el signo $ fija la columna y la fila. $F$1 nunca cambia al copiar. Atajo: F4 sobre la referencia.',
+    mix:'<b>Mixta:</b> F$1 fija solo la fila. Al copiar hacia abajo funciona; al copiar hacia la derecha la columna sí cambiaría. Las mixtas son clave en el formato condicional con fórmulas ($E2).'};
+  const shift=(f,k)=>f.replace(/(\$?)([A-Z]+)(\$?)(\d+)/g,(m,d1,c,d2,r)=>d1+c+d2+(d2?r:(+r+k)));
+  function draw2(t){$$('#refBtns .btn').forEach(b=>b.classList.toggle('on',b.dataset.r===t));
+    let h='<tr><th>Celda</th><th>Fórmula copiada</th><th>Nota</th><th>Resultado</th></tr>';
+    notas.forEach((n,k)=>{const f=shift(base[t],k);const fr=+(/F\$?(\d+)/.exec(f)[1]);const v=fr===1?n*.4:0;
+      h+=`<tr><td class="h">C${k+2}</td><td class="mono">${f}</td><td class="num">${fmt(n)}</td><td class="num">${fr===1?fmt(v,2):'<span class="chip f">0 · F'+fr+' vacía</span>'}</td></tr>`;});
+    $('#refT').innerHTML=h;$('#refInfo').innerHTML=info[t];}
+  $('#refBtns').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){draw2(b.dataset.r);setNB('C2',base[b.dataset.r]);}});draw2('rel');
+})();
+
+/* ===== 4. Y O NO ===== */
+(function(){
+  const TT={Y:[[1,1,1],[1,0,0],[0,1,0],[0,0,0]],O:[[1,1,1],[1,0,1],[0,1,1],[0,0,0]],N:[[1,0],[0,1]]};
+  function tt(id,rows,hd,act){$(id).innerHTML='<tr>'+hd.map(x=>`<th>${x}</th>`).join('')+'</tr>'+rows.map((r,i)=>`<tr class="${i===act?'act':''}">${r.map(v=>`<td>${BV(v)}</td>`).join('')}</tr>`).join('');}
+  function draw(){const n=+$('#lgN').value,a=+$('#lgA').value;$('#lgNv').textContent=fmt(n);$('#lgAv').textContent=a+'%';
+    const c1=n>=7,c2=a>=70;$('#c1').innerHTML=chip(c1);$('#c2').innerHTML=chip(c2);
+    $('#oY').innerHTML=chip(c1&&c2);$('#oO').innerHTML=chip(c1||c2);$('#oN').innerHTML=chip(!c1);
+    const idx=(c1?0:2)+(c2?0:1);
+    tt('#tY',TT.Y,['Cond. 1','Cond. 2','Y'],idx);tt('#tO',TT.O,['Cond. 1','Cond. 2','O'],idx);tt('#tN',TT.N,['Cond. 1','NO'],c1?0:1);}
+  $('#lgN').oninput=draw;$('#lgA').oninput=draw;draw();
+  $('#oY').closest('.card').onclick=()=>setNB('D2','=Y(B2>=7;C2>=70%)');
+  $('#oO').closest('.card').onclick=()=>setNB('E2','=O(B2>=7;C2>=70%)');
+  $('#oN').closest('.card').onclick=()=>setNB('F2','=NO(B2>=7)');
+})();
+
+/* ===== 5. Caso ===== */
+(function(){
+  const D=[['Ana',8.6,92],['Luis',7.4,98],['María',9.3,76],['Jorge',6.5,85],['Sofía',8.1,81]];
+  const F={D:r=>`=Y(B${r}>=8;C${r}>=80%)`,E:r=>`=O(B${r}>=9;C${r}>=95%)`,F:r=>`=NO(B${r}>=7)`};
+  const res=d=>({D:d[1]>=8&&d[2]>=80,E:d[1]>=9||d[2]>=95,F:!(d[1]>=7)});
+  function build(){let h='<tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><th>1</th><td class="h">Estudiante</td><td class="h">Promedio</td><td class="h">Asistencia</td><td class="h">Beca (Y)</td><td class="h">Mención (O)</td><td class="h">Tutoría (NO)</td></tr>';
+    D.forEach((d,i)=>{const r=i+2;h+=`<tr><th>${r}</th><td>${d[0]}</td><td><input class="cell" data-i="${i}" data-k="1" value="${fmt(d[1])}"></td><td><input class="cell" data-i="${i}" data-k="2" value="${d[2]}%"></td>`+['D','E','F'].map(c=>`<td class="click" data-c="${c}" data-r="${r}" id="cs${c}${r}"></td>`).join('')+'</tr>';});
+    $('#casoT').innerHTML=h;calc();}
+  function calc(){D.forEach((d,i)=>{const v=res(d);['D','E','F'].forEach(c=>{$('#cs'+c+(i+2)).innerHTML=chip(v[c]);});});['Y','O','N'].forEach(k=>{if($('#ans'+k).dataset.shown)showAns(k);});}
+  $('#casoT').addEventListener('input',e=>{const x=e.target;if(!x.dataset.i)return;const v=num(x.value.replace('%',''));if(!isNaN(v)){D[+x.dataset.i][+x.dataset.k]=v;calc();}});
+  $('#casoT').addEventListener('click',e=>{const td=e.target.closest('td[data-c]');if(!td)return;$$('#casoT td.sel').forEach(z=>z.classList.remove('sel'));td.classList.add('sel');setNB(td.dataset.c+td.dataset.r,F[td.dataset.c](td.dataset.r));});
+  function showAns(k){const col={Y:'D',O:'E',N:'F'}[k];const names=D.filter(d=>res(d)[col]).map(d=>d[0]);const el=$('#ans'+k);el.dataset.shown=1;el.innerHTML=names.length?`<span class="chip t">${names.join(', ')}</span>`:'<span class="chip f">Nadie</span>';}
+  $$('#caso [data-ans]').forEach(b=>b.onclick=()=>showAns(b.dataset.ans));
+  build();
+})();
+
+/* ===== 6. SI simple ===== */
+(function(){
+  function draw(){const n=+$('#siN').value,u=num($('#siU').value),tv=$('#siV').value,fv=$('#siF').value,a=+$('#siA').value;
+    $('#siNv').textContent=fmt(n);$('#siAv').textContent=a+'%';const ok=n>=u;const us=isNaN(u)?'?':String(u).replace('.',',');
+    $('#siFml').innerHTML=`=SI(<span class="s1">B2&gt;=${esc(us)}</span>;<span class="s2 ${ok?'win':'dim'}">"${esc(tv)}"</span>;<span class="s3 ${ok?'dim':'win'}">"${esc(fv)}"</span>)`;
+    $('#siSteps').innerHTML=`<li>Lee B2 = <b>${fmt(n)}</b></li><li>Evalúa ${fmt(n)} &gt;= ${esc(us)} → ${chip(ok)}</li><li>Devuelve <b>${ok?'valor_si_verdadero':'valor_si_falso'}</b></li>`;
+    $('#siR').textContent=ok?tv:fv;$('#siR').style.color=ok?'var(--grn)':'var(--red)';
+    const c1=n>=7,c2=a>=70,ok2=c1&&c2;
+    $('#siFml2').innerHTML=`=SI(<span class="s1">Y(B2&gt;=7;C2&gt;=70%)</span>;<span class="s2 ${ok2?'win':'dim'}">"Aprueba"</span>;<span class="s3 ${ok2?'dim':'win'}">"Reprueba"</span>)`;
+    $('#siSteps2').innerHTML=`<li>B2&gt;=7 → ${chip(c1)} · C2&gt;=70% → ${chip(c2)}</li><li>Y(…) → ${chip(ok2)}</li><li>SI devuelve <b>${ok2?'"Aprueba"':'"Reprueba"'}</b></li>`;
+    $('#siR2').textContent=ok2?'Aprueba':'Reprueba';$('#siR2').style.color=ok2?'var(--grn)':'var(--red)';
+    if(slides[cur].id==='si-simple')setNB('D2',`=SI(B2>=${us};"${tv}";"${fv}")`);}
+  ['siN','siU','siV','siF','siA'].forEach(id=>$('#'+id).addEventListener('input',draw));draw();
+})();
+
+/* ===== 7. SI anidado ===== */
+(function(){
+  const M={ok:[[9,'Excelente'],[7,'Bueno'],[5,'Regular']],ifs:[[9,'Excelente'],[7,'Bueno'],[5,'Regular']],bad:[[5,'Regular'],[7,'Bueno'],[9,'Excelente']]};
+  const ELSE='Insuficiente';let mode='ok';
+  function draw(){const n=+$('#naN').value;$('#naNv').textContent=fmt(n);const T=M[mode];
+    let hit=-1;for(let i=0;i<T.length;i++){if(n>=T[i][0]){hit=i;break;}}
+    const label=hit>=0?T[hit][1]:ELSE;
+    let fl='';T.forEach(([t,l],i)=>{const st=hit===-1||i<hit?'no':(i===hit?'yes':'');
+      fl+=`<div class="fcol"><div class="dec ${st}"><span>¿B2&gt;=${t}?</span></div><div class="arr">SÍ ↓</div><div class="out ${i===hit?'win':''}">"${l}"</div></div><div class="harr">NO<b>→</b></div>`;});
+    fl+=`<div class="fcol"><div class="arr" style="margin-top:.7rem">ninguna se cumplió</div><div class="out ${hit===-1?'win':''}">"${ELSE}"</div></div>`;
+    $('#naFlow').innerHTML=fl;
+    let f;
+    if(mode==='ifs'){f='=SI.CONJUNTO('+T.map(([t,l],i)=>`<span>B2&gt;=${t}</span>;<span class="${i===hit?'win':'dim'}">"${l}"</span>;`).join('')+`<span>VERDADERO</span>;<span class="${hit===-1?'win':'dim'}">"${ELSE}"</span>)`;}
+    else{f='='+T.map(([t,l],i)=>`SI(<span>B2&gt;=${t}</span>;<span class="${i===hit?'win':'dim'}">"${l}"</span>;`).join('')+`<span class="${hit===-1?'win':'dim'}">"${ELSE}"</span>`+')'.repeat(T.length);}
+    $('#naFml').innerHTML=f;$('#naR').textContent=label;
+    const plain=$('#naFml').textContent;setNB('E2',plain);
+    let info;
+    if(mode==='bad'){const exp=n>=9?'Excelente':n>=7?'Bueno':n>=5?'Regular':ELSE;
+      info=exp!==label?`<b>¡Error lógico!</b> Con ${fmt(n)} se esperaba <b>${exp}</b>, pero la primera prueba (B2&gt;=5) ya es VERDADERA y Excel deja de evaluar. Las notas altas nunca llegan a “Bueno” ni a “Excelente”. Solución: empezar por la condición más exigente (&gt;=9).`
+        :`Con ${fmt(n)} el resultado coincide por casualidad. Prueba con 9,5 o con 8: verás el problema de este orden.`;}
+    else if(mode==='ifs')info='<b>SI.CONJUNTO</b> evalúa pares prueba;valor sin anidar paréntesis. El último par <span class="mono">VERDADERO;"Insuficiente"</span> actúa como “en cualquier otro caso”. Disponible en Excel 2019, 2021 y Microsoft 365.';
+    else info=`Se evaluaron <b>${hit===-1?T.length:hit+1}</b> prueba(s). Cada SI anidado abre un paréntesis: cuenta que haya <b>${T.length}</b> de cierre al final. Excel admite hasta 64 niveles de anidamiento.`;
+    $('#naInfo').innerHTML=info;}
+  $('#naN').oninput=draw;
+  $('#naBtns').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;$$('#naBtns .btn').forEach(x=>x.classList.toggle('on',x===b));draw();});
+  draw();
+})();
+
+/* ===== 8. Validación ===== */
+(function(){
+  const log=[];let circles=false;
+  const OPN={between:'entre',notBetween:'no está entre',eq:'igual a',neq:'no igual a',gt:'mayor que',lt:'menor que',gte:'mayor o igual que',lte:'menor o igual que'};
+  const TYN={any:'Cualquier valor',whole:'Número entero',decimal:'Decimal',list:'Lista',date:'Fecha',length:'Longitud del texto',custom:'Personalizada'};
+  const show=(cls,on)=>$$('.'+cls).forEach(e=>e.style.display=on?'':'none');
+  function ui(){const t=$('#vType').value,op=$('#vOp').value;const range=op==='between'||op==='notBetween';
+    const hasOp=['whole','decimal','date','length'].includes(t);
+    show('vOp',hasOp);show('vMin',hasOp);show('vMax',hasOp&&range);show('vSrc',t==='list');show('vCus',t==='custom');
+    $('#vMinL').textContent=t==='date'?(range?'Fecha inicial:':'Fecha:'):(range?'Mínimo:':'Valor:');
+    $('#vMaxL').textContent=t==='date'?'Fecha final:':'Máximo:';
+    $('#vList').innerHTML=t==='list'?$('#vSrc').value.split(';').map(s=>`<option value="${esc(s.trim())}">`).join(''):'';
+    const s=$('#vErS').value;$('#vErInfo').innerHTML={stop:'<b>Detener:</b> no permite ingresar el dato. Botones: Reintentar / Cancelar.',warn:'<b>Advertencia:</b> pregunta “¿Desea continuar?”. Con <b>Sí</b> el dato inválido se queda.',info:'<b>Información:</b> solo avisa. Con <b>Aceptar</b> el dato inválido se queda.'}[s];
+    setNB('B2',`Validación: ${TYN[t]}${hasOp?' · '+OPN[op]+' '+$('#vMin').value+(range?' y '+$('#vMax').value:''):''}${t==='list'?' · Origen: '+$('#vSrc').value:''}${t==='custom'?' · '+$('#vCus').selectedOptions[0].text:''}`);}
+  const pd=s=>{const m=/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/.exec(String(s).trim());if(!m)return NaN;const d=new Date(+m[3],+m[2]-1,+m[1]);return d.getMonth()===+m[2]-1?d.getTime():NaN;};
+  function cmp(v,a,b){const op=$('#vOp').value;if(isNaN(v)||isNaN(a))return false;
+    switch(op){case'between':return !isNaN(b)&&v>=a&&v<=b;case'notBetween':return !isNaN(b)&&(v<a||v>b);case'eq':return v===a;case'neq':return v!==a;case'gt':return v>a;case'lt':return v<a;case'gte':return v>=a;case'lte':return v<=a;}return false;}
+  function validate(raw,exclude){const t=$('#vType').value;const s=String(raw).trim();
+    if(t==='any')return true;
+    if(t==='whole'){const n=num(s);return /^-?\d+([.,]0+)?$/.test(s)&&cmp(n,num($('#vMin').value),num($('#vMax').value));}
+    if(t==='decimal'){if(!/^-?\d+([.,]\d+)?$/.test(s))return false;return cmp(num(s),num($('#vMin').value),num($('#vMax').value));}
+    if(t==='list')return $('#vSrc').value.split(';').map(x=>x.trim().toLowerCase()).includes(s.toLowerCase());
+    if(t==='date')return cmp(pd(s),pd($('#vMin').value),pd($('#vMax').value));
+    if(t==='length')return cmp(s.length,num($('#vMin').value),num($('#vMax').value));
+    if(t==='custom'){const c=$('#vCus').value;
+      if(c==='num')return /^-?\d+([.,]\d+)?$/.test(s);
+      if(c==='ced')return /^\d{10}$/.test(s);
+      if(c==='dup')return log.filter((x,i)=>i!==exclude&&x.v.toLowerCase()===s.toLowerCase()).length===0;}
+    return true;}
+  function renderLog(){let h='<tr><th></th><th>B</th><th>Al ingresar</th></tr>';
+    if(!log.length)h+='<tr><th>3</th><td colspan="2" class="lbl">Aún no hay datos.</td></tr>';
+    log.forEach((x,i)=>{const bad=circles&&!validate(x.v,i);h+=`<tr><th>${i+3}</th><td class="${bad?'circ':''}">${esc(x.v)}</td><td>${x.ok?'<span class="chip t">cumplía</span>':'<span class="chip f">no cumplía · '+x.how+'</span>'}</td></tr>`;});
+    $('#vLog').innerHTML=h;}
+  function accept(v,ok,how){log.push({v,ok,how});renderLog();$('#vCell').value='';$('#vCell').focus();}
+  const ICO={stop:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#C42B1C"/><path d="M13 13l14 14M27 13L13 27" stroke="#fff" stroke-width="4"/></svg>',
+    warn:'<svg viewBox="0 0 40 40"><path d="M20 3l18 33H2z" fill="#F7C600"/><rect x="18" y="13" width="4" height="13" fill="#222"/><rect x="18" y="29" width="4" height="4" fill="#222"/></svg>',
+    info:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#0F6CBD"/><rect x="18" y="17" width="4" height="13" fill="#fff"/><rect x="18" y="10" width="4" height="4" fill="#fff"/></svg>'};
+  function closeM(){$('#vModal').classList.remove('on');$('#mode').textContent='Listo';}
+  function alertBox(raw){const s=$('#vErS').value;const title=$('#vErT').value||'Microsoft Excel';
+    const msg=$('#vErM').value||'Este valor no coincide con las restricciones de validación de datos definidas para esta celda.';
+    const btns={stop:[['Reintentar','retry',1],['Cancelar','cancel'],['Ayuda','help']],warn:[['Sí','yes'],['No','retry',1],['Cancelar','cancel'],['Ayuda','help']],info:[['Aceptar','yes',1],['Cancelar','cancel'],['Ayuda','help']]}[s];
+    $('#vAlert').innerHTML=`<div class="alert-t"><span>${esc(title)}</span><span>✕</span></div><div class="alert-b">${ICO[s]}<div>${esc(msg)}${s==='warn'?'<br><br>¿Desea continuar?':''}</div></div><div class="alert-f">${btns.map(([t,a,p])=>`<button class="btn${p?' pri':''}" data-a="${a}">${t}</button>`).join('')}</div>`;
+    $('#vModal').classList.add('on');$('#mode').textContent='Introducir';
+    const pri=$('#vAlert .btn.pri');if(pri)pri.focus();
+    $('#vAlert').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+      if(a==='help')return;closeM();
+      if(a==='retry'){$('#vCell').focus();$('#vCell').select();}
+      else if(a==='cancel'){$('#vCell').value='';$('#vCell').focus();}
+      else if(a==='yes')accept(raw,false,s==='warn'?'aceptado con Sí':'aceptado con Aceptar');};}
+  function submit(){const raw=$('#vCell').value;if(raw.trim()==='')return;
+    if(validate(raw))accept(raw.trim(),true,'');
+    else if(!$('#vErOn').checked)accept(raw.trim(),false,'sin mensaje de error');
+    else alertBox(raw.trim());}
+  $('#vGo').onclick=submit;
+  $('#vCell').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit();}});
+  $('#vCell').addEventListener('focus',()=>{if($('#vInOn').checked&&($('#vInT').value||$('#vInM').value)){$('#vTip').innerHTML=`<b>${esc($('#vInT').value)}</b>${esc($('#vInM').value)}`;$('#vTip').style.display='block';}});
+  $('#vCell').addEventListener('blur',()=>setTimeout(()=>$('#vTip').style.display='none',150));
+  $('#vCirc').onclick=()=>{circles=true;renderLog();const bad=log.filter((x,i)=>!validate(x.v,i)).length;$('#agg').textContent=`Datos no válidos marcados: ${bad}`;};
+  $('#vClr').onclick=()=>{circles=false;renderLog();$('#agg').textContent='';};
+  $('#vReset').onclick=()=>{log.length=0;circles=false;renderLog();};
+  $$('.dtab').forEach(t=>t.onclick=()=>{$$('.dtab').forEach(x=>x.classList.toggle('on',x===t));$$('.dpane').forEach(p=>p.classList.toggle('on',p.id===t.dataset.p));});
+  ['vType','vOp','vMin','vMax','vSrc','vCus','vErS'].forEach(id=>$('#'+id).addEventListener('input',ui));
+  const P={
+    nota:{t:'decimal',op:'between',a:'0',b:'10',it:'Nota del parcial',im:'Ingrese una nota entre 0 y 10. Use coma decimal (ej.: 8,5).',et:'Nota no válida',em:'La nota debe estar entre 0 y 10.'},
+    edad:{t:'whole',op:'between',a:'16',b:'60',it:'Edad',im:'Número entero entre 16 y 60.',et:'Edad no válida',em:'Ingrese una edad entera entre 16 y 60.'},
+    par:{t:'list',src:'A;B;C;D',it:'Paralelo',im:'Elija A, B, C o D de la lista.',et:'Paralelo inexistente',em:'Solo existen los paralelos A, B, C y D.'},
+    fecha:{t:'date',op:'between',a:'01/12/2026',b:'31/12/2026',it:'Fecha de entrega',im:'Formato dd/mm/aaaa, dentro de diciembre de 2026.',et:'Fecha fuera de plazo',em:'La fecha debe estar entre el 01/12/2026 y el 31/12/2026.'},
+    ced:{t:'length',op:'eq',a:'10',it:'Cédula',im:'Escriba los 10 dígitos de la cédula.',et:'Cédula incompleta',em:'La cédula debe tener exactamente 10 caracteres.'},
+    dup:{t:'custom',cus:'dup',it:'Código único',im:'No se puede repetir un valor ya registrado.',et:'Valor duplicado',em:'Ese valor ya existe en la columna.'}
+  };
+  $('#vPre').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;const p=P[b.dataset.pre];
+    $$('#vPre .btn').forEach(x=>x.classList.toggle('on',x===b));
+    $('#vType').value=p.t;if(p.op)$('#vOp').value=p.op;if(p.a!==undefined)$('#vMin').value=p.a;if(p.b!==undefined)$('#vMax').value=p.b;if(p.src)$('#vSrc').value=p.src;if(p.cus)$('#vCus').value=p.cus;
+    $('#vInT').value=p.it;$('#vInM').value=p.im;$('#vErT').value=p.et;$('#vErM').value=p.em;log.length=0;circles=false;renderLog();ui();});
+  renderLog();ui();
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#vModal').classList.contains('on')){closeM();$('#vCell').focus();}});
+})();
+
+/* ===== motor de formato condicional ===== */
+function evalCell(rules,row,col,ctx){const st={},tr=[];let stopped=false;const v=row[col];
+  for(const r of rules){
+    if(!r.cols.includes(col)){tr.push({r,s:'na'});continue;}
+    if(stopped){tr.push({r,s:'skip'});continue;}
+    if(!r.test(row,v,ctx,col)){tr.push({r,s:'no'});continue;}
+    const fx=typeof r.fmt==='function'?r.fmt(row,v,ctx,col):r.fmt;const ap=[],ig=[];
+    for(const k in fx){if(st[k]===undefined){st[k]=fx[k];ap.push(k);}else ig.push(k);}
+    tr.push({r,s:'yes',ap,ig});if(r.stop)stopped=true;}
+  return{st,tr};}
+function cellHTML(row,col,st){const v=row[col];const txt=typeof v==='number'?fmt(v):esc(v);
+  let style='';if(st.bg)style+=`background:${st.bg};`;if(st.color)style+=`color:${st.color};`;if(st.strike)style+='text-decoration:line-through;';
+  const bar=st.bar?`<div class="bar" style="width:${st.bar.w}%;background:linear-gradient(90deg,${st.bar.c},#fff0)"></div>`:'';
+  const ico=st.icon?`<span class="ico" style="color:${st.icon.c}">${st.icon.s}</span>`:'';
+  return{style,inner:`${bar}<span class="val">${ico}${txt}</span>`};}
+function ctxOf(){const D=DS.map(r=>r.D),B=DS.map(r=>r.B),C=DS.map(r=>r.C);const sD=[...D].sort((a,b)=>b-a);const sB=[...B].sort((a,b)=>a-b);
+  return{dMin:Math.min(...D),dMax:Math.max(...D),top3:sD[2],bMin:sB[0],bMax:sB[sB.length-1],bMed:(sB[3]+sB[4])/2,cMin:Math.min(...C),cMax:Math.max(...C)};}
+const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));const A=p(a),B2=p(b);return'#'+A.map((x,i)=>Math.round(x+(B2[i]-x)*t).toString(16).padStart(2,'0')).join('');};
+function tableHTML(id,rules,clickable){const ctx=ctxOf();let h='<tr><th></th>'+COLS.map(c=>`<th>${c}</th>`).join('')+'</tr><tr><th>1</th>'+COLS.map(c=>`<td class="h">${HEAD[c]}</td>`).join('')+'</tr>';
+  DS.forEach((row,i)=>{h+=`<tr><th>${i+2}</th>`;COLS.forEach(c=>{const {st}=evalCell(rules,row,c,ctx);const x=cellHTML(row,c,st);h+=`<td class="${typeof row[c]==='number'?'num ':''}${clickable?'click':''}" data-c="${c}" data-i="${i}" style="${x.style}">${x.inner}</td>`;});h+='</tr>';});
+  $(id).innerHTML=h;}
+
+/* ===== 9. Formato condicional ===== */
+(function(){
+  const R=[
+   {k:'formula',name:'Fórmula: =$E2="Retirado"',sw:'#D9D9D9',cols:'ABCDE',test:r=>r.E==='Retirado',fmt:{bg:'#D9D9D9',color:'#7F7F7F',strike:true},info:'<b>Utilice una fórmula</b> (Nueva regla › Utilice una fórmula…): <span class="mono">=$E2="Retirado"</span> aplicada a A2:E9 pinta la <b>fila completa</b>. El $ fija la columna E; la fila queda relativa.'},
+   {k:'res',name:'Resaltar: es menor que 7',sw:'#FFC7CE',cols:'BCD',test:(r,v)=>v<7,fmt:{bg:'#FFC7CE',color:'#9C0006'},info:'<b>Resaltar reglas de celdas › Es menor que…</b> 7 con “Relleno rojo claro con texto rojo oscuro”. Otras: mayor que, entre, igual a, texto que contiene, fecha, duplicados.'},
+   {k:'top',name:'Superiores: 3 mejores',sw:'#C6EFCE',cols:'D',test:(r,v,x)=>v>=x.top3,fmt:{bg:'#C6EFCE',color:'#006100'},info:'<b>Reglas superiores e inferiores › 10 superiores…</b> cambiado a 3: resalta los tres promedios más altos. También: 10% superior, inferiores, por encima del promedio.'},
+   {k:'bar',name:'Barras de datos',sw:'linear-gradient(90deg,#5B9BD5,#fff)',cols:'D',test:()=>true,fmt:(r,v,x)=>({bar:{w:10+85*(v-x.dMin)/(x.dMax-x.dMin),c:'#5B9BD5'}}),info:'<b>Barras de datos:</b> la longitud de la barra es proporcional al valor dentro del rango. Ideal para comparar promedios de un vistazo.'},
+   {k:'esc',name:'Escala de color (3 colores)',sw:'linear-gradient(90deg,#F8696B,#FFEB84,#63BE7B)',cols:'B',test:()=>true,fmt:(r,v,x)=>({bg:v<=x.bMed?mix('#F8696B','#FFEB84',(v-x.bMin)/(x.bMed-x.bMin)):mix('#FFEB84','#63BE7B',(v-x.bMed)/(x.bMax-x.bMed))}),info:'<b>Escalas de color:</b> verde para los valores altos, amarillo para el punto medio (percentil 50) y rojo para los bajos.'},
+   {k:'ico',name:'Conjunto de iconos (3 flechas)',sw:'#fff',cols:'C',test:()=>true,fmt:(r,v,x)=>{const p=(v-x.cMin)/(x.cMax-x.cMin);return{icon:p>=.67?{s:'▲',c:'#00A050'}:p>=.33?{s:'▶',c:'#E0A800'}:{s:'▼',c:'#D00000'}};},info:'<b>Conjuntos de iconos:</b> por defecto, flecha verde ≥ 67% del rango, amarilla ≥ 33% y roja en el resto. Los umbrales se cambian en “Editar regla”.'}
+  ];
+  const on={};
+  $('#fcGal').innerHTML=R.map(r=>`<button class="btn" data-k="${r.k}"><span class="sw" style="background:${r.sw}"></span>${r.name}</button>`).join('');
+  function draw(){tableHTML('#fcT',R.filter(r=>on[r.k]),false);}
+  $('#fcGal').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const r=R.find(x=>x.k===b.dataset.k);on[r.k]=!on[r.k];b.classList.toggle('on',on[r.k]);
+    $('#fcInfo').innerHTML=(on[r.k]?'':'<span class="lbl">(desactivada)</span> ')+r.info;
+    const rg={formula:'A2:E9',res:'B2:D9',top:'D2:D9',bar:'D2:D9',esc:'B2:B9',ico:'C2:C9'}[r.k];setNB(rg,'Inicio › Formato condicional › '+r.name);draw();});
+  draw();
+})();
+
+/* ===== 10. Administrar reglas ===== */
+(function(){
+  const mk=()=>[
+   {id:'ret',name:'Fórmula: =$E2="Retirado"',cols:'ABCDE',rng:'=$A$2:$E$9',test:r=>r.E==='Retirado',fmt:{bg:'#D9D9D9',strike:true},prev:'background:#D9D9D9;text-decoration:line-through',stop:false},
+   {id:'lt7',name:'Valor de celda < 7',cols:'BCD',rng:'=$B$2:$D$9',test:(r,v)=>v<7,fmt:{bg:'#FFC7CE',color:'#9C0006'},prev:'background:#FFC7CE;color:#9C0006',stop:false},
+   {id:'ge9',name:'Valor de celda >= 9',cols:'BCD',rng:'=$B$2:$D$9',test:(r,v)=>v>=9,fmt:{bg:'#C6EFCE',color:'#006100'},prev:'background:#C6EFCE;color:#006100',stop:false},
+   {id:'bar',name:'Barra de datos',cols:'D',rng:'=$D$2:$D$9',test:()=>true,fmt:(r,v,x)=>({bar:{w:10+85*(v-x.dMin)/(x.dMax-x.dMin),c:'#5B9BD5'}}),prev:'background:linear-gradient(90deg,#5B9BD5,#fff)',stop:false}];
+  const NEW={id:'lt5',name:'Valor de celda < 5',cols:'BCD',rng:'=$B$2:$D$9',test:(r,v)=>v<5,fmt:{bg:'#C00000',color:'#FFFFFF'},prev:'background:#C00000;color:#fff',stop:false};
+  let rules=mk(),pick=0,lastCell=null;
+  const PN={bg:'relleno',color:'color de fuente',strike:'tachado',bar:'barra de datos',icon:'icono'};
+  function draw(){
+    $('#rMgr').innerHTML='<tr><th>#</th><th>Regla (en orden de prioridad)</th><th>Formato</th><th>Se aplica a</th><th>Detener si es verdad</th></tr>'+rules.map((r,i)=>`<tr data-i="${i}" class="${i===pick?'pick':''}"><td class="h">${i+1}</td><td>${esc(r.name)}</td><td><span class="swt" style="${r.prev}">AaBbCc</span></td><td class="mono">${r.rng}</td><td style="text-align:center"><input type="checkbox" data-s="${i}" ${r.stop?'checked':''}></td></tr>`).join('');
+    tableHTML('#rT',rules,true);$('#rNew').disabled=rules.some(r=>r.id==='lt5');if(lastCell)trace(lastCell[0],lastCell[1]);}
+  function trace(c,i){lastCell=[c,i];const row=DS[i];const {tr}=evalCell(rules,row,c,ctxOf());const ref=c+(i+2);setNB(ref,typeof row[c]==='number'?fmt(row[c]):row[c]);
+    $$('#rT td.sel').forEach(z=>z.classList.remove('sel'));const td=$(`#rT td[data-c="${c}"][data-i="${i}"]`);if(td)td.classList.add('sel');
+    $('#rTrace').innerHTML=`<b>Celda ${ref}</b> (${esc(HEAD[c])} de ${esc(row.A)}: ${typeof row[c]==='number'?fmt(row[c]):esc(row[c])})<ol class="trace">`+tr.map(t=>{const n=esc(t.r.name);
+      if(t.s==='na')return`<li class="lbl">${n}: no se aplica a esta columna</li>`;
+      if(t.s==='skip')return`<li>${n}<span class="tag sk">no evaluada: una regla anterior tiene “Detener si es verdad”</span></li>`;
+      if(t.s==='no')return`<li>${n}: la condición es FALSA</li>`;
+      return`<li>${n}: VERDADERA ${t.ap.map(k=>`<span class="tag ap">${PN[k]} aplicado</span>`).join('')}${t.ig.map(k=>`<span class="tag ig">${PN[k]} ignorado (lo fijó una regla de mayor prioridad)</span>`).join('')}${t.r.stop?' <span class="tag sk">detiene las siguientes</span>':''}</li>`;}).join('')+'</ol>';}
+  $('#rMgr').addEventListener('click',e=>{const cb=e.target.closest('[data-s]');if(cb){rules[+cb.dataset.s].stop=cb.checked;pick=+cb.dataset.s;draw();return;}const tr=e.target.closest('tr[data-i]');if(tr){pick=+tr.dataset.i;draw();}});
+  $('#rT').addEventListener('click',e=>{const td=e.target.closest('td[data-c]');if(td)trace(td.dataset.c,+td.dataset.i);});
+  $('#rUp').onclick=()=>{if(pick>0){[rules[pick-1],rules[pick]]=[rules[pick],rules[pick-1]];pick--;draw();}};
+  $('#rDn').onclick=()=>{if(pick<rules.length-1){[rules[pick+1],rules[pick]]=[rules[pick],rules[pick+1]];pick++;draw();}};
+  $('#rDel').onclick=()=>{if(!rules.length)return;rules.splice(pick,1);pick=Math.max(0,Math.min(pick,rules.length-1));draw();};
+  $('#rNew').onclick=()=>{if(rules.some(r=>r.id==='lt5'))return;rules.unshift(Object.assign({},NEW));pick=0;draw();
+    $('#rTrace').innerHTML='<b>Nueva regla agregada arriba:</b> “Valor de celda &lt; 5” con relleno rojo intenso. Mira a Jorge y Pedro: su relleno ahora es rojo intenso porque esta regla tiene más prioridad que “&lt; 7”. Bájala con ▼ y observa el cambio.';};
+  $('#rReset').onclick=()=>{rules=mk();pick=0;lastCell=null;draw();$('#rTrace').innerHTML='<b>Haz clic en una celda de la tabla</b> para ver qué reglas se evaluaron, cuáles se aplicaron y cuáles se ignoraron.';};
+  draw();
+})();
+
+/* ===== 11. Quiz ===== */
+(function(){
+  const Q=[
+   ['¿Qué devuelve =Y(8>=7;60%>=70%)?',['VERDADERO','FALSO','#¿NOMBRE?','0'],1,'Y exige que todas se cumplan; 60% no es ≥ 70%.'],
+   ['¿Qué devuelve =O(8>=7;60%>=70%)?',['VERDADERO','FALSO','#¡VALOR!','1'],0,'O necesita solo una condición verdadera: 8 ≥ 7.'],
+   ['Si B2 contiene "Ana", ¿qué devuelve =NO(B2="")?',['FALSO','VERDADERO','Ana','#N/D'],1,'B2="" es FALSO (no está vacía) y NO lo invierte.'],
+   ['Con B2 = 9,5: =SI(B2>=5;"Regular";SI(B2>=9;"Excelente";"Insuficiente"))',['"Excelente"','"Regular"','"Insuficiente"','Error'],1,'La primera prueba ya es verdadera; el orden está mal.'],
+   ['¿Qué estilo de mensaje de error impide por completo ingresar un dato no válido?',['Información','Advertencia','Detener','Ninguno'],2,'Detener solo permite Reintentar o Cancelar.'],
+   ['¿En qué pestaña está “Validación de datos”?',['Inicio','Fórmulas','Datos','Revisar'],2,'Datos › Herramientas de datos › Validación de datos.'],
+   ['Dos reglas cambian el relleno de la misma celda. ¿Cuál se ve?',['La más reciente siempre','La que está más arriba en el administrador','La de color más oscuro','Ninguna'],1,'Gana la de mayor prioridad (más arriba). Se reordena con ▲ ▼.'],
+   ['Para pintar toda la fila de un estudiante retirado (rango A2:E9), la fórmula correcta es…',['=E2="Retirado"','=$E$2="Retirado"','=$E2="Retirado"','=E$2="Retirado"'],2,'$E fija la columna; la fila 2 queda relativa para que avance en cada fila.']
+  ];
+  let score=0;
+  function build(){score=0;$('#qScore').textContent=`0 / ${Q.length}`;
+    $('#qBox').innerHTML=Q.map((q,i)=>`<div class="card q" data-q="${i}"><b>${i+1}. ${esc(q[0])}</b><div class="opts">${q[1].map((o,j)=>`<button class="btn" data-o="${j}">${esc(o)}</button>`).join('')}</div><div class="exp">${esc(q[3])}</div></div>`).join('');}
+  $('#qBox').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const card=b.closest('.q');if(card.classList.contains('done'))return;
+    const q=Q[+card.dataset.q],o=+b.dataset.o;card.classList.add('done');$$('.btn',card)[q[2]].classList.add('ok');if(o!==q[2])b.classList.add('bad');else score++;
+    $('#qScore').textContent=`${score} / ${Q.length}`;$('#agg').textContent=`Puntaje: ${score} de ${Q.length}`;setNB('B'+(+card.dataset.q+2),o===q[2]?'="Correcta"':'="Incorrecta"');});
+  $('#qReset').onclick=build;build();
+})();
+
+/* ===== 12. Errores ===== */
+(function(){
+  const E=[
+   ['Separador','=SI(B2>=7,"Aprobado","Supletorio")','Excel responde “Hay un problema con esta fórmula”.','En Excel en español con configuración regional de Ecuador, los argumentos se separan con <b>;</b> (punto y coma).'],
+   ['#¿NOMBRE?','=SI(B2>=7;Aprobado;Supletorio)','Excel cree que Aprobado es un nombre definido que no existe.','El texto va <b>entre comillas</b>: "Aprobado". También aparece si el nombre de la función está mal escrito (p. ej. =IF en Excel en español).'],
+   ['Orden','=SI(B2>=5;"Regular";SI(B2>=9;…','Nadie obtiene “Excelente”: la primera prueba atrapa todas las notas altas.','En SI anidado, empieza por la condición <b>más exigente</b> (≥ 9 → ≥ 7 → ≥ 5) o usa SI.CONJUNTO.'],
+   ['Formato desplazado','=E2="Retirado" en A2:E9','Solo se pinta una columna o se pintan filas equivocadas.','Fija la columna con <b>$E2</b> y escribe la fórmula pensando en la primera fila del rango “Se aplica a”.'],
+   ['Validación perdida','Copiar y pegar sobre la celda','Pegar reemplaza la validación de la celda destino: entran datos inválidos.','Usa Pegado especial › Valores y revisa con Datos › <b>Rodear con un círculo datos no válidos</b>.'],
+   ['Colores que no aparecen','Varias reglas sobre el mismo rango','Una regla de mayor prioridad gana el relleno o tiene “Detener si es verdad”.','Abre <b>Administrar reglas</b>, muestra reglas para “Esta hoja” y ordénalas con ▲ ▼.']
+  ];
+  $('#eBox').innerHTML=E.map(e=>`<div class="card err"><div class="front"><span class="etag">${e[0]}</span><div class="code">${esc(e[1])}</div><p>${e[2]}</p><div class="hint">Clic para ver la solución ↻</div></div><div class="back"><h3>Solución</h3><p>${e[3]}</p><div class="hint">Clic para volver ↻</div></div></div>`).join('');
+  $('#eBox').addEventListener('click',e=>{const c=e.target.closest('.err');if(c)c.classList.toggle('flip');});
+})();
+
+/* ===== 13. Tarea ===== */
+(function(){
+  const T=['Crea la tabla con los encabezados de la estructura sugerida y al menos 10 estudiantes.',
+   'Validación en Nota 1 y Nota 2: Decimal entre 0 y 10, con mensaje de entrada y error de estilo Detener.',
+   'Validación en Paralelo: Lista con origen A;B;C;D.',
+   'Validación en Asistencia: Decimal entre 0 y 1 (con formato de porcentaje).',
+   'Estado: =SI(Y(E2>=7;F2>=70%);"Aprobado";"Reprobado")',
+   'Equivalencia con SI anidado: Excelente (≥ 9), Bueno (≥ 7), Regular (≥ 5), Insuficiente.',
+   'Formato condicional: notas < 7 en rojo claro, ≥ 9 en verde y barras de datos en el promedio.',
+   'Regla con fórmula =$G2="Reprobado" para toda la fila; ordénala en Administrar reglas y prueba “Detener si es verdad”.',
+   'Ingresa datos inválidos con estilo Advertencia y márcalos con “Rodear con un círculo datos no válidos”.'];
+  $('#tBox').innerHTML='<h3>Pasos</h3>'+T.map((t,i)=>`<label class="task"><input type="checkbox" data-t="${i}"><span><b>${i+1}.</b> ${esc(t)}</span></label>`).join('');
+  $('#tBox').addEventListener('change',()=>{const cs=$$('#tBox input');const n=cs.filter(c=>c.checked).length;cs.forEach(c=>c.closest('.task').classList.toggle('done',c.checked));
+    $('#tBar').style.width=(100*n/T.length)+'%';$('#tTxt').textContent=`${n} de ${T.length} pasos`+(n===T.length?' · ¡Completado!':'');$('#agg').textContent=`Progreso: ${Math.round(100*n/T.length)}%`;});
+})();
+
+/* ---------- inicio ---------- */
+buildHeaders();
+if(window.innerWidth>=1700){$('#zoom').value=120;$('#zoom').oninput({target:$('#zoom')});}
+const h=location.hash.slice(1);const start=slides.findIndex(s=>s.id===h);
+slides[0].classList.add('on');go(start>=0?start:0);
+})();
+</script>
+</body>
+</html>
