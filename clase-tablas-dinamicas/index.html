@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablas dinámicas y Power Pivot</title>
+<meta name="claude:search" content="Presentación interactiva para enseñar tablas dinámicas de Excel y Power Pivot. Cada diapositiva tiene una tabla dinámica viva: se arrastran campos, se filtran datos con segmentaciones, se cambian subtotales, diseños y cálculos, se dibujan gráficos dinámicos y se prueban medidas DAX sobre un modelo de datos. Estilo de la ventana de Excel, verde con cuadrícula, con cuestionario final.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: aula de Excel avanzado, claro y práctico
+   IDEA la ventana de Excel: cinta verde, cuadrícula, panel "Campos de tabla dinámica"
+   PICTURE en cada diapositiva una tabla dinámica viva que responde a los controles
+   COLOUR blanco, tinta #13231a, verde Excel #107c41, naranja #d9480f para lo que importa
+   TYPE Figtree 700 + Inter, JetBrains Mono para fórmulas y DAX
+   LAYOUT barra superior; texto breve a la izquierda y laboratorio a la derecha; en móvil se apilan */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1612);--ink:light-dark(#13231a,#e4ede7);--mut:light-dark(#4b5d52,#a2b6a9);--g:light-dark(#107c41,#3cb878);--gd:light-dark(#0b5a2f,#0a3a20);--gl:light-dark(#e6f3eb,#17291e);--ln:light-dark(#d3e2d8,#2b3e32);--ac:light-dark(#c2410c,#ff8a4c);--acl:light-dark(#fff1e8,#33200f);--card:light-dark(#f5faf7,#141f18);--c1:light-dark(#107c41,#3cb878);--c2:light-dark(#d9480f,#ff8a4c);--c3:light-dark(#1c64c8,#6ea8ff);--c4:light-dark(#8a5a00,#e0b44c);--c5:light-dark(#0f8b8d,#4fd1d3);--c6:light-dark(#a3306a,#ef7fb6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+h2{font:700 clamp(28px,3.3vw,44px)/1.05 Figtree,Inter,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h3{font:700 19px/1.2 Figtree,Inter,sans-serif;margin:18px 0 8px}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{flex:none;display:flex;align-items:center;gap:10px;padding:8px max(2vw,12px);background:var(--gd);color:#fff;min-height:58px}
+.top .ttl{font:700 17px/1.1 Figtree,sans-serif;white-space:nowrap}
+.top .ttl span{opacity:.75;font-weight:600}
+.top select{flex:1;max-width:420px;min-height:40px;border-radius:8px;border:1px solid #ffffff55;background:#ffffff18;color:#fff;padding:0 10px}
+.top select option{color:#13231a;background:#fff}
+.top .nb{min-width:44px;min-height:40px;border-radius:8px;border:1px solid #ffffff55;background:#ffffff18;color:#fff;cursor:pointer;font-size:20px;line-height:1}
+.top .nb:hover{background:#ffffff30}
+.top .pg{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;opacity:.9}
+.bar{flex:none;height:4px;background:var(--gl)}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+@media(max-width:640px){.top .ttl span{display:none}.top .pg{display:none}}
+.deck{flex:1;position:relative;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--s,1));font-size:17px}
+.sl{position:absolute;inset:0;display:flex;flex-direction:column;padding:30px 56px 28px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.sl.on{opacity:1;visibility:visible}
+.sl>*{flex:none}
+.sl>.two,.sl>.bld,.sl>.cover,.sl>.qwrap{flex:1 1 auto;min-height:0}
+.sl>.two,.sl>.bld{grid-template-rows:minmax(0,1fr)}
+.two>div,.bld>div{min-height:0;display:flex;flex-direction:column}
+.two>div>*,.bld>div>*{flex:none}
+.two>div>.ptw,.bld>div>.ptw{flex:0 1 auto;min-height:0}
+body.flow .deck{overflow-y:auto}
+body.flow .stage{position:static;transform:none;width:auto;height:auto;font-size:16px}
+body.flow .sl{position:static;display:none;opacity:1;visibility:visible;padding:22px 16px 40px;overflow:visible}
+body.flow .sl.on{display:flex}
+body.flow .sl>.two,body.flow .sl>.bld{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+body.flow .cover{grid-template-columns:minmax(0,1fr)}
+body.flow .ptw{max-height:70vh}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.num{font:700 15px/1 Inter,sans-serif;color:#fff;background:var(--g);padding:7px 10px;border-radius:6px;white-space:nowrap}
+.num.pp{background:var(--ac)}
+.lead{color:var(--mut);margin:6px 0 16px;max-width:1350px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:28px}
+.two.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.txt p{margin:0 0 12px}
+.txt ul{margin:0 0 12px;padding-left:20px}.txt li{margin-bottom:6px}
+.rib{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:14px;background:var(--gl);border:1px solid var(--ln);border-radius:6px;padding:4px 8px;margin:2px 0}
+.rib b{font-weight:600}
+.kb{display:inline-block;font:600 13px/1 Inter,sans-serif;border:1px solid var(--ln);border-bottom-width:3px;border-radius:5px;padding:4px 7px;background:var(--bg);white-space:nowrap}
+.note{border-left:4px solid var(--ac);background:var(--acl);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px;background:var(--card);border:1px solid var(--ln);border-radius:10px;margin-bottom:12px}
+.ctl label{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.ctl .lb{font-size:13px;color:var(--mut);font-weight:600;width:100%;margin-bottom:-4px}
+.ctl select,.ctl input[type=text],.ctl input[type=number]{min-height:40px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);padding:0 10px}
+.ctl input[type=checkbox],.ctl input[type=radio]{width:20px;height:20px;accent-color:var(--g)}
+.btn{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--g)}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}
+.btn.on{background:var(--g);border-color:var(--g);color:#fff}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:var(--bg)}
+.seg button{min-height:40px;padding:0 12px;border:0;border-right:1px solid var(--ln);background:none;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--g);color:#fff}
+.ptw{overflow:auto;border:1px solid var(--ln);border-radius:10px;background:var(--bg)}
+.pt{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;min-width:100%}
+.pt th,.pt td{padding:5px 12px;border-bottom:1px solid var(--ln);white-space:nowrap;text-align:left}
+.pt thead th{background:var(--gl);font-weight:600;position:sticky;top:0}
+.pt thead tr+tr th{top:32px}
+.pt th.r,.pt td.n{text-align:right}
+.pt td.n{cursor:pointer}
+.pt td.n:hover{background:var(--gl)}
+.pt tr.sub td{font-weight:600}
+.pt tr.hd td{font-weight:600}
+.pt tr.gt td{font-weight:700;border-top:2px solid var(--g);background:var(--gl)}
+.pt tr.bd td{background:color-mix(in srgb,var(--gl) 55%,transparent)}
+.pt td.sel{outline:2px solid var(--ac);outline-offset:-2px;background:var(--acl)}
+.pt .tg{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:6px;border:1px solid var(--mut);border-radius:3px;background:var(--bg);font:600 13px/1 Inter,sans-serif;cursor:pointer;padding:0;vertical-align:-3px}
+.pt.dk thead th,.pt.dk tr.gt td{background:var(--g);color:#fff}
+.pt.md thead th{background:var(--gl);border-bottom:2px solid var(--g)}
+.empty{padding:28px;color:var(--mut);text-align:center}
+.rflt{display:flex;flex-wrap:wrap;gap:8px 14px;margin-bottom:10px}
+.rflt label{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.rflt select{min-height:36px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);padding:0 8px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20;max-width:90vw}
+.toast.on{opacity:1}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--gl);color:var(--g)}
+.badge.warn{background:var(--acl);color:var(--ac)}
+.dtl{margin-top:12px}
+.dtl table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.dtl th,.dtl td{border-bottom:1px solid var(--ln);padding:4px 10px;white-space:nowrap;text-align:left}
+.dtl th{background:var(--gl)}
+.dtl td.n{text-align:right}
+</style>
+<header class="top">
+  <div class="ttl">Tablas dinámicas <span>y Power Pivot</span></div>
+  <select id="nav" aria-label="Ir a la diapositiva"></select>
+  <button class="nb" id="prev" aria-label="Anterior">‹</button>
+  <button class="nb" id="next" aria-label="Siguiente">›</button>
+  <span class="pg" id="pg"></span>
+  <button class="nb" id="fs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
+</header>
+<div class="bar"><i id="prog"></i></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<main class="deck" id="deck"><div class="stage" id="stage">
+
+<!-- 1 PORTADA -->
+<style>
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.cover h1{font:800 clamp(40px,5.6vw,76px)/1 Figtree,sans-serif;letter-spacing:-.03em;margin:0 0 14px}
+.cover h1 em{font-style:normal;color:var(--g)}
+.cover .sub{font-size:18px;color:var(--mut);max-width:44ch;margin:0 0 22px}
+.agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:6px 18px;margin:0;padding:0;list-style:none}
+.agenda button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--ln);width:100%;font-size:15px}
+.agenda button:hover,.agenda button:focus-visible{color:var(--g)}
+.agenda b{font-variant-numeric:tabular-nums;color:var(--g);min-width:3.2em;font-size:14px}
+.win{border:1px solid var(--ln);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -24px #0b5a2f80;background:var(--bg)}
+.win .wt{display:flex;gap:6px;align-items:center;background:var(--g);color:#fff;padding:8px 12px;font-size:13px;font-weight:600}
+.win .wt i{width:10px;height:10px;border-radius:50%;background:#ffffff60}
+.win .fx{display:flex;gap:10px;border-bottom:1px solid var(--ln);padding:6px 12px;font-size:13px;color:var(--mut)}
+.win .wb{padding:14px;min-height:300px}
+#cvp{transition:opacity .35s}
+#cvp.fade{opacity:.15}
+</style>
+<section class="sl" id="portada" data-t="Portada">
+  <div class="cover">
+    <div>
+      <span class="num">Unidad 2.2</span>
+      <h1>Tablas dinámicas y <em>Power Pivot</em></h1>
+      <p class="sub">De una lista de 260 ventas a respuestas en segundos: resumir, filtrar, calcular y graficar, y después pasar al modelo de datos con DAX.</p>
+      <ul class="agenda" id="agenda"></ul>
+    </div>
+    <div class="win" aria-label="Tabla dinámica de ejemplo que cambia de campos">
+      <div class="wt"><i></i><i></i><i></i>&nbsp; Ventas2025.xlsx · TablaDinámica1</div>
+      <div class="fx"><span class="mono">Filas:</span> <b id="cvlab">Región</b></div>
+      <div class="wb"><div id="cvp" class="ptw" style="max-height:none;border:0"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ORIGEN -->
+<style>
+.chk{grid-template-columns:1fr 1fr!important}
+.src table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.src th,.src td{padding:4px 10px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);white-space:nowrap}
+.src th{background:var(--gl);position:sticky;top:0;text-align:left}
+.src td.n{text-align:right}
+.src.tb th{background:var(--g);color:#fff}
+.src.tb tr:nth-child(even) td{background:var(--gl)}
+.src .rn{background:var(--card);color:var(--mut);text-align:center}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;margin-top:6px}
+.ck{border:1px solid var(--ln);border-radius:10px;padding:10px 12px;background:var(--card)}
+.ck h4{margin:0 0 6px;font:600 15px/1.3 Inter,sans-serif;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ck .seg button{min-height:32px;font-size:13px;padding:0 9px}
+.mg{border-collapse:collapse;font-size:13px;width:100%}
+.mg td{border:1px solid var(--ln);padding:3px 6px;height:24px}
+.mg td.bad{background:var(--acl);color:var(--ac);font-weight:600}
+.mg td.h{background:var(--gl);font-weight:600}
+</style>
+<section class="sl" id="origen" data-t="Los datos de origen">
+  <div class="sh"><span class="num">2.2</span><h2>Todo empieza con una lista limpia</h2></div>
+  <p class="lead">Usaremos estas 260 ventas de 2025 (datos de ejemplo) en todas las diapositivas. Una tabla dinámica solo resume bien lo que está bien ordenado.</p>
+  <div class="two even">
+    <div>
+      <div class="ctl">
+        <button class="btn" id="o-ct">Dar formato como tabla <span class="kb">Ctrl+T</span></button>
+        <span id="o-st" class="badge warn">Rango normal: A1:J261</span>
+      </div>
+      <div class="ptw src" id="o-src"></div>
+    </div>
+    <div class="txt">
+      <h3>Revisa estas cuatro reglas antes de insertar</h3>
+      <div class="chk" id="o-chk"></div>
+      <div class="note">Con el cursor dentro de la lista: <span class="rib"><b>Insertar</b> › Tabla dinámica › Desde tabla o rango</span>. Elige hoja nueva y acepta.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 2.2.1 -->
+<style>
+.bld{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);gap:20px}
+.fl{position:relative;border:1px solid var(--ln);border-radius:10px;background:var(--card);padding:12px}
+.fl .flh{font-weight:700;margin:0 0 6px;font-size:15px}
+.fl .fls{font-size:13px;color:var(--mut);margin:0 0 6px}
+.flist{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin-bottom:10px}
+.fi{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:6px;cursor:grab;font-size:15px;user-select:none}
+.fi:hover{background:var(--gl)}
+.fi input{width:18px;height:18px;accent-color:var(--g)}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ar{border:1px dashed var(--mut);border-radius:8px;min-height:92px;padding:6px;background:var(--bg);transition:background .15s}
+.ar.ov{background:var(--gl);border-color:var(--g);border-style:solid}
+.ar>p{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--mut)}
+.chip{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;min-height:34px;margin-bottom:4px;padding:0 8px;border:1px solid var(--ln);border-radius:6px;background:var(--gl);cursor:grab;font-size:14px;text-align:left}
+.chip:after{content:"▾";color:var(--mut)}
+.menu{position:absolute;z-index:5;background:var(--bg);border:1px solid var(--ln);border-radius:8px;box-shadow:0 12px 30px -10px #0006;padding:4px;min-width:200px}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:15px}
+.menu button:hover{background:var(--gl)}
+.menu hr{border:0;border-top:1px solid var(--ln);margin:4px 0}
+.chal{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.chal li{border:1px solid var(--ln);border-radius:8px;padding:8px 10px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:15px}
+.chal li.ok{border-color:var(--g);background:var(--gl)}
+.chal .btn{min-height:36px;font-size:14px}
+</style>
+<section class="sl" id="t221" data-t="2.2.1 Tablas dinámicas">
+  <div class="sh"><span class="num">2.2.1</span><h2>Tablas dinámicas: arrastra y resume</h2></div>
+  <p class="lead">Arrastra los campos a las cuatro áreas (o toca un campo para moverlo). La tabla se reconstruye al instante, como en el panel <b>Campos de tabla dinámica</b>.</p>
+  <div class="bld">
+    <div>
+      <div class="rflt" id="b1rf"></div>
+      <div class="ptw" id="b1p"></div>
+      <h3>Retos</h3>
+      <ul class="chal" id="b1ch"></ul>
+    </div>
+    <div class="fl" id="b1fl">
+      <p class="flh">Campos de tabla dinámica</p>
+      <p class="fls">Elegir campos para agregar al informe:</p>
+      <div class="flist" id="b1list"></div>
+      <p class="fls">Arrastrar campos entre las áreas siguientes:</p>
+      <div class="areas" id="b1areas"></div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="b1rs">Restablecer</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 2.2.2 -->
+<section class="sl" id="t222" data-t="2.2.2 Cambios en una tabla dinámica">
+  <div class="sh"><span class="num">2.2.2</span><h2>Cambios: la tabla no se entera sola</h2></div>
+  <p class="lead">La tabla dinámica lee una copia de los datos (la caché). Si cambias el origen, hay que <b>actualizar</b>; si el origen crece, debe estar en formato de tabla o hay que <b>cambiar el origen</b>.</p>
+  <div class="two">
+    <div class="txt">
+      <h3>1. Edita una venta</h3>
+      <div class="ptw src" id="c-src" style="max-height:none"></div>
+      <h3>2. Agrega filas nuevas</h3>
+      <div class="ctl">
+        <span class="lb">El origen es…</span>
+        <div class="seg" id="c-mode"><button data-v="rango" class="on">Rango fijo</button><button data-v="tabla">Tabla (Ctrl+T)</button></div>
+        <button class="btn" id="c-add">Agregar 12 ventas de «Servicios»</button>
+      </div>
+      <p style="font-size:14px;color:var(--mut)">Origen actual: <b class="mono" id="c-rng"></b></p>
+    </div>
+    <div>
+      <div class="ctl">
+        <button class="btn pri" id="c-ref">Actualizar <span class="kb" style="color:var(--ink)">Alt+F5</span></button>
+        <button class="btn" id="c-chg">Cambiar origen de datos…</button>
+        <button class="btn" id="c-swp">Intercambiar filas ↔ columnas</button>
+        <button class="btn" id="c-vnd">Agregar Vendedor a filas</button>
+        <span id="c-st" class="badge">Al día</span>
+      </div>
+      <div class="ptw" id="c-p"></div>
+      <div class="note" id="c-msg">Prueba: cambia las unidades de la primera venta y mira el total de Sierra. No cambia hasta que actualizas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 2.2.3 -->
+<style>
+.slc{border:1px solid var(--ln);border-radius:10px;background:var(--bg);padding:8px;width:100%}
+.slc .sth{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px;margin-bottom:6px}
+.slc .sth button{border:0;background:none;cursor:pointer;color:var(--ac);font-size:14px;min-height:32px}
+.slb{display:flex;flex-wrap:wrap;gap:6px}
+.slb button{min-height:38px;padding:0 12px;border-radius:6px;border:1px solid var(--ln);background:var(--card);cursor:pointer;font-size:14px}
+.slb button.on{background:var(--g);border-color:var(--g);color:#fff}
+.tl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
+.tl button{min-height:40px;border:0;background:var(--card);cursor:pointer;font-size:12px;border-bottom:4px solid var(--ln);padding:0}
+.tl button.on{background:var(--gl);border-bottom-color:var(--g);font-weight:700}
+.fsum{font-size:14px;color:var(--mut);margin:8px 0}
+</style>
+<section class="sl" id="t223" data-t="2.2.3 Filtrados">
+  <div class="sh"><span class="num">2.2.3</span><h2>Filtrados: cinco formas de mirar menos</h2></div>
+  <p class="lead">Combina los filtros. Todos actúan a la vez sobre la misma tabla y los totales solo suman lo visible.</p>
+  <div class="two even">
+    <div>
+      <div class="ctl">
+        <span class="lb">Área Filtros (filtro de informe)</span>
+        <label>Región <select id="f-reg"></select></label>
+        <label>Filas <select id="f-row"><option>Vendedor</option><option>Producto</option></select></label>
+      </div>
+      <div class="ctl">
+        <div class="slc"><div class="sth">Segmentación: Categoría <button id="f-sclr">Borrar filtro</button></div><div class="slb" id="f-slc"></div></div>
+        <div class="slc"><div class="sth">Escala de tiempo: MESES 2025 <button id="f-tclr">Todos los periodos</button></div><div class="tl" id="f-tl"></div></div>
+      </div>
+      <div class="ctl">
+        <span class="lb">Filtros de etiqueta y de valor (flecha ▾ de Etiquetas de fila)</span>
+        <label>Contiene <input type="text" id="f-lab" placeholder="p. ej. or" style="width:9em"></label>
+        <label>Diez mejores <select id="f-top"><option value="0">(sin filtro)</option><option value="3">3 superiores</option><option value="5">5 superiores</option></select></label>
+      </div>
+    </div>
+    <div>
+      <div class="ptw" id="f-p"></div>
+      <p class="fsum" id="f-sum"></p>
+      <div class="note">Escala de tiempo: toca un mes y luego otro para marcar un rango. Segmentación: cada botón suma o quita una categoría.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 2.2.4 -->
+<section class="sl" id="t224" data-t="2.2.4 Opciones de tabla">
+  <div class="sh"><span class="num">2.2.4</span><h2>Opciones de tabla: misma información, otra lectura</h2></div>
+  <p class="lead">Pestaña <span class="rib"><b>Diseño</b></span> y cuadro <span class="rib">Clic derecho › <b>Opciones de tabla dinámica</b></span>. Nada de esto cambia los números, solo cómo se ven.</p>
+  <div class="two">
+    <div>
+      <div class="ctl">
+        <span class="lb">Diseño de informe</span>
+        <div class="seg" id="o4-lay"><button data-v="compact" class="on">Forma compacta</button><button data-v="outline">Esquema</button><button data-v="tabular">Tabular</button></div>
+        <label><input type="checkbox" id="o4-rep"> Repetir todas las etiquetas</label>
+      </div>
+      <div class="ctl">
+        <span class="lb">Totales generales</span>
+        <select id="o4-gt" style="width:100%">
+          <option value="ff">Desactivado para filas y columnas</option>
+          <option value="tt" selected>Activado para filas y columnas</option>
+          <option value="tf">Activado solo para filas</option>
+          <option value="ft">Activado solo para columnas</option>
+        </select>
+      </div>
+      <div class="ctl">
+        <span class="lb">Opciones de tabla dinámica</span>
+        <label>Para celdas vacías, mostrar: <input type="text" id="o4-emp" value="" style="width:5em" placeholder="(vacío)"></label>
+        <label><input type="checkbox" id="o4-fh" checked> Encabezados de campo</label>
+        <label><input type="checkbox" id="o4-bd"> Filas con bandas</label>
+        <span class="lb">Estilo</span>
+        <div class="seg" id="o4-sty"><button data-v="" class="on">Claro</button><button data-v="md">Medio</button><button data-v="dk">Oscuro</button></div>
+      </div>
+      <div class="note" id="o4-n">«Activado solo para filas» muestra la <b>columna</b> Total general: totaliza cada fila. Es el punto que más confunde.</div>
+    </div>
+    <div><div class="ptw" id="o4-p"></div></div>
+  </div>
+</section>
+
+<!-- 7 2.2.5 -->
+<section class="sl" id="t225" data-t="2.2.5 Configuración de campo">
+  <div class="sh"><span class="num">2.2.5</span><h2>Configuración de campo de valor</h2></div>
+  <p class="lead">Clic en el campo de <b>Σ Valores</b> › <b>Configuración de campo de valor</b>. Dos pestañas: <i>Resumir valores por</i> (cómo se agrega) y <i>Mostrar valores como</i> (con qué se compara).</p>
+  <div class="two">
+    <div>
+      <div class="ctl">
+        <label>Campo <select id="v-f"><option>Ventas</option><option>Unidades</option></select></label>
+        <label>Filas <select id="v-r"><option>Región</option><option>Mes</option><option>Categoría</option></select></label>
+        <label><input type="checkbox" id="v-c" checked> Columnas: Trimestre</label>
+      </div>
+      <div class="ctl">
+        <span class="lb">Resumir valores por</span>
+        <div class="seg" id="v-agg"><button data-v="sum" class="on">Suma</button><button data-v="count">Cuenta</button><button data-v="avg">Promedio</button><button data-v="max">Máx.</button><button data-v="min">Mín.</button></div>
+      </div>
+      <div class="ctl">
+        <span class="lb">Mostrar valores como</span>
+        <select id="v-sa" style="width:100%">
+          <option value="none">Sin cálculo</option>
+          <option value="pctGrand">% del total general</option>
+          <option value="pctCol">% del total de columnas</option>
+          <option value="pctRow">% del total de filas</option>
+          <option value="run">Total en (campo de filas)</option>
+          <option value="rank">Clasificar de mayor a menor</option>
+        </select>
+        <label style="width:100%">Nombre personalizado <input type="text" id="v-nm" style="flex:1"></label>
+      </div>
+      <div class="note" id="v-exp"></div>
+    </div>
+    <div><div class="ptw" id="v-p"></div></div>
+  </div>
+</section>
+
+<!-- 8 2.2.6 -->
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);cursor:pointer;font-size:15px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fxb{display:flex;gap:0;border:1px solid var(--ln);border-radius:8px;overflow:hidden;font-size:15px;width:100%}
+.fxb span{padding:8px 10px;background:var(--gl);font-weight:600;white-space:nowrap}
+.fxb code{padding:8px 10px;flex:1;overflow-wrap:anywhere;font-size:15px}
+</style>
+<section class="sl" id="t226" data-t="2.2.6 Otras operaciones">
+  <div class="sh"><span class="num">2.2.6</span><h2>Otras operaciones</h2></div>
+  <div class="tabs" id="x-tabs">
+    <button data-v="fec" class="on">Agrupar fechas</button><button data-v="num">Agrupar números</button><button data-v="cal">Campo calculado</button><button data-v="det">Mostrar detalle</button><button data-v="ord">Ordenar</button>
+  </div>
+  <div class="two">
+    <div class="txt">
+      <div id="x-txt"></div>
+      <div class="ctl" id="x-ctl"></div>
+    </div>
+    <div><div class="ptw" id="x-p"></div><div class="dtl" id="x-det"></div></div>
+  </div>
+</section>
+
+<!-- 9 2.2.7 -->
+<section class="sl" id="t227" data-t="2.2.7 Subtotales">
+  <div class="sh"><span class="num">2.2.7</span><h2>Subtotales: dónde y con qué función</h2></div>
+  <p class="lead">Aparecen cuando hay dos o más campos en Filas. Pestaña <span class="rib"><b>Diseño</b> › Subtotales</span>; la función se cambia en <span class="rib">Configuración de campo › Subtotales › Personalizado</span>.</p>
+  <div class="two">
+    <div>
+      <div class="ctl">
+        <span class="lb">Subtotales</span>
+        <select id="s-sub" style="width:100%">
+          <option value="none">No mostrar subtotales</option>
+          <option value="bottom">Mostrar todos los subtotales en la parte inferior del grupo</option>
+          <option value="top" selected>Mostrar todos los subtotales en la parte superior del grupo</option>
+        </select>
+      </div>
+      <div class="ctl">
+        <span class="lb">Función del subtotal de Categoría</span>
+        <div class="seg" id="s-fn"><button data-v="auto" class="on">Automática</button><button data-v="sum">Suma</button><button data-v="avg">Promedio</button><button data-v="count">Cuenta</button><button data-v="max">Máx.</button></div>
+      </div>
+      <div class="ctl">
+        <span class="lb">Diseño de informe</span>
+        <div class="seg" id="s-lay"><button data-v="compact" class="on">Compacta</button><button data-v="outline">Esquema</button><button data-v="tabular">Tabular</button></div>
+        <label><input type="checkbox" id="s-col"> Columnas: Trimestre</label>
+      </div>
+      <div class="note" id="s-n"></div>
+      <p style="font-size:14px;color:var(--mut)">Usa los botones − y + junto a cada categoría para contraer y expandir el grupo.</p>
+    </div>
+    <div><div class="ptw" id="s-p"></div></div>
+  </div>
+</section>
+
+<!-- 10 2.2.8 -->
+<style>
+.chartbox{border:1px solid var(--ln);border-radius:10px;padding:10px;background:var(--bg)}
+.fig{position:relative;min-height:300px}
+.two>div>.fig{flex:1 1 auto;min-height:240px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink);font:13px Inter,sans-serif}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:6px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.fbt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.fbt span{font-size:13px;background:var(--gl);border:1px solid var(--ln);border-radius:5px;padding:3px 8px}
+</style>
+<section class="sl" id="t228" data-t="2.2.8 Gráficos dinámicos">
+  <div class="sh"><span class="num">2.2.8</span><h2>Gráficos dinámicos: la tabla, dibujada</h2></div>
+  <p class="lead"><span class="rib"><b>Analizar tabla dinámica</b> › Gráfico dinámico</span>. Gráfico y tabla quedan unidos: lo que cambias en uno cambia en el otro. Filas pasa a ser el <b>eje</b> y Columnas, la <b>leyenda</b>.</p>
+  <div class="ctl">
+    <label>Eje (categorías) <select id="g-ax"><option>Región</option><option>Categoría</option><option>Trimestre</option><option>Mes</option><option>Vendedor</option></select></label>
+    <label>Leyenda (series) <select id="g-lg"><option value="">(ninguna)</option><option selected>Categoría</option><option>Trimestre</option><option>Región</option></select></label>
+    <label>Valores <select id="g-v"><option>Ventas</option><option>Unidades</option></select></label>
+    <span style="display:inline-flex;gap:8px;align-items:center;font-size:15px">Segmentación Región <span class="slb" id="g-slc"></span><button class="btn" id="g-clr" style="min-height:38px">Borrar</button></span>
+    <div class="seg" id="g-t"><button data-v="col" class="on">Columna agrupada</button><button data-v="stk">Columna apilada</button><button data-v="bar">Barra</button><button data-v="lin">Línea</button><button data-v="pie">Circular</button></div>
+  </div>
+  <div class="two even">
+    <div class="chartbox"><div class="fbt" id="g-fb"></div><div class="fig" id="g-fig"><svg id="g-svg" role="img" aria-label="Gráfico dinámico"></svg></div><div class="leg" id="g-leg"></div></div>
+    <div>
+      <div class="ptw" id="g-p"></div>
+      <div class="note" id="g-n"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 PP INTRO -->
+<style>
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+.cmp thead th{background:var(--gl)}
+.cmp td:first-child{font-weight:600;white-space:nowrap}
+.rows{margin-top:6px}
+.rows .tr{position:relative;height:44px;background:var(--card);border:1px solid var(--ln);border-radius:8px;overflow:hidden;margin:6px 0}
+.rows .fillb{position:absolute;inset:0 auto 0 0;background:var(--g);transition:width .2s}
+.rows .lim{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ac)}
+.rows .tr span{position:relative;padding:0 12px;line-height:44px;font-weight:600;color:var(--ink);mix-blend-mode:normal}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.steps button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--ln);border-radius:8px;font-size:15px}
+.steps button.on{border-color:var(--g);background:var(--gl)}
+.steps b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font-size:14px;flex:none}
+.stp{border:1px solid var(--ln);border-radius:10px;padding:12px 14px;background:var(--card);margin-top:10px;min-height:120px}
+</style>
+<section class="sl" id="pp-intro" data-t="Power Pivot: por qué y cómo activarlo">
+  <div class="sh"><span class="num pp">Power Pivot</span><h2>Cuando una sola tabla ya no alcanza</h2></div>
+  <p class="lead">Power Pivot es el motor de modelo de datos de Excel para Windows: une varias tablas con relaciones, comprime millones de filas en memoria y calcula con medidas DAX.</p>
+  <div class="two even">
+    <div>
+      <table class="cmp">
+        <thead><tr><th></th><th>Tabla dinámica normal</th><th>Desde el modelo de datos</th></tr></thead>
+        <tbody>
+          <tr><td>Origen</td><td>Un rango o una tabla</td><td>Varias tablas relacionadas</td></tr>
+          <tr><td>Filas</td><td>Hasta 1.048.576 (una hoja)</td><td>Millones, comprimidas en memoria</td></tr>
+          <tr><td>Cálculos</td><td>Campos calculados sobre sumas</td><td>Medidas DAX con contexto de filtro</td></tr>
+          <tr><td>Recuento distinto</td><td>No</td><td>Sí</td></tr>
+          <tr><td>Tiempo</td><td>Agrupar fechas</td><td>TOTALYTD, mes anterior, tabla calendario</td></tr>
+          <tr><td>Extras</td><td>—</td><td>Jerarquías y KPI</td></tr>
+        </tbody>
+      </table>
+      <h3>¿Cabe en una hoja?</h3>
+      <div class="ctl"><label style="width:100%">Filas de ventas <input type="range" id="pi-r" min="0" max="100" value="30" style="flex:1;accent-color:var(--g)"></label></div>
+      <div class="rows"><div class="tr"><div class="fillb" id="pi-f"></div><div class="lim" id="pi-l"></div><span id="pi-t"></span></div></div>
+      <p style="font-size:14px;color:var(--mut)">La línea naranja es el límite de filas de una hoja de cálculo.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Flujo de trabajo</h3>
+      <ol class="steps" id="pi-steps"></ol>
+      <div class="stp" id="pi-stp"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 PP MODELO -->
+<style>
+.mdl{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:40px 72px;padding:10px 0}
+.mdl svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tb{position:relative;border:1px solid var(--ln);border-radius:8px;background:var(--bg);font-size:14px;cursor:pointer;box-shadow:0 6px 14px -10px #0005}
+.tb.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.tb h4{margin:0;padding:7px 10px;background:var(--gl);border-bottom:1px solid var(--ln);border-radius:8px 8px 0 0;font:700 14px/1.2 Inter,sans-serif}
+.tb.f h4{background:var(--g);color:#fff}
+.tb ul{list-style:none;margin:0;padding:6px 10px}
+.tb li{padding:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb li.k{font-weight:600}
+.tb li.k:after{content:" (clave)";color:var(--mut);font-weight:400;font-size:12px}
+#m-prod{grid-column:1;grid-row:1}#m-vta{grid-column:2;grid-row:1}#m-vnd{grid-column:3;grid-row:1}#m-cal{grid-column:2;grid-row:2}
+body.flow .mdl{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}body.flow #m-prod{grid-column:1;grid-row:1}body.flow #m-vnd{grid-column:2;grid-row:1}body.flow #m-vta{grid-column:1/3;grid-row:2}body.flow #m-cal{grid-column:1/3;grid-row:3}
+.rel{display:flex;flex-direction:column;gap:6px;width:100%}
+.rel label{justify-content:space-between;border:1px solid var(--ln);border-radius:8px;padding:6px 10px;background:var(--bg);width:100%}
+.rel code{font-size:13px}
+.warnb{display:flex;gap:10px;align-items:center;background:#fff4ce;color:#5c4400;border:1px solid #e9cf72;padding:8px 12px;border-radius:8px;font-size:14px;margin-bottom:8px}
+:root[data-theme=dark] .warnb{background:#3a300c;color:#f3dc8a;border-color:#6b5717}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .warnb{background:#3a300c;color:#f3dc8a;border-color:#6b5717}}
+.warnb button{margin-left:auto}
+</style>
+<section class="sl" id="pp-modelo" data-t="Power Pivot: modelo de datos y relaciones">
+  <div class="sh"><span class="num pp">Power Pivot</span><h2>Modelo de datos: tablas unidas por relaciones</h2></div>
+  <p class="lead">Vista de diagrama del modelo en estrella: una tabla de <b>hechos</b> (fVentas) rodeada de tablas de <b>dimensión</b>. Activa y desactiva las relaciones y mira qué le pasa a la tabla dinámica.</p>
+  <div class="two even">
+    <div>
+      <div class="mdl" id="mdl"><svg id="m-svg" aria-hidden="true"></svg></div>
+      <div class="dtl" id="m-prev"></div>
+    </div>
+    <div>
+      <div class="ctl">
+        <span class="lb">Relaciones (uno a varios)</span>
+        <div class="rel" id="m-rels"></div>
+      </div>
+      <div class="ctl">
+        <label>Filas <select id="m-row"><option value="Categoría">dProductos[Categoría]</option><option value="Región">dVendedores[Región]</option><option value="Trimestre">dCalendario[Trimestre]</option></select></label>
+        <span style="font-size:14px">Valores: <b>Suma de Importe</b> (fVentas)</span>
+      </div>
+      <div id="m-warn"></div>
+      <div class="ptw" id="m-p"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 PP DAX -->
+<style>
+.mlist{display:grid;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mlist button{all:unset;cursor:pointer;padding:6px 8px;border-radius:6px;border:1px solid transparent;font-size:15px}
+.mlist button:hover{background:var(--gl)}
+.mlist button.on{border-color:var(--g);background:var(--gl);font-weight:600}
+.mlist small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.dax{background:#10241a;color:#e2efe7;border-radius:10px;padding:12px 14px;margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 "JetBrains Mono",monospace}
+.dax .fn{color:#7fd3a5;font-weight:600}.dax .st{color:#ffb98a}.dax .rf{color:#9cc7ff}.dax .ms{color:#f5d76e}
+.ctxp{border:1px solid var(--ln);border-radius:10px;padding:10px 14px;background:var(--card);font-size:15px;margin-top:12px}
+.ctxp h4{margin:0 0 6px;font:700 15px Inter,sans-serif}
+.ctxp ul{margin:4px 0;padding-left:18px}
+.calc{font-size:13px}
+</style>
+<section class="sl" id="pp-dax" data-t="Power Pivot: medidas DAX">
+  <div class="sh"><span class="num pp">Power Pivot</span><h2>Medidas DAX y contexto de filtro</h2></div>
+  <p class="lead">Una <b>columna calculada</b> se calcula fila por fila y se guarda en la tabla. Una <b>medida</b> se calcula en cada celda de la tabla dinámica, con los filtros que esa celda recibe. Elige una medida y toca cualquier celda.</p>
+  <div class="two">
+    <div>
+      <h3 style="margin:0 0 8px">Columna calculada en fVentas</h3>
+      <pre class="dax">Importe = fVentas[Unidades] * <span class="fn">RELATED</span> ( dProductos[Precio] )</pre>
+      <div class="dtl calc" id="d-cc"></div>
+      <h3>Medidas</h3>
+      <div class="mlist" id="d-ml"></div>
+      <div class="ctxp" id="d-ctx"></div>
+    </div>
+    <div>
+      <pre class="dax" id="d-code"></pre>
+      <div class="ctl">
+        <label>Filas <select id="d-row"><option>Región</option><option>Categoría</option><option>Mes</option><option>Trimestre</option><option>Vendedor</option></select></label>
+        <label>Segmentación Categoría <select id="d-slc"><option value="">(Todas)</option></select></label>
+      </div>
+      <div class="ptw" id="d-p"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 PP KPI -->
+<style>
+.kpi{display:grid;gap:8px}
+.kr{display:grid;grid-template-columns:9em minmax(0,1fr) 6.5em 7em;gap:12px;align-items:center;font-size:15px}
+.kr .trk{position:relative;height:26px;background:var(--card);border:1px solid var(--ln);border-radius:6px;overflow:hidden}
+.kr .trk i{position:absolute;inset:0 auto 0 0;background:var(--g);opacity:.85;transition:width .2s}
+.kr .trk b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.kr .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{display:inline-flex;gap:8px;align-items:center;font-weight:600;white-space:nowrap}
+.st i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.st.g i{background:#1e9e55}.st.y i{background:#e0a100;border-radius:3px;transform:rotate(45deg)}.st.r i{background:#d4351c;border-radius:2px}
+body.flow .kr{grid-template-columns:6em minmax(0,1fr) 6em}body.flow .kr .v{display:none}
+.hier{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px}
+.hier span{border:1px solid var(--ln);background:var(--gl);border-radius:6px;padding:4px 10px}
+</style>
+<section class="sl" id="pp-kpi" data-t="Power Pivot: KPI y jerarquías">
+  <div class="sh"><span class="num pp">Power Pivot</span><h2>KPI: la medida comparada con su meta</h2></div>
+  <p class="lead"><span class="rib"><b>Power Pivot</b> › KPI › Nuevo KPI</span>. Se elige una medida base (Total Ventas), un valor de destino y dos umbrales que deciden el icono de estado.</p>
+  <div class="two">
+    <div>
+      <div class="ctl">
+        <label style="width:100%">Meta por región <input type="range" id="k-meta" min="20000" max="200000" step="5000" value="90000" style="flex:1;accent-color:var(--g)"> <b id="k-mv" class="mono"></b></label>
+        <label style="width:100%">Umbral bajo <input type="range" id="k-u1" min="40" max="95" value="80" style="flex:1;accent-color:var(--ac)"> <b id="k-u1v" class="mono"></b></label>
+        <label style="width:100%">Umbral alto <input type="range" id="k-u2" min="60" max="120" value="100" style="flex:1;accent-color:var(--g)"> <b id="k-u2v" class="mono"></b></label>
+      </div>
+      <h3>Jerarquías</h3>
+      <p>En la vista de diagrama, clic derecho sobre dCalendario › <b>Crear jerarquía</b> y arrastra columnas. Al usarla en Filas se expande nivel por nivel:</p>
+      <div class="hier"><span>Año</span>›<span>Trimestre</span>›<span>Mes</span>›<span>Fecha</span></div>
+    </div>
+    <div>
+      <div class="kpi" id="k-list"></div>
+      <div class="note" id="k-n"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 QUIZ -->
+<style>
+.qwrap{display:flex;flex-direction:column;gap:18px;max-width:1150px;width:100%;margin:0 auto;justify-content:center}
+.qdots{display:flex;gap:8px;flex-wrap:wrap}
+.qdots button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ln);background:var(--bg);cursor:pointer;font-weight:700}
+.qdots button.cur{border-color:var(--ink)}
+.qdots button.ok{background:var(--g);border-color:var(--g);color:#fff}
+.qdots button.no{background:var(--ac);border-color:var(--ac);color:#fff}
+.qq{font:700 32px/1.2 Figtree,sans-serif;margin:0;text-wrap:balance}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+body.flow .qo{grid-template-columns:1fr}
+.qo button{text-align:left;min-height:72px;padding:12px 18px;border:2px solid var(--ln);border-radius:12px;background:var(--card);cursor:pointer;font-size:19px}
+.qo button:hover:not(:disabled){border-color:var(--g)}
+.qo button.ok{border-color:var(--g);background:var(--gl);font-weight:600}
+.qo button.no{border-color:var(--ac);background:var(--acl)}
+.qwhy{font-size:18px;min-height:56px;margin:0}
+.qnav{display:flex;gap:10px;align-items:center}
+.score{font:700 22px Figtree,sans-serif}
+</style>
+<section class="sl" id="quiz" data-t="Comprueba lo aprendido">
+  <div class="sh"><span class="num">Práctica</span><h2>Comprueba lo aprendido</h2><span class="score" id="qz-s"></span></div>
+  <p class="lead">Elige una respuesta. Verás al momento si es correcta y por qué.</p>
+  <div class="qwrap">
+    <div class="qdots" id="qz-d"></div>
+    <div id="qz"></div>
+    <div class="qnav"><button class="btn" id="qz-p">‹ Anterior</button><button class="btn pri" id="qz-n">Siguiente ›</button><button class="btn" id="qz-r" style="margin-left:auto">Reiniciar cuestionario</button></div>
+  </div>
+</section>
+
+<!-- 16 RESUMEN -->
+<style>
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:12px}
+.sum div{border-top:3px solid var(--g);padding-top:8px}
+.sum h4{margin:0 0 4px;font:700 16px Figtree,sans-serif}
+.sum p{margin:0;font-size:15px;color:var(--mut)}
+.akt{border-collapse:collapse;width:100%;font-size:15px;margin-top:10px}
+.akt td{padding:8px 10px;border-bottom:1px solid var(--ln)}
+.akt td:first-child{white-space:nowrap;width:1%}
+</style>
+<section class="sl" id="resumen" data-t="Resumen y atajos">
+  <div class="sh"><span class="num">Cierre</span><h2>Resumen y atajos</h2></div>
+  <div class="two even" style="margin-top:14px">
+    <div class="sum" id="sum"></div>
+    <div>
+      <h3 style="margin-top:0">Atajos útiles</h3>
+      <table class="akt">
+        <tr><td><span class="kb">Ctrl+T</span></td><td>Convertir el rango en tabla (el origen crece solo)</td></tr>
+        <tr><td><span class="kb">Alt+F5</span></td><td>Actualizar la tabla dinámica activa</td></tr>
+        <tr><td><span class="kb">Ctrl+Alt+F5</span></td><td>Actualizar todo el libro, incluido el modelo de datos</td></tr>
+        <tr><td><span class="kb">Doble clic</span></td><td>En un valor: mostrar el detalle en una hoja nueva</td></tr>
+        <tr><td><span class="kb">Alt+F1</span></td><td>Con el cursor en la tabla dinámica: gráfico dinámico en la misma hoja</td></tr>
+        <tr><td><span class="kb">F11</span></td><td>Gráfico dinámico en una hoja de gráfico nueva</td></tr>
+      </table>
+      <div class="note">Para practicar en Excel: reproduce cada diapositiva con tus propios datos y compara los resultados con los de aquí.</div>
+    </div>
+  </div>
+</section>
+
+</div></main>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toastEl=$('#toast');let tT;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),2600)};
+
+/* ---------- DATOS DE EJEMPLO ---------- */
+const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+let seed=20251;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const VEND=[{id:'V01',n:'Andrea Mora',r:'Sierra',w:5},{id:'V02',n:'Luis Paredes',r:'Sierra',w:4},{id:'V03',n:'Carla Vera',r:'Costa',w:5},{id:'V04',n:'Diego Salazar',r:'Costa',w:3},{id:'V05',n:'Nelly Tapuy',r:'Amazonía',w:2},{id:'V06',n:'Jorge Cedeño',r:'Insular',w:1}];
+const PROD=[{id:'P01',n:'Laptop Pro 14',c:'Laptops',p:950,u:[1,4]},{id:'P02',n:'Laptop Air 13',c:'Laptops',p:720,u:[1,5]},{id:'P03',n:'Mouse inalámbrico',c:'Accesorios',p:18,u:[3,30]},{id:'P04',n:'Teclado mecánico',c:'Accesorios',p:45,u:[2,15]},{id:'P05',n:'Monitor 24 pulgadas',c:'Accesorios',p:160,u:[1,6]},{id:'P06',n:'Impresora láser',c:'Impresoras',p:210,u:[1,4]},{id:'P07',n:'Multifunción de tinta',c:'Impresoras',p:140,u:[1,5]},{id:'P08',n:'Antivirus anual',c:'Software',p:35,u:[2,25]},{id:'P09',n:'Suite ofimática anual',c:'Software',p:99,u:[1,12]}];
+const pickW=a=>{let t=a.reduce((s,x)=>s+x.w,0)*rnd();for(const x of a){t-=x.w;if(t<=0)return x}return a[a.length-1]};
+function mk(f,v,p,u){return {Id:0,Fecha:f.getTime(),Año:f.getFullYear(),Mes:f.getMonth(),Trimestre:'T'+(Math.floor(f.getMonth()/3)+1),Región:v.r,Vendedor:v.n,IdVendedor:v.id,Categoría:p.c,Producto:p.n,IdProducto:p.id,Precio:p.p,Unidades:u,Ventas:u*p.p}}
+const DATA=[];
+for(let i=0;i<260;i++){
+  const v=pickW(VEND);let p;
+  do{p=PROD[Math.floor(rnd()*PROD.length)]}while(v.r==='Insular'&&(p.c==='Impresoras'||p.id==='P01'));
+  const f=new Date(2025,Math.floor(rnd()*12),1+Math.floor(rnd()*28));
+  DATA.push(mk(f,v,p,p.u[0]+Math.floor(rnd()*(p.u[1]-p.u[0]+1))));
+}
+DATA.sort((a,b)=>a.Fecha-b.Fecha);DATA.forEach((r,i)=>r.Id=i+1);
+
+/* ---------- FORMATOS ---------- */
+const NF={cur:new Intl.NumberFormat('es-EC',{style:'currency',currency:'USD',maximumFractionDigits:0}),cur2:new Intl.NumberFormat('es-EC',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}),int:new Intl.NumberFormat('es-EC',{maximumFractionDigits:0}),dec:new Intl.NumberFormat('es-EC',{maximumFractionDigits:2}),pct:new Intl.NumberFormat('es-EC',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1})};
+const nf=(k,x)=>x==null||Number.isNaN(x)?'':NF[k].format(x);
+const pad=n=>String(n).padStart(2,'0');
+const G={step:5};
+const FD={Mes:{lab:k=>MES[k]},Fecha:{lab:k=>{const d=new Date(k);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()}},Rango:{lab:k=>k+'-'+(k+G.step-1)},Unidades:{num:1},Ventas:{num:1,cur:1},Precio:{num:1,cur:1}};
+const lab=(f,k)=>FD[f]&&FD[f].lab?FD[f].lab(k):String(k);
+const cmpK=(a,b)=>typeof a==='number'&&typeof b==='number'?a-b:String(a).localeCompare(String(b),'es');
+const uniq=a=>[...new Set(a)];
+const keysOf=(f,d=DATA)=>uniq(d.map(r=>r[f])).sort(cmpK);
+const AGN={sum:'Suma',count:'Cuenta',avg:'Promedio',max:'Máx.',min:'Mín.'};
+const caption=v=>v.name||(v.calc?'Suma de '+v.calc.n:AGN[v.agg]+' de '+v.f);
+
+/* ---------- MOTOR DE TABLA DINÁMICA ---------- */
+function aggv(rs,v,agg){
+  if(!rs||!rs.length)return null;
+  if(v.calc){const s={};for(const k of v.calc.uses)s[k]=rs.reduce((a,r)=>a+r[k],0);return v.calc.fn(s)}
+  const a=rs.map(r=>r[v.f]);agg=agg||v.agg;
+  if(agg==='count')return a.length;
+  if(agg==='avg')return a.reduce((x,y)=>x+y,0)/a.length;
+  if(agg==='max')return Math.max(...a);
+  if(agg==='min')return Math.min(...a);
+  return a.reduce((x,y)=>x+y,0);
+}
+function passF(st,r){for(const f in st.flt||{}){const s=st.flt[f];if(s&&!s.has(r[f]))return false}return true}
+function cube(st,src){
+  let recs=src.filter(r=>passF(st,r));
+  const rf=st.rows||[],cf=(st.cols||[])[0];
+  if(rf.length&&(st.lf||st.top)){
+    const f0=rf[0];let ks=uniq(recs.map(r=>r[f0]));
+    if(st.lf)ks=ks.filter(k=>lab(f0,k).toLowerCase().includes(st.lf.toLowerCase()));
+    if(st.top&&st.vals.length){const v=st.vals[0];ks=ks.map(k=>[k,aggv(recs.filter(r=>r[f0]===k),v)]).sort((a,b)=>b[1]-a[1]).slice(0,st.top).map(x=>x[0])}
+    const S=new Set(ks);recs=recs.filter(r=>S.has(r[f0]));
+  }
+  const B=new Map(),add=(k,r)=>{let a=B.get(k);if(!a)B.set(k,a=[]);a.push(r)};
+  const root={k:null,path:[],ch:new Map(),d:0};
+  for(const r of recs){
+    let n=root;const p=[];
+    for(let d=0;d<=rf.length;d++){
+      const pk=JSON.stringify(p);add(pk+'|*',r);if(cf)add(pk+'|'+JSON.stringify(r[cf]),r);
+      if(d<rf.length){const k=r[rf[d]];p.push(k);let c=n.ch.get(k);if(!c){c={k,path:p.slice(),ch:new Map(),d:d+1};n.ch.set(k,c)}n=c}
+    }
+  }
+  return {B,root,rf,cf,recs,cks:cf?uniq(recs.map(r=>r[cf])).sort(cmpK):[]};
+}
+const STAR={};
+const getB=(C,path,ck)=>C.B.get(JSON.stringify(path)+'|'+(ck===STAR?'*':JSON.stringify(ck)));
+function kids(node,st,C){
+  const a=[...node.ch.values()];const f=C.rf[node.d];
+  const s=st.sort||'asc';
+  if(s==='vdesc'||s==='vasc'){const v=st.vals[0];const m=n=>aggv(getB(C,n.path,STAR),v)||0;a.sort((x,y)=>s==='vdesc'?m(y)-m(x):m(x)-m(y))}
+  else{a.sort((x,y)=>cmpK(x.k,y.k));if(s==='desc')a.reverse()}
+  return a;
+}
+function cellVal(C,st,path,ck,vi,ctx,sub){
+  const v=st.vals[vi];const agg=sub&&st.subAgg&&st.subAgg!=='auto'&&!v.calc?st.subAgg:null;
+  const x=aggv(getB(C,path,ck),v,agg);if(x==null)return null;
+  switch(st.showAs){
+    case 'pctGrand':return x/aggv(getB(C,[],STAR),v);
+    case 'pctCol':return x/aggv(getB(C,[],ck),v);
+    case 'pctRow':return x/aggv(getB(C,path,STAR),v);
+    case 'run':{if(!ctx)return null;let s=0;for(let i=0;i<=ctx.idx;i++)s+=aggv(getB(C,ctx.sibs[i].path,ck),v)||0;return s}
+    case 'rank':{if(!ctx)return null;const arr=ctx.sibs.map(n=>aggv(getB(C,n.path,ck),v));return 1+arr.filter(y=>y!=null&&y>x).length}
+  }
+  return x;
+}
+function fmtCell(x,st,vi,sub){
+  if(x==null)return esc(st.empty||'');
+  const v=st.vals[vi];
+  if(['pctGrand','pctCol','pctRow'].includes(st.showAs))return nf('pct',x);
+  if(st.showAs==='rank')return nf('int',x);
+  if(st.numFmt==='none')return nf('dec',x);
+  if(v.calc)return nf(v.calc.fmt,x);
+  const agg=sub&&st.subAgg&&st.subAgg!=='auto'?st.subAgg:v.agg;
+  if(agg==='count')return nf('int',x);
+  if(FD[v.f]&&FD[v.f].cur&&st.numFmt!=='num')return nf(agg==='avg'?'cur2':'cur',x);
+  return nf(agg==='avg'?'dec':'int',x);
+}
+function render(st,C){
+  const rf=C.rf,cf=C.cf,nv=st.vals.length,refs=[];
+  if(!rf.length&&!cf&&!nv)return {html:'<div class="empty">Para generar un informe, elija campos de la lista de campos de tabla dinámica.</div>',refs};
+  const lay=st.layout||'compact',fh=st.fh!==false;
+  const nL=lay==='compact'||!rf.length?1:rf.length;
+  const cols=[];const ckl=cf?C.cks:[STAR];
+  if(nv){for(const ck of ckl)for(let vi=0;vi<nv;vi++)cols.push({ck,vi});if(cf&&st.gtC!==false)for(let vi=0;vi<nv;vi++)cols.push({ck:STAR,vi,tot:1})}
+  const rh=lay==='compact'||!rf.length?[fh&&rf.length?'Etiquetas de fila':'']:rf.map(f=>fh?f:'');
+  let h='<thead>';
+  if(cf&&nv){
+    h+=`<tr><th colspan="${nL}">${nv===1?esc(caption(st.vals[0])):''}</th><th colspan="${cols.length}">${fh?(lay==='compact'?'Etiquetas de columna':esc(cf))+' ▾':''}</th></tr>`;
+    if(nv===1){h+='<tr>'+rh.map(x=>`<th>${esc(x)}${x?' ▾':''}</th>`).join('')+C.cks.map(k=>`<th class="r">${esc(lab(cf,k))}</th>`).join('')+(st.gtC!==false?'<th class="r">Total general</th>':'')+'</tr>'}
+    else{
+      h+=`<tr><th colspan="${nL}"></th>`+C.cks.map(k=>`<th colspan="${nv}" class="r">${esc(lab(cf,k))}</th>`).join('')+(st.gtC!==false?st.vals.map(v=>`<th class="r" rowspan="2">Total ${esc(caption(v))}</th>`).join(''):'')+'</tr>';
+      h+='<tr>'+rh.map(x=>`<th>${esc(x)}</th>`).join('')+C.cks.map(()=>st.vals.map(v=>`<th class="r">${esc(caption(v))}</th>`).join('')).join('')+'</tr>';
+    }
+  }else{
+    h+='<tr>'+rh.map(x=>`<th>${esc(x)}${x&&fh?' ▾':''}</th>`).join('')+cols.map(c=>`<th class="r">${esc(nv>1||rf.length?caption(st.vals[c.vi]):'')}</th>`).join('')+'</tr>';
+  }
+  h+='</thead>';
+  let b='',band=0;
+  const vcells=(path,ctx,sub)=>cols.map(c=>{const x=cellVal(C,st,path,c.ck,c.vi,ctx,sub);const i=refs.push({path,ck:c.ck})-1;return `<td class="n" data-i="${i}">${fmtCell(x,st,c.vi,sub)}</td>`}).join('');
+  const blank=()=>cols.map(()=>'<td></td>').join('');
+  const lcells=(depth,L,tg,anc)=>{
+    if(lay==='compact')return `<td style="padding-left:${0.75+depth*1.4}em">${tg}${esc(L)}</td>`;
+    let s='';for(let i=0;i<nL;i++){
+      if(i===depth)s+=`<td>${tg}${esc(L)}</td>`;
+      else if(i<depth){const a=anc[i];const first=lay==='tabular'&&!a.shown,show=st.rep||first;if(show)a.shown=true;s+=`<td>${first&&a.tg?a.tg:''}${show?esc(a.L):''}</td>`}
+      else s+='<td></td>';
+    }return s;
+  };
+  const walk=(node,depth,anc)=>{
+    const ks=kids(node,st,C);
+    ks.forEach((n,idx)=>{
+      const ctx={sibs:ks,idx},L=lab(rf[depth],n.k),leaf=n.d===rf.length;
+      const key=JSON.stringify(n.path),col=!!(st.collapsed&&st.collapsed.has(key));
+      const tg=!leaf&&st.tog!==false?`<button class="tg" data-tg="${esc(key)}" aria-label="${col?'Expandir':'Contraer'} ${esc(L)}">${col?'+':'−'}</button>`:'';
+      if(leaf||col){b+=`<tr class="${leaf?'':'sub'}${st.band&&(band++%2)?' bd':''}">${lcells(depth,L,tg,anc)}${vcells(n.path,ctx,!leaf)}</tr>`;return}
+      const me={L,tg,shown:false};
+      if(lay!=='tabular'){const top=st.sub==='top';b+=`<tr class="hd">${lcells(depth,L,tg,anc)}${top?vcells(n.path,ctx,true):blank()}</tr>`;me.shown=true}
+      walk(n,depth+1,[...anc,me]);
+      if(st.sub==='bottom'||(lay==='tabular'&&st.sub==='top')){
+        const tl=(st.subAgg&&st.subAgg!=='auto')?L+' '+AGN[st.subAgg]:'Total '+L;
+        b+=`<tr class="sub">${lcells(depth,tl,'',anc.map(a=>({...a,shown:true})))}${vcells(n.path,ctx,true)}</tr>`;
+      }
+    });
+  };
+  if(rf.length){walk(C.root,0,[]);if(st.gtR!==false&&nv)b+=`<tr class="gt"><td${nL>1?` colspan="${nL}"`:''}>Total general</td>${vcells([],null,false)}</tr>`}
+  else if(nv)b+=`<tr><td>${nv===1?esc(caption(st.vals[0])):'Valores'}</td>${vcells([],null,false)}</tr>`;
+  return {html:`<table class="pt ${st.style||''}">${h}<tbody>${b}</tbody></table>`,refs};
+}
+function Pivot(el,st,o={}){
+  const P={st,el,refs:[]};
+  P.draw=()=>{P.C=cube(P.st,o.data?o.data():DATA);const r=render(P.st,P.C);P.refs=r.refs;el.innerHTML=r.html;o.after&&o.after(P)};
+  el.addEventListener('click',e=>{
+    const t=e.target.closest('[data-tg]');
+    if(t){const k=t.dataset.tg,s=P.st.collapsed||(P.st.collapsed=new Set());s.has(k)?s.delete(k):s.add(k);P.draw();return}
+    const td=e.target.closest('td[data-i]');
+    if(td&&o.onCell){$$('td.sel',el).forEach(x=>x.classList.remove('sel'));td.classList.add('sel');o.onCell(P.refs[+td.dataset.i],P)}
+  });
+  P.draw();return P;
+}
+const segBind=(id,fn)=>{const s=$(id);s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',s).forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})};
+
+/* ---------- NAVEGACIÓN ---------- */
+const deck=$('#deck'),stage=$('#stage'),slides=$$('.sl',deck),nav=$('#nav');
+nav.innerHTML=slides.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.dataset.t)}</option>`).join('');
+let cur=-1;const onShow={};
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;slides.forEach((s,j)=>s.classList.toggle('on',j===i));cur=i;nav.value=i;$('#pg').textContent=(i+1)+' / '+slides.length;$('#prog').style.width=((i+1)/slides.length*100)+'%';try{history.replaceState(null,'','#'+slides[i].id)}catch(e){}deck.scrollTop=0;onShow[slides[i].id]&&requestAnimationFrame(onShow[slides[i].id])};
+const fit=()=>{const W=deck.clientWidth,H=deck.clientHeight,flow=W<760||H<360;document.body.classList.toggle('flow',flow);stage.style.setProperty('--s',flow?1:Math.min(W/1600,H/900));const f=onShow[slides[cur]&&slides[cur].id];f&&requestAnimationFrame(f)};
+new ResizeObserver(fit).observe(deck);
+$('#fs').onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen().catch(()=>toast('Este visor no permite pantalla completa. Abre la página sola en el navegador.'))}catch(e){toast('Este visor no permite pantalla completa.')}};
+let tx=null,ty=0;deck.addEventListener('touchstart',e=>{if(e.target.closest('.fl,input,select,.ptw,svg')){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+deck.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1));tx=null});
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+nav.onchange=()=>go(+nav.value);
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,[contenteditable]'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+const fromHash=()=>{const i=slides.findIndex(s=>'#'+s.id===location.hash);if(i>=0)go(i)};
+addEventListener('hashchange',fromHash);
+
+/* ---------- 1 PORTADA ---------- */
+$('#agenda').innerHTML=slides.slice(2).map((s,i)=>{const m=s.dataset.t.match(/^(\d\.\d\.\d)\s(.*)$/);return `<li><button data-go="${i+2}"><b>${m?m[1]:s.id.startsWith('pp')?'PP':s.id==='quiz'?'Quiz':'Fin'}</b>${esc(m?m[2]:s.dataset.t.replace('Power Pivot: ',''))}</button></li>`}).join('');
+$('#agenda').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)};
+const cvS=[{rows:['Región'],cols:[]},{rows:['Categoría'],cols:['Trimestre']},{rows:['Trimestre'],cols:[]},{rows:['Región'],cols:['Categoría']}];
+const cvp=Pivot($('#cvp'),{rows:['Región'],cols:[],vals:[{f:'Ventas',agg:'sum'}],sub:'top',tog:false});
+let cvi=0;
+if(!RM)setInterval(()=>{if(cur!==0||document.hidden)return;cvi=(cvi+1)%cvS.length;$('#cvp').classList.add('fade');setTimeout(()=>{Object.assign(cvp.st,cvS[cvi]);cvp.draw();$('#cvlab').textContent=cvS[cvi].rows[0]+(cvS[cvi].cols[0]?'  ·  Columnas: '+cvS[cvi].cols[0]:'');$('#cvp').classList.remove('fade')},350)},2800);
+
+/* ---------- 2 ORIGEN ---------- */
+const SC=['Id','Fecha','Región','Vendedor','Categoría','Producto','Precio','Unidades','Ventas','Trimestre'];
+const cellTxt=(r,c)=>c==='Fecha'?lab('Fecha',r.Fecha):c==='Precio'||c==='Ventas'?nf('cur',r[c]):r[c];
+$('#o-src').innerHTML='<table><thead><tr><th class="rn"></th>'+SC.map((c,i)=>`<th>${String.fromCharCode(65+i)} · ${c}</th>`).join('')+'</tr></thead><tbody>'+DATA.map((r,i)=>`<tr><td class="rn">${i+2}</td>${SC.map(c=>`<td class="${typeof r[c]==='number'&&c!=='Id'?'n':''}">${esc(cellTxt(r,c))}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
+$('#o-ct').onclick=()=>{const on=$('#o-src').classList.toggle('tb');$('#o-st').className='badge'+(on?'':' warn');$('#o-st').textContent=on?'Tabla1: crece sola al agregar filas':'Rango normal: A1:J261';$('#o-ct').firstChild.textContent=on?'Convertir en rango ':'Dar formato como tabla '};
+const CK=[
+ {t:'Un encabezado por columna',bad:[['Fecha','','Ventas'],['03/01','Sierra','720']],good:[['Fecha','Región','Ventas'],['03/01','Sierra','720']],w:'Una columna sin título no se puede usar como campo.'},
+ {t:'Sin filas en blanco',bad:[['Fecha','Región','Ventas'],['','',''],['05/01','Costa','90']],good:[['Fecha','Región','Ventas'],['04/01','Sierra','45'],['05/01','Costa','90']],w:'Excel detecta el rango hasta la primera fila vacía y deja datos fuera.'},
+ {t:'Sin celdas combinadas',bad:[['Región','Ventas'],['Sierra ⇣','720'],['(combinada)','45']],good:[['Región','Ventas'],['Sierra','720'],['Sierra','45']],w:'Repite el valor en cada fila para que cada venta tenga su región.'},
+ {t:'Sin totales dentro de los datos',bad:[['Región','Ventas'],['Sierra','720'],['TOTAL','765']],good:[['Región','Ventas'],['Sierra','720'],['Sierra','45']],w:'La tabla dinámica calcula los totales; si los dejas, se suman dos veces.'}];
+const mg=(rows,bad)=>'<table class="mg">'+rows.map((r,i)=>'<tr>'+r.map(c=>`<td class="${i===0?'h':''}${bad&&(c===''||/TOTAL|combinada|⇣/.test(c))?' bad':''}">${esc(c)}</td>`).join('')+'</tr>').join('')+'</table>';
+$('#o-chk').innerHTML=CK.map((c,i)=>`<div class="ck"><h4>${esc(c.t)}<span class="seg" data-ck="${i}"><button class="on" data-v="bad">Error</button><button data-v="good">Correcto</button></span></h4><div id="ck${i}">${mg(c.bad,1)}</div><p style="font-size:13px;color:var(--mut);margin:6px 0 0">${esc(c.w)}</p></div>`).join('');
+$('#o-chk').onclick=e=>{const b=e.target.closest('[data-ck] button');if(!b)return;const s=b.parentNode,i=+s.dataset.ck;$$('button',s).forEach(x=>x.classList.toggle('on',x===b));$('#ck'+i).innerHTML=b.dataset.v==='bad'?mg(CK[i].bad,1):mg(CK[i].good,0)};
+
+/* ---------- 3 2.2.1 CONSTRUCTOR ---------- */
+const BF=['Región','Vendedor','Categoría','Producto','Trimestre','Mes','Unidades','Ventas'];
+const AR=[['flt','Filtros'],['cols','Columnas'],['rows','Filas'],['vals','Σ Valores']];
+const B0=()=>({flt:[],cols:[],rows:['Región'],vals:[{f:'Ventas',agg:'sum'}],fsel:{}});
+let B1=B0();
+const p1=Pivot($('#b1p'),{rows:[],cols:[],vals:[],flt:{},sub:'top'});
+function inUse(f){return B1.flt.includes(f)||B1.cols.includes(f)||B1.rows.includes(f)||B1.vals.some(v=>v.f===f)}
+function sync1(){
+  p1.st.rows=[...B1.rows];p1.st.cols=[...B1.cols];p1.st.vals=B1.vals.map(v=>({...v}));p1.st.flt={};p1.st.collapsed=new Set();
+  for(const f of B1.flt){const i=B1.fsel[f];if(i!=null&&i!=='')p1.st.flt[f]=new Set([keysOf(f)[+i]])}
+  p1.draw();
+  $('#b1rf').innerHTML=B1.flt.map(f=>`<label>${esc(f)} <select data-ff="${esc(f)}"><option value="">(Todas)</option>${keysOf(f).map((k,i)=>`<option value="${i}"${String(B1.fsel[f])===String(i)?' selected':''}>${esc(lab(f,k))}</option>`).join('')}</select></label>`).join('');
+  $('#b1list').innerHTML=BF.map(f=>`<label class="fi" draggable="true" data-f="${f}"><input type="checkbox" data-cf="${f}"${inUse(f)?' checked':''}>${f}</label>`).join('');
+  $('#b1areas').innerHTML=AR.map(([a,t])=>`<div class="ar" data-a="${a}"><p>${t}</p>${(a==='vals'?B1.vals.map(v=>caption(v)):B1[a]).map((x,i)=>`<button class="chip" draggable="true" data-a="${a}" data-i="${i}">${esc(x)}</button>`).join('')}</div>`).join('');
+}
+function place(f,a,from,fi){
+  if(from){if(from==='vals')B1.vals.splice(fi,1);else B1[from].splice(fi,1)}
+  if(a==='vals'){B1.vals.push({f,agg:FD[f]&&FD[f].num?'sum':'count'});sync1();return}
+  for(const k of ['flt','cols','rows']){const j=B1[k].indexOf(f);if(j>=0)B1[k].splice(j,1)}
+  if(a==='cols'&&B1.cols.length){toast('En esta práctica, Columnas admite un campo: '+B1.cols[0]+' vuelve a la lista.');B1.cols=[]}
+  if(a==='rows'&&B1.rows.length>=3){toast('Máximo tres campos en Filas en esta práctica.');sync1();return}
+  B1[a].push(f);sync1();
+}
+const fl=$('#b1fl');
+fl.addEventListener('change',e=>{const c=e.target.closest('[data-cf]');if(!c)return;const f=c.dataset.cf;
+  if(c.checked)place(f,FD[f]&&FD[f].num?'vals':'rows');
+  else{for(const k of ['flt','cols','rows']){const j=B1[k].indexOf(f);if(j>=0)B1[k].splice(j,1)}B1.vals=B1.vals.filter(v=>v.f!==f);delete B1.fsel[f];sync1()}});
+fl.addEventListener('dragstart',e=>{const fi=e.target.closest('.fi'),ch=e.target.closest('.chip');let d;
+  if(ch){const a=ch.dataset.a,i=+ch.dataset.i;d={f:a==='vals'?B1.vals[i].f:B1[a][i],from:a,i}}else if(fi)d={f:fi.dataset.f};
+  if(d){e.dataTransfer.setData('text/plain',JSON.stringify(d));e.dataTransfer.effectAllowed='move'}});
+fl.addEventListener('dragover',e=>{const a=e.target.closest('.ar');if(a){e.preventDefault();$$('.ar',fl).forEach(x=>x.classList.toggle('ov',x===a))}});
+fl.addEventListener('dragleave',e=>{if(!e.relatedTarget||!fl.contains(e.relatedTarget))$$('.ar',fl).forEach(x=>x.classList.remove('ov'))});
+fl.addEventListener('drop',e=>{const a=e.target.closest('.ar');$$('.ar',fl).forEach(x=>x.classList.remove('ov'));if(!a)return;e.preventDefault();
+  let d;try{d=JSON.parse(e.dataTransfer.getData('text/plain'))}catch(_){return}
+  if(d.from===a.dataset.a)return;place(d.f,a.dataset.a,d.from,d.i)});
+let menu=null;const closeMenu=()=>{menu&&menu.remove();menu=null};
+fl.addEventListener('click',e=>{
+  const mb=e.target.closest('.menu button');
+  if(mb){const {act,a,i}=mb.dataset;const ii=+i;const arr=a==='vals'?B1.vals:B1[a];const f=a==='vals'?B1.vals[ii].f:B1[a][ii];closeMenu();
+    if(act==='up'&&ii>0){[arr[ii-1],arr[ii]]=[arr[ii],arr[ii-1]];sync1()}
+    else if(act==='dn'&&ii<arr.length-1){[arr[ii+1],arr[ii]]=[arr[ii],arr[ii+1]];sync1()}
+    else if(act==='rm'){arr.splice(ii,1);if(a==='flt')delete B1.fsel[f];sync1()}
+    else if(act.startsWith('to:'))place(f,act.slice(3),a,ii);
+    else if(act.startsWith('ag:')){B1.vals[ii].agg=act.slice(3);sync1()}
+    return}
+  const ch=e.target.closest('.chip');
+  if(ch){closeMenu();const a=ch.dataset.a,i=ch.dataset.i;
+    let h=`<button data-act="up" data-a="${a}" data-i="${i}">Subir</button><button data-act="dn" data-a="${a}" data-i="${i}">Bajar</button><hr>`+AR.filter(x=>x[0]!==a).map(([k,t])=>`<button data-act="to:${k}" data-a="${a}" data-i="${i}">Mover a ${t}</button>`).join('')+`<hr><button data-act="rm" data-a="${a}" data-i="${i}">Quitar campo</button>`;
+    if(a==='vals')h+='<hr>'+Object.entries(AGN).map(([k,t])=>`<button data-act="ag:${k}" data-a="${a}" data-i="${i}">Resumir por ${t}</button>`).join('');
+    menu=document.createElement('div');menu.className='menu';menu.innerHTML=h;fl.appendChild(menu);
+    let x=0,y=0,n=ch;while(n&&n!==fl){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}menu.style.left=Math.max(4,Math.min(x,fl.clientWidth-214))+'px';menu.style.top=(y+ch.offsetHeight+4)+'px';
+    e.stopPropagation();return}
+  const fi=e.target.closest('.fi');if(fi&&!e.target.matches('input'))return;
+});
+document.addEventListener('click',e=>{if(menu&&!e.target.closest('.menu,.chip'))closeMenu()});
+$('#b1rf').addEventListener('change',e=>{const s=e.target.closest('[data-ff]');if(s){B1.fsel[s.dataset.ff]=s.value;sync1()}});
+$('#b1rs').onclick=()=>{B1=B0();sync1();$$('#b1ch li').forEach(l=>l.classList.remove('ok'))};
+const CH=[
+ {t:'Ventas por Región (filas) y Trimestre (columnas)',ok:()=>B1.rows.join()==='Región'&&B1.cols.join()==='Trimestre'&&B1.vals.length===1&&B1.vals[0].f==='Ventas'&&B1.vals[0].agg==='sum',h:'Filas: Región · Columnas: Trimestre · Valores: Suma de Ventas.'},
+ {t:'Unidades por Categoría y, dentro, por Producto',ok:()=>B1.rows.join()==='Categoría,Producto'&&B1.vals.length===1&&B1.vals[0].f==='Unidades'&&B1.vals[0].agg==='sum'&&!B1.cols.length,h:'Filas: Categoría encima de Producto · Valores: Suma de Unidades.'},
+ {t:'Promedio de Ventas por Vendedor, con Categoría como filtro',ok:()=>B1.rows.join()==='Vendedor'&&B1.flt.includes('Categoría')&&B1.vals.length===1&&B1.vals[0].f==='Ventas'&&B1.vals[0].agg==='avg',h:'Toca el campo de Valores y elige «Resumir por Promedio».'}];
+$('#b1ch').innerHTML=CH.map((c,i)=>`<li id="ch${i}"><span>${esc(c.t)}</span><button class="btn" data-ch="${i}">Comprobar</button></li>`).join('');
+$('#b1ch').onclick=e=>{const b=e.target.closest('[data-ch]');if(!b)return;const c=CH[+b.dataset.ch],ok=c.ok();b.closest('li').classList.toggle('ok',ok);toast(ok?'¡Correcto! Así se arma.':'Aún no. Pista: '+c.h)};
+sync1();
+
+/* ---------- 4 2.2.2 CAMBIOS ---------- */
+const SRC=DATA.map(r=>({...r}));let mode='rango',rangeEnd=SRC.length,cache=SRC.map(r=>({...r})),stale=false,added=false;
+const p2=Pivot($('#c-p'),{rows:['Región'],cols:['Categoría'],vals:[{f:'Ventas',agg:'sum'}],sub:'top',empty:''},{data:()=>cache});
+const rngTxt=()=>mode==='tabla'?'Tabla1 (todas sus filas)':'Datos!$A$1:$J$'+(rangeEnd+1);
+const setStale=s=>{stale=s;$('#c-st').className='badge'+(s?' warn':'');$('#c-st').textContent=s?'Desactualizada':'Al día'};
+function srcView(){
+  const show=[...SRC.slice(0,5).map((r,i)=>[r,i]),...(added?SRC.slice(-3).map((r,j)=>[r,SRC.length-3+j]):[])];
+  $('#c-src').innerHTML='<table><thead><tr><th class="rn"></th><th>Región</th><th>Categoría</th><th>Producto</th><th>Unidades</th><th>Ventas</th></tr></thead><tbody>'+show.map(([r,i],k)=>(added&&k===5?'<tr><td class="rn">…</td><td colspan="5" style="color:var(--mut)">… filas intermedias …</td></tr>':'')+`<tr${i>=rangeEnd&&mode==='rango'?' style="opacity:.55"':''}><td class="rn">${i+2}</td><td>${esc(r.Región)}</td><td>${esc(r.Categoría)}</td><td>${esc(r.Producto)}</td><td><input type="number" min="0" max="999" value="${r.Unidades}" data-ri="${i}" aria-label="Unidades fila ${i+2}" style="width:5.5em;min-height:34px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);padding:0 6px"></td><td class="n" id="cv${i}">${nf('cur',r.Ventas)}</td></tr>`).join('')+'</tbody></table>';
+  $('#c-rng').textContent=rngTxt();
+}
+$('#c-src').addEventListener('input',e=>{const t=e.target.closest('[data-ri]');if(!t)return;const r=SRC[+t.dataset.ri];r.Unidades=Math.max(0,+t.value||0);r.Ventas=r.Unidades*r.Precio;$('#cv'+t.dataset.ri).textContent=nf('cur',r.Ventas);setStale(true);$('#c-msg').innerHTML='El origen cambió, pero la tabla dinámica sigue mostrando la caché anterior. Pulsa <b>Actualizar</b>.'});
+segBind('#c-mode',v=>{mode=v;if(v==='tabla')rangeEnd=SRC.length;srcView();setStale(true);$('#c-msg').innerHTML=v==='tabla'?'Con formato de tabla, el origen es <b>Tabla1</b> y crece solo cuando agregas filas.':'Con un rango fijo, las filas que agregues debajo quedan fuera hasta que cambies el origen.'});
+$('#c-add').onclick=()=>{if(added){toast('Ya agregaste las ventas de Servicios.');return}const v=VEND[0],p={id:'P10',n:'Soporte técnico',c:'Servicios',p:60};for(let i=0;i<12;i++){const r=mk(new Date(2025,11,10+i),VEND[i%VEND.length],p,2+i%5);r.Id=SRC.length+1;SRC.push(r)}added=true;if(mode==='tabla')rangeEnd=SRC.length;srcView();setStale(true);$('#c-msg').innerHTML=mode==='tabla'?'Se agregaron 12 filas a <b>Tabla1</b>. Actualiza y aparecerá la columna «Servicios».':'Se agregaron 12 filas <b>debajo del rango</b>. Actualiza: «Servicios» no aparece. Usa «Cambiar origen de datos».'};
+$('#c-ref').onclick=()=>{cache=SRC.slice(0,mode==='tabla'?SRC.length:rangeEnd).map(r=>({...r}));p2.draw();setStale(false);$('#c-msg').innerHTML=(added&&mode==='rango'&&rangeEnd<SRC.length)?'Actualizada, pero el rango fijo deja fuera las 12 filas nuevas. Prueba <b>Cambiar origen de datos</b> o convierte el origen en tabla.':'Actualizada: la tabla dinámica ya refleja el origen.'};
+$('#c-chg').onclick=()=>{rangeEnd=SRC.length;srcView();setStale(true);toast('Origen ampliado a '+rngTxt()+'. Ahora actualiza.')};
+$('#c-swp').onclick=()=>{const s=p2.st;const r=s.rows,c=s.cols;s.rows=c.length?[c[0]]:[];s.cols=r.length?[r[0]]:[];if(s.rows.length===0)s.rows=['Región'];p2.draw();$('#c-vnd').textContent=s.rows.includes('Vendedor')?'Quitar Vendedor de filas':'Agregar Vendedor a filas'};
+$('#c-vnd').onclick=()=>{const s=p2.st;if(s.rows.includes('Vendedor'))s.rows=s.rows.filter(x=>x!=='Vendedor');else{s.cols=s.cols.filter(x=>x!=='Vendedor');s.rows=[...s.rows.filter(x=>x!=='Vendedor'),'Vendedor']}if(s.rows.length===0)s.rows=['Región'];p2.draw();$('#c-vnd').textContent=s.rows.includes('Vendedor')?'Quitar Vendedor de filas':'Agregar Vendedor a filas'};
+srcView();
+
+/* ---------- 5 2.2.3 FILTROS ---------- */
+const CATS=keysOf('Categoría'),REGS=keysOf('Región');
+const fs={reg:'',cat:new Set(),m0:null,m1:null,anchor:null};
+const p3=Pivot($('#f-p'),{rows:['Vendedor'],cols:[],vals:[{f:'Ventas',agg:'sum'}],flt:{},sort:'vdesc'});
+$('#f-reg').innerHTML='<option value="">(Todas)</option>'+REGS.map(r=>`<option>${esc(r)}</option>`).join('');
+$('#f-slc').innerHTML=CATS.map(c=>`<button data-c="${esc(c)}">${esc(c)}</button>`).join('');
+$('#f-tl').innerHTML=MES.map((m,i)=>`<button data-m="${i}" aria-label="${m}">${m}</button>`).join('');
+function upd3(){
+  const s=p3.st;s.flt={};
+  if(fs.reg)s.flt.Región=new Set([fs.reg]);
+  if(fs.cat.size)s.flt.Categoría=new Set(fs.cat);
+  if(fs.m0!=null){const a=Math.min(fs.m0,fs.m1),b=Math.max(fs.m0,fs.m1);s.flt.Mes=new Set(MES.map((_,i)=>i).filter(i=>i>=a&&i<=b))}
+  s.rows=[$('#f-row').value];s.lf=$('#f-lab').value.trim();s.top=+$('#f-top').value||0;
+  p3.draw();
+  $$('#f-slc button').forEach(b=>b.classList.toggle('on',fs.cat.has(b.dataset.c)));
+  $$('#f-tl button').forEach(b=>{const i=+b.dataset.m;b.classList.toggle('on',fs.m0!=null&&i>=Math.min(fs.m0,fs.m1)&&i<=Math.max(fs.m0,fs.m1))});
+  const parts=[];if(fs.reg)parts.push('Región = '+fs.reg);if(fs.cat.size)parts.push('Categoría ∈ {'+[...fs.cat].join(', ')+'}');if(fs.m0!=null)parts.push('Meses '+MES[Math.min(fs.m0,fs.m1)]+'–'+MES[Math.max(fs.m0,fs.m1)]);if(s.lf)parts.push('etiqueta contiene «'+s.lf+'»');if(s.top)parts.push(s.top+' superiores por Ventas');
+  $('#f-sum').textContent=(parts.length?'Filtros activos: '+parts.join(' · '):'Sin filtros: se ven las 260 ventas.')+' — '+p3.C.recs.length+' filas visibles.';
+}
+$('#f-reg').onchange=e=>{fs.reg=e.target.value;upd3()};
+['#f-row','#f-top'].forEach(id=>$(id).onchange=upd3);$('#f-lab').oninput=upd3;
+$('#f-slc').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;fs.cat.has(c)?fs.cat.delete(c):fs.cat.add(c);upd3()};
+$('#f-sclr').onclick=()=>{fs.cat.clear();upd3()};
+$('#f-tl').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const i=+b.dataset.m;if(fs.anchor==null){fs.anchor=i;fs.m0=fs.m1=i}else{fs.m0=fs.anchor;fs.m1=i;fs.anchor=null}upd3()};
+$('#f-tclr').onclick=()=>{fs.m0=fs.m1=fs.anchor=null;upd3()};
+upd3();
+
+/* ---------- 6 2.2.4 OPCIONES ---------- */
+const p4=Pivot($('#o4-p'),{rows:['Región','Vendedor'],cols:['Categoría'],vals:[{f:'Ventas',agg:'sum'}],sub:'top',layout:'compact',gtR:true,gtC:true,empty:'',tog:true});
+segBind('#o4-lay',v=>{p4.st.layout=v;p4.draw();$('#o4-n').innerHTML=v==='compact'?'Compacta: todos los campos de fila comparten una columna, con sangría. Es la vista predeterminada.':v==='outline'?'Esquema: cada campo de fila en su propia columna; el grupo aparece en su propia fila.':'Tabular: una columna por campo y todo en la misma fila. Ideal para copiar los datos a otra hoja (actívalo con «Repetir todas las etiquetas»).'});
+$('#o4-rep').onchange=e=>{p4.st.rep=e.target.checked;p4.draw();if(e.target.checked&&p4.st.layout==='compact')toast('Repetir etiquetas se nota en Esquema o Tabular.')};
+$('#o4-gt').onchange=e=>{const v=e.target.value;p4.st.gtC=v[0]==='t';p4.st.gtR=v[1]==='t';p4.draw()};
+$('#o4-emp').oninput=e=>{p4.st.empty=e.target.value;p4.draw()};
+$('#o4-fh').onchange=e=>{p4.st.fh=e.target.checked;p4.draw()};
+$('#o4-bd').onchange=e=>{p4.st.band=e.target.checked;p4.draw()};
+segBind('#o4-sty',v=>{p4.st.style=v;p4.draw()});
+
+/* ---------- 7 2.2.5 CONFIGURACIÓN ---------- */
+const p5=Pivot($('#v-p'),{rows:['Región'],cols:['Trimestre'],vals:[{f:'Ventas',agg:'sum'}],showAs:'none'});
+const SAX={none:'Cada celda muestra el valor resumido, sin compararlo.',pctGrand:'Cada celda dividida entre el Total general. Toda la tabla suma 100 %.',pctCol:'Cada celda dividida entre el total de su columna. Cada columna suma 100 %.',pctRow:'Cada celda dividida entre el total de su fila. Cada fila suma 100 %.',run:'Acumula fila tras fila en el orden de las filas: el último valor coincide con el total de la columna.',rank:'Posición 1 para el mayor valor de cada columna.'};
+let nmTouched=false;
+function upd5(){
+  const s=p5.st,f=$('#v-f').value;s.vals[0].f=f;s.rows=[$('#v-r').value];s.cols=$('#v-c').checked?['Trimestre']:[];s.showAs=$('#v-sa').value;
+  const def=AGN[s.vals[0].agg]+' de '+f;if(!nmTouched)$('#v-nm').value=def;s.vals[0].name=$('#v-nm').value.trim()||def;
+  p5.draw();
+  let x=SAX[s.showAs];
+  if(s.vals[0].agg==='count')x+=' Cuenta: número de ventas (filas) en cada celda, no su importe.';
+  if(s.vals[0].agg==='avg')x+=' Promedio: importe medio por venta en cada celda.';
+  if(s.showAs==='run'&&s.rows[0]!=='Mes')x+=' Se entiende mejor con <b>Mes</b> en filas.';
+  $('#v-exp').innerHTML=x;
+}
+segBind('#v-agg',v=>{p5.st.vals[0].agg=v;upd5()});
+['#v-f','#v-r','#v-c','#v-sa'].forEach(id=>$(id).onchange=upd5);
+$('#v-nm').oninput=()=>{nmTouched=true;upd5()};
+upd5();
+
+/* ---------- 8 2.2.6 OTRAS ---------- */
+const CALC=[{n:'Precio promedio',fx:'=Ventas/Unidades',uses:['Ventas','Unidades'],fn:s=>s.Unidades?s.Ventas/s.Unidades:null,fmt:'cur2'},{n:'IVA',fx:'=Ventas*0,15',uses:['Ventas'],fn:s=>s.Ventas*.15,fmt:'cur'},{n:'Comisión',fx:'=SI(Ventas>20000;Ventas*0,03;0)',uses:['Ventas'],fn:s=>s.Ventas>20000?s.Ventas*.03:0,fmt:'cur'}];
+const p6=Pivot($('#x-p'),{rows:['Trimestre','Mes'],cols:[],vals:[{f:'Ventas',agg:'sum'}],sub:'top'},{onCell:(ref,P)=>{if(tab6==='det')showDet(ref,P)}});
+let tab6='fec';
+function showDet(ref,P){
+  const rs=getB(P.C,ref.path,ref.ck)||[];
+  const cond=[...ref.path.map((k,i)=>P.C.rf[i]+' = '+lab(P.C.rf[i],k)),...(ref.ck!==STAR&&P.C.cf?[P.C.cf+' = '+lab(P.C.cf,ref.ck)]:[])];
+  $('#x-det').innerHTML=`<h3>Detalle1 · ${rs.length} filas ${cond.length?'('+esc(cond.join(', '))+')':'(todas)'}</h3><p style="font-size:14px;color:var(--mut);margin:0 0 6px">En Excel se abre en una hoja nueva, ya en formato de tabla.</p><div class="ptw" style="max-height:260px"><table><thead><tr><th>Fecha</th><th>Región</th><th>Vendedor</th><th>Producto</th><th>Unidades</th><th>Ventas</th></tr></thead><tbody>${rs.slice(0,60).map(r=>`<tr><td>${lab('Fecha',r.Fecha)}</td><td>${esc(r.Región)}</td><td>${esc(r.Vendedor)}</td><td>${esc(r.Producto)}</td><td class="n">${r.Unidades}</td><td class="n">${nf('cur',r.Ventas)}</td></tr>`).join('')}${rs.length>60?`<tr><td colspan="6">… y ${rs.length-60} filas más</td></tr>`:''}</tbody></table></div>`;
+}
+const setRango=()=>{for(const r of DATA)r.Rango=1+Math.floor((r.Unidades-1)/G.step)*G.step};
+const T6={
+ fec:{t:'<h3 style="margin-top:0">Agrupar fechas</h3><p>Clic derecho en una fecha › <b>Agrupar…</b> y elige los periodos. Excel 2016 y posteriores agrupan solas las fechas al arrastrarlas a Filas.</p><p>Desmarca todo para ver las fechas sin agrupar: más de 200 filas.</p>',
+   c:'<span class="lb">Por:</span><label><input type="checkbox" data-g="Año"> Años</label><label><input type="checkbox" data-g="Trimestre" checked> Trimestres</label><label><input type="checkbox" data-g="Mes" checked> Meses</label>',
+   go(){const g=$$('#x-ctl [data-g]').filter(x=>x.checked).map(x=>x.dataset.g);Object.assign(p6.st,{rows:g.length?g:['Fecha'],cols:[],vals:[{f:'Ventas',agg:'sum'}],sort:'asc',collapsed:new Set()})}},
+ num:{t:'<h3 style="margin-top:0">Agrupar números</h3><p>Con un campo numérico en Filas: clic derecho › <b>Agrupar…</b> y define <i>Comenzar en</i>, <i>Terminar en</i> y <i>Por</i>. Sirve para hacer distribuciones, como cuántas ventas hubo de 1 a 5 unidades.</p>',
+   c:'<label style="width:100%">Comenzar en <b>1</b> · Por <input type="range" min="2" max="15" value="5" id="x-st" style="flex:1;accent-color:var(--g)"> <b id="x-stv" class="mono">5</b></label>',
+   go(){G.step=+($('#x-st')||{value:5}).value;$('#x-stv')&&($('#x-stv').textContent=G.step);setRango();Object.assign(p6.st,{rows:['Rango'],cols:[],vals:[{f:'Ventas',agg:'count',name:'Cuenta de ventas'},{f:'Ventas',agg:'sum'}],sort:'asc'})}},
+ cal:{t:'<h3 style="margin-top:0">Campo calculado</h3><p><span class="rib"><b>Analizar tabla dinámica</b> › Campos, elementos y conjuntos › Campo calculado</span>.</p><p>La fórmula se aplica a las <b>sumas</b> de cada celda, no fila por fila. Por eso el precio promedio de Laptops es la suma de ventas entre la suma de unidades.</p>',
+   c:'<label style="width:100%">Fórmula <select id="x-cf" style="flex:1">'+CALC.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('')+'</select></label><div class="fxb"><span id="x-cn"></span><code id="x-cx"></code></div>',
+   go(){const c=CALC[+($('#x-cf')||{value:0}).value];$('#x-cn')&&($('#x-cn').textContent=c.n);$('#x-cx')&&($('#x-cx').textContent=c.fx);Object.assign(p6.st,{rows:['Categoría'],cols:[],vals:[{f:'Ventas',agg:'sum'},{f:'Unidades',agg:'sum'},{f:'Ventas',calc:c}],sort:'asc'})}},
+ det:{t:'<h3 style="margin-top:0">Mostrar detalle</h3><p><b>Doble clic</b> en cualquier valor (o clic derecho › Mostrar detalles) y Excel crea una hoja con las filas que forman ese número.</p><p>Aquí basta un clic en cualquier valor de la tabla.</p>',c:'<span class="lb">Toca una celda con valor →</span>',
+   go(){Object.assign(p6.st,{rows:['Región'],cols:['Trimestre'],vals:[{f:'Ventas',agg:'sum'}],sort:'asc'})}},
+ ord:{t:'<h3 style="margin-top:0">Ordenar</h3><p>Flecha ▾ de Etiquetas de fila › <b>Ordenar de A a Z</b>, o por un valor: <b>Más opciones de ordenación</b>. Con <b>Mostrar páginas de filtro de informe</b> (Analizar › Opciones) se crea una hoja por cada elemento del filtro.</p>',
+   c:'<label>Ordenar <select id="x-so"><option value="asc">A a Z</option><option value="desc">Z a A</option><option value="vdesc">Ventas de mayor a menor</option><option value="vasc">Ventas de menor a mayor</option></select></label>',
+   go(){Object.assign(p6.st,{rows:['Producto'],cols:[],vals:[{f:'Ventas',agg:'sum'}],sort:($('#x-so')||{value:'asc'}).value})}}
+};
+function tab(t){tab6=t;$('#x-txt').innerHTML=T6[t].t;$('#x-ctl').innerHTML=T6[t].c;$('#x-det').innerHTML='';T6[t].go();p6.st.collapsed=new Set();p6.draw()}
+$('#x-ctl').addEventListener('input',()=>{T6[tab6].go();p6.draw()});
+segBind('#x-tabs',tab);
+tab('fec');
+
+/* ---------- 9 2.2.7 SUBTOTALES ---------- */
+const p7=Pivot($('#s-p'),{rows:['Categoría','Producto'],cols:[],vals:[{f:'Ventas',agg:'sum'}],sub:'top',layout:'compact',subAgg:'auto'});
+function upd7(){const s=p7.st;s.sub=$('#s-sub').value;s.cols=$('#s-col').checked?['Trimestre']:[];p7.draw();
+  let n=s.sub==='none'?'Sin subtotales solo queda el Total general.':s.sub==='top'?'Arriba: el total del grupo se lee en la misma fila que su nombre.':'Abajo: aparece una fila «Total …» después de cada grupo.';
+  if(s.layout==='tabular'&&s.sub==='top')n+=' En formato tabular no hay subtotales arriba: Excel los coloca abajo.';
+  if(s.subAgg!=='auto')n+=' Función personalizada: el subtotal ahora es '+AGN[s.subAgg].toLowerCase()+' de las ventas del grupo, pero el Total general sigue siendo Suma.';
+  $('#s-n').innerHTML=n}
+$('#s-sub').onchange=upd7;$('#s-col').onchange=upd7;
+segBind('#s-fn',v=>{p7.st.subAgg=v;if(p7.st.sub==='none'){p7.st.sub='bottom';$('#s-sub').value='bottom'}upd7()});
+segBind('#s-lay',v=>{p7.st.layout=v;upd7()});
+upd7();
+
+/* ---------- 10 2.2.8 GRÁFICOS ---------- */
+const gs={type:'col',reg:new Set()};
+let p8=null;p8=Pivot($('#g-p'),{rows:['Región'],cols:['Categoría'],vals:[{f:'Ventas',agg:'sum'}],flt:{}},{after:()=>{if(p8)drawChart()}});
+$('#g-slc').innerHTML=REGS.map(r=>`<button data-r="${esc(r)}">${esc(r)}</button>`).join('');
+const svg=$('#g-svg');
+const nice=m=>{if(m<=0)return 1;const p=10**Math.floor(Math.log10(m));for(const s of [1,2,2.5,5,10])if(s*p>=m)return s*p;return 10*p};
+const short=(x,cur)=>{const a=Math.abs(x);const s=a>=1e6?NF.dec.format(x/1e6)+' M':a>=1e3?NF.int.format(x/1e3)+' mil':NF.int.format(x);return (cur?'$':'')+s};
+function drawChart(){
+  if(!p8||!p8.C)return;
+  const C=p8.C,v=p8.st.vals[0],cur=v.f==='Ventas';
+  const cats=kids(C.root,p8.st,C),ser=C.cf?C.cks:[STAR];
+  const val=(c,s)=>aggv(getB(C,c.path,s),v)||0;
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const col=i=>`var(--c${i%6+1})`;let o='';
+  const narrow=W<520;
+  $('#g-fb').innerHTML=`<span>${esc(caption(v))}</span><span>${esc(C.rf[0])} ▾</span>${C.cf?`<span>${esc(C.cf)} ▾</span>`:''}`;
+  if(!cats.length){svg.innerHTML='';$('#g-leg').innerHTML='';return}
+  if(gs.type==='pie'){
+    const tot=cats.reduce((a,c)=>a+val(c,STAR),0),cx=W/2,cy=H/2,R=Math.min(W,H)/2-14;let a0=-Math.PI/2;
+    cats.forEach((c,i)=>{const x=val(c,STAR),a1=a0+x/tot*2*Math.PI,lg=a1-a0>Math.PI?1:0;
+      o+=`<path d="M${cx},${cy}L${cx+R*Math.cos(a0)},${cy+R*Math.sin(a0)}A${R},${R} 0 ${lg} 1 ${cx+R*Math.cos(a1)},${cy+R*Math.sin(a1)}Z" fill="${col(i)}" stroke="var(--bg)" stroke-width="2"><title>${esc(lab(C.rf[0],c.k))}: ${nf(cur?'cur':'int',x)}</title></path>`;
+      const am=(a0+a1)/2;if(x/tot>.05)o+=`<text x="${cx+R*.62*Math.cos(am)}" y="${cy+R*.62*Math.sin(am)+4}" text-anchor="middle" font-weight="600">${NF.pct.format(x/tot)}</text>`;a0=a1});
+    svg.innerHTML=o;$('#g-leg').innerHTML=cats.map((c,i)=>`<span><i style="background:${col(i)}"></i>${esc(lab(C.rf[0],c.k))}</span>`).join('');
+    $('#g-n').innerHTML='Circular usa una sola serie: muestra el total de cada '+esc(C.rf[0])+' y ignora la leyenda.';return}
+  $('#g-leg').innerHTML=C.cf?ser.map((s,i)=>`<span><i style="background:${col(i)}"></i>${esc(lab(C.cf,s))}</span>`).join(''):`<span><i style="background:${col(0)}"></i>${esc(caption(v))}</span>`;
+  const stk=gs.type==='stk',hor=gs.type==='bar';
+  let mx=0;for(const c of cats){if(stk){mx=Math.max(mx,ser.reduce((a,s)=>a+val(c,s),0))}else for(const s of ser)mx=Math.max(mx,val(c,s))}
+  mx=nice(mx);const ticks=[0,.25,.5,.75,1].map(t=>t*mx);
+  const L=hor?(narrow?92:130):(narrow?46:64),R=16,T=12,Bm=hor?28:(cats.length>6||narrow?56:34);
+  const pw=W-L-R,ph=H-T-Bm;
+  const sc=x=>x/mx*(hor?pw:ph);
+  ticks.forEach((t,i)=>{if(narrow&&i%2)return;if(hor){const x=L+sc(t);o+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${T+ph}" stroke="var(--ln)"/><text x="${x}" y="${H-8}" text-anchor="middle">${short(t,cur)}</text>`}else{const y=T+ph-sc(t);o+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--ln)"/><text x="${L-6}" y="${y+4}" text-anchor="end">${short(t,cur)}</text>`}});
+  const bw=(hor?ph:pw)/cats.length;
+  const cl=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+  if(gs.type==='lin'){
+    ser.forEach((s,si)=>{const pts=cats.map((c,ci)=>[L+bw*(ci+.5),T+ph-sc(val(c,s))]);o+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col(si)}" stroke-width="3" stroke-linejoin="round"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${col(si)}"/>`).join('')});
+  }else cats.forEach((c,ci)=>{
+    let acc=0;const g=bw*.72,iw=stk?g:g/ser.length;
+    ser.forEach((s,si)=>{const x=val(c,s),len=sc(x),tip=`<title>${esc(lab(C.rf[0],c.k))}${C.cf?' · '+esc(lab(C.cf,s)):''}: ${nf(cur?'cur':'int',x)}</title>`;
+      if(hor){const y=T+bw*ci+bw*.14+(stk?0:iw*si);o+=`<rect x="${L+sc(acc)}" y="${y}" width="${Math.max(0,len)}" height="${Math.max(1,iw-1)}" fill="${col(si)}">${tip}</rect>`}
+      else{const xx=L+bw*ci+bw*.14+(stk?0:iw*si);o+=`<rect x="${xx}" y="${T+ph-sc(acc)-len}" width="${Math.max(1,iw-1)}" height="${Math.max(0,len)}" fill="${col(si)}">${tip}</rect>`}
+      if(stk)acc+=x});
+  });
+  cats.forEach((c,ci)=>{const t=esc(cl(lab(C.rf[0],c.k),hor?(narrow?11:17):(cats.length>6?8:14)));if(hor)o+=`<text x="${L-6}" y="${T+bw*(ci+.5)+4}" text-anchor="end">${t}</text>`;else{const x=L+bw*(ci+.5);o+=cats.length>6||narrow?`<text x="${x}" y="${T+ph+14}" text-anchor="end" transform="rotate(-35 ${x} ${T+ph+14})">${t}</text>`:`<text x="${x}" y="${T+ph+20}" text-anchor="middle">${t}</text>`}});
+  o+=hor?`<line x1="${L}" x2="${L}" y1="${T}" y2="${T+ph}" stroke="var(--mut)"/>`:`<line x1="${L}" x2="${W-R}" y1="${T+ph}" y2="${T+ph}" stroke="var(--mut)"/>`;
+  svg.innerHTML=o;
+  const top=cats.map(c=>[c,ser.reduce((a,s)=>a+val(c,s),0)]).sort((a,b)=>b[1]-a[1])[0];
+  $('#g-n').innerHTML=`Mayor ${esc(C.rf[0].toLowerCase())}: <b>${esc(lab(C.rf[0],top[0].k))}</b> con ${nf(cur?'cur':'int',top[1])}. Pasa el puntero por una barra para ver su valor.`;
+}
+const ro8=new ResizeObserver(drawChart);ro8.observe($('#g-fig'));
+function upd8(){const s=p8.st;s.rows=[$('#g-ax').value];const lg=$('#g-lg').value;s.cols=lg&&lg!==s.rows[0]?[lg]:[];s.vals=[{f:$('#g-v').value,agg:'sum'}];s.flt=gs.reg.size?{Región:new Set(gs.reg)}:{};$$('#g-slc button').forEach(b=>b.classList.toggle('on',gs.reg.has(b.dataset.r)));if(lg&&lg===s.rows[0])toast('Eje y leyenda no pueden usar el mismo campo.');p8.draw()}
+['#g-ax','#g-lg','#g-v'].forEach(id=>$(id).onchange=upd8);
+segBind('#g-t',v=>{gs.type=v;drawChart()});
+$('#g-slc').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=b.dataset.r;gs.reg.has(r)?gs.reg.delete(r):gs.reg.add(r);upd8()};
+$('#g-clr').onclick=()=>{gs.reg.clear();upd8()};
+upd8();onShow.t228=drawChart;
+
+/* ---------- 11 PP INTRO ---------- */
+const LIM=1048576;
+function updRows(){const t=+$('#pi-r').value/100,n=Math.round(10**(4+t*3.3));const mx=10**7.3;const pos=v=>Math.log10(v/1e4)/Math.log10(mx/1e4)*100;
+  $('#pi-f').style.width=pos(n)+'%';$('#pi-l').style.left=pos(LIM)+'%';$('#pi-f').style.background=n>LIM?'var(--ac)':'var(--g)';
+  $('#pi-t').textContent=NF.int.format(n)+' filas · '+(n>LIM?'no cabe en una hoja; sí en el modelo de datos':'cabe en una hoja')}
+$('#pi-r').oninput=updRows;updRows();
+const STEPS=[
+ ['Activar el complemento','<span class="rib"><b>Archivo</b> › Opciones › Complementos</span><br>En <i>Administrar</i> elige <b>Complementos COM</b> › Ir… y marca <b>Microsoft Power Pivot for Excel</b>. Aparece la pestaña Power Pivot. Solo existe en Excel para Windows.'],
+ ['Cargar las tablas al modelo','Convierte cada lista en tabla (<span class="kb">Ctrl+T</span>) y usa <span class="rib"><b>Power Pivot</b> › Agregar a modelo de datos</span>. También puedes cargar desde Power Query o una base de datos.'],
+ ['Crear relaciones','En la ventana <span class="rib"><b>Administrar</b> › Vista de diagrama</span>, arrastra la clave de la tabla de hechos hasta la de la dimensión. Cada relación es uno a varios.'],
+ ['Escribir medidas DAX','<span class="rib"><b>Power Pivot</b> › Medidas › Nueva medida</span> o en el área de cálculo de la ventana: <code>Total Ventas := SUM ( fVentas[Importe] )</code>'],
+ ['Tabla dinámica desde el modelo','<span class="rib"><b>Insertar</b> › Tabla dinámica › Desde el modelo de datos</span>. La lista de campos muestra todas las tablas del modelo.'],
+ ['KPI y jerarquías','Define metas con <span class="rib"><b>Power Pivot</b> › KPI</span> y jerarquías en la vista de diagrama para navegar Año › Trimestre › Mes.']];
+$('#pi-steps').innerHTML=STEPS.map((s,i)=>`<li><button data-s="${i}" class="${i?'':'on'}"><b>${i+1}</b>${esc(s[0])}</button></li>`).join('');
+const stp=i=>{$$('#pi-steps button').forEach(b=>b.classList.toggle('on',+b.dataset.s===i));$('#pi-stp').innerHTML=`<h3 style="margin-top:0">${i+1}. ${esc(STEPS[i][0])}</h3><p style="margin:0">${STEPS[i][1]}</p>`};
+$('#pi-steps').onclick=e=>{const b=e.target.closest('[data-s]');if(b)stp(+b.dataset.s)};stp(0);
+
+/* ---------- 12 PP MODELO ---------- */
+const TBL={
+ vta:{n:'fVentas',f:1,c:['IdVenta','Fecha','IdProducto','IdVendedor','Unidades','Importe'],k:[],rows:()=>DATA.slice(0,5).map(r=>[r.Id,lab('Fecha',r.Fecha),r.IdProducto,r.IdVendedor,r.Unidades,nf('cur',r.Ventas)])},
+ prod:{n:'dProductos',c:['IdProducto','Producto','Categoría','Precio'],k:['IdProducto'],rows:()=>PROD.slice(0,5).map(p=>[p.id,p.n,p.c,nf('cur',p.p)])},
+ vnd:{n:'dVendedores',c:['IdVendedor','Vendedor','Región'],k:['IdVendedor'],rows:()=>VEND.slice(0,5).map(v=>[v.id,v.n,v.r])},
+ cal:{n:'dCalendario',c:['Fecha','Año','Trimestre','Mes'],k:['Fecha'],rows:()=>[0,1,2,3,4].map(d=>{const f=new Date(2025,0,1+d);return [lab('Fecha',f.getTime()),2025,'T1','Ene']})}};
+const RELS=[{id:'prod',a:'fVentas[IdProducto]',b:'dProductos[IdProducto]',on:true,f:['Categoría','Producto']},{id:'vnd',a:'fVentas[IdVendedor]',b:'dVendedores[IdVendedor]',on:true,f:['Región','Vendedor']},{id:'cal',a:'fVentas[Fecha]',b:'dCalendario[Fecha]',on:false,f:['Trimestre','Mes']}];
+const mdl=$('#mdl');
+mdl.insertAdjacentHTML('beforeend',Object.entries(TBL).map(([id,t])=>`<div class="tb${t.f?' f':''}" id="m-${id}" data-t="${id}" tabindex="0" role="button" aria-label="Ver datos de ${t.n}"><h4>${t.n}</h4><ul>${t.c.map(c=>`<li class="${t.k.includes(c)?'k':''}">${c}</li>`).join('')}</ul></div>`).join(''));
+const msvg=$('#m-svg');
+function edge(r,tx,ty){const cx=r.x+r.w/2,cy=r.y+r.h/2,dx=tx-cx,dy=ty-cy;const s=Math.min(Math.abs(r.w/2/(dx||1e-9)),Math.abs(r.h/2/(dy||1e-9)));return [cx+dx*s,cy+dy*s]}
+function drawModel(){
+  if(!mdl.clientWidth)return;
+  const rc=id=>{const b=$('#m-'+id);return {x:b.offsetLeft,y:b.offsetTop,w:b.offsetWidth,h:b.offsetHeight}};
+  const f=rc('vta');let o='';
+  for(const r of RELS){const d=rc(r.id);const p1=edge(f,d.x+d.w/2,d.y+d.h/2),p2=edge(d,f.x+f.w/2,f.y+f.h/2);
+    const ux=p2[0]-p1[0],uy=p2[1]-p1[1],L=Math.hypot(ux,uy)||1,nx=ux/L,ny=uy/L;
+    o+=`<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="${r.on?'var(--g)':'var(--mut)'}" stroke-width="${r.on?3:1.5}" ${r.on?'':'stroke-dasharray="5 5" opacity=".6"'}/>`;
+    if(r.on)o+=`<text x="${p1[0]+nx*14-ny*10}" y="${p1[1]+ny*14+nx*10+4}" text-anchor="middle" font-weight="700">*</text><text x="${p2[0]-nx*14-ny*10}" y="${p2[1]-ny*14+nx*10+4}" text-anchor="middle" font-weight="700">1</text>`}
+  msvg.innerHTML=o;
+}
+new ResizeObserver(drawModel).observe(mdl);onShow['pp-modelo']=drawModel;
+$('#m-rels').innerHTML=RELS.map((r,i)=>`<label><span><code>${r.a}</code> → <code>${r.b}</code></span><input type="checkbox" data-rl="${i}"${r.on?' checked':''}></label>`).join('');
+function updModel(){
+  const f=$('#m-row').value,rel=RELS.find(r=>r.f.includes(f)),tot=DATA.reduce((a,r)=>a+r.Ventas,0);
+  const ks=f==='Categoría'?uniq(PROD.map(p=>p.c)).sort(cmpK):f==='Región'?uniq(VEND.map(v=>v.r)).sort(cmpK):['T1','T2','T3','T4'];
+  const rows=ks.map(k=>[k,rel.on?DATA.filter(r=>r[f]===k).reduce((a,r)=>a+r.Ventas,0):tot]);
+  $('#m-p').innerHTML=`<table class="pt"><thead><tr><th>${esc(f)} ▾</th><th class="r">Suma de Importe</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${nf('cur',v)}</td></tr>`).join('')}<tr class="gt"><td>Total general</td><td class="n">${nf('cur',tot)}</td></tr></tbody></table>`;
+  $('#m-warn').innerHTML=rel.on?'':`<div class="warnb">Es posible que se necesiten relaciones entre tablas. <button class="btn" id="m-fix">Crear relación</button></div>`;
+  drawModel();
+}
+$('#m-rels').onchange=e=>{const c=e.target.closest('[data-rl]');if(!c)return;RELS[+c.dataset.rl].on=c.checked;updModel()};
+$('#m-row').onchange=updModel;
+$('#m-warn').onclick=e=>{if(e.target.id==='m-fix'){const rel=RELS.find(r=>r.f.includes($('#m-row').value));rel.on=true;$$('#m-rels input')[RELS.indexOf(rel)].checked=true;updModel();toast('Relación creada: '+rel.a+' → '+rel.b)}};
+mdl.addEventListener('click',e=>{const t=e.target.closest('.tb');if(!t)return;$$('.tb',mdl).forEach(x=>x.classList.toggle('on',x===t));const T=TBL[t.dataset.t];$('#m-prev').innerHTML=`<h3>${T.n} · vista de datos (primeras filas)</h3><div class="ptw" style="max-height:none"><table><thead><tr>${T.c.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${T.rows().map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`});
+mdl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const t=e.target.closest('.tb');if(t){e.preventDefault();t.click()}}});
+$('#m-row').value='Trimestre';updModel();
+
+/* ---------- 13 PP DAX ---------- */
+const TB={Región:'dVendedores',Vendedor:'dVendedores',Categoría:'dProductos',Producto:'dProductos',Mes:'dCalendario',Trimestre:'dCalendario'};
+const sumV=(rs,f)=>rs.reduce((a,r)=>a+r[f],0);
+const FL=c=>DATA.filter(r=>Object.entries(c).every(([k,v])=>r[k]===v));
+const lastM=c=>c.Mes!=null?c.Mes:c.Trimestre?(+c.Trimestre[1])*3-1:11;
+const noT=c=>{const {Mes,Trimestre,...o}=c;return o};
+const prevM=c=>c.Mes!=null?c.Mes-1:c.Trimestre?(+c.Trimestre[1]-1)*3-1:-1;
+const tv=c=>sumV(FL(c),'Ventas');
+const pmv=c=>{const m=prevM(c);return m<0?null:sumV(FL({...noT(c),Mes:m}),'Ventas')};
+const MS=[
+ {n:'Total Ventas',s:'Suma simple',dax:'Total Ventas := SUM ( fVentas[Importe] )',fm:'cur',f:tv},
+ {n:'Transacciones',s:'Cuenta filas',dax:'Transacciones := COUNTROWS ( fVentas )',fm:'int',f:c=>FL(c).length},
+ {n:'Productos distintos',s:'Recuento distinto',dax:'Productos distintos := DISTINCTCOUNT ( fVentas[IdProducto] )',fm:'int',f:c=>new Set(FL(c).map(r=>r.IdProducto)).size,x:'El total no es la suma de las filas: cuenta productos distintos en todo el contexto.'},
+ {n:'Ticket promedio',s:'División segura',dax:'Ticket promedio :=\n    DIVIDE ( [Total Ventas], [Transacciones] )',fm:'cur2',f:c=>{const r=FL(c);return r.length?sumV(r,'Ventas')/r.length:null},x:'DIVIDE devuelve vacío en lugar de error si el divisor es 0.'},
+ {n:'Ventas Laptops',s:'CALCULATE con filtro',dax:'Ventas Laptops :=\n    CALCULATE ( [Total Ventas], dProductos[Categoría] = "Laptops" )',fm:'cur',f:c=>tv({...c,Categoría:'Laptops'}),mod:'CALCULATE reemplaza cualquier filtro de dProductos[Categoría] por "Laptops". Prueba poner Categoría en filas o usar la segmentación: el filtro externo se ignora.'},
+ {n:'% del total',s:'CALCULATE + ALL',dax:'% del total :=\n    DIVIDE (\n        [Total Ventas],\n        CALCULATE ( [Total Ventas], ALL ( dVendedores ) )\n    )',fm:'pct',f:c=>{const {Región,Vendedor,...o}=c;const d=tv(o);return d?tv(c)/d:null},mod:'ALL ( dVendedores ) quita los filtros de Región y Vendedor solo en el denominador.'},
+ {n:'Ventas acumuladas',s:'Inteligencia de tiempo',t:1,dax:'Ventas YTD :=\n    TOTALYTD ( [Total Ventas], dCalendario[Fecha] )',fm:'cur',f:c=>{const m=lastM(c);return sumV(FL(noT(c)).filter(r=>r.Mes<=m),'Ventas')},mod:'TOTALYTD cambia el filtro de fechas: desde el 1 de enero hasta la última fecha del contexto.'},
+ {n:'Ventas mes anterior',s:'Inteligencia de tiempo',t:1,dax:'Ventas mes anterior :=\n    CALCULATE ( [Total Ventas], PREVIOUSMONTH ( dCalendario[Fecha] ) )',fm:'cur',f:pmv,mod:'PREVIOUSMONTH mueve el filtro al mes anterior al primero del contexto. En Enero no hay datos de 2024: vacío.'},
+ {n:'Crecimiento mensual',s:'Medidas que usan medidas',t:1,dax:'Crecimiento % :=\n    DIVIDE (\n        [Total Ventas] - [Ventas mes anterior],\n        [Ventas mes anterior]\n    )',fm:'pct',f:c=>{const p=pmv(c);return p?(tv(c)-p)/p:null}}];
+let mi=0;
+const hl=s=>esc(s).replace(/\b(SUM|COUNTROWS|DISTINCTCOUNT|DIVIDE|CALCULATE|ALL|TOTALYTD|PREVIOUSMONTH|RELATED)\b/g,'<span class="fn">$1</span>').replace(/(&quot;[^&]*&quot;)/g,'<span class="st">$1</span>').replace(/(\w+\[[^\]]+\])/g,'<span class="rf">$1</span>').replace(/(\[[A-Za-zÁÉÍÓÚáéíóúñ %]+\])/g,'<span class="ms">$1</span>');
+$('#d-ml').innerHTML=MS.map((m,i)=>`<button data-m="${i}" class="${i?'':'on'}">${esc(m.n)}<small>${esc(m.s)}</small></button>`).join('');
+$('#d-slc').insertAdjacentHTML('beforeend',CATS.map(c=>`<option>${esc(c)}</option>`).join(''));
+$('#d-cc').innerHTML='<table><thead><tr><th>IdProducto</th><th>Unidades</th><th>Precio (RELATED)</th><th>Importe</th></tr></thead><tbody>'+DATA.slice(0,3).map(r=>`<tr><td>${r.IdProducto}</td><td class="n">${r.Unidades}</td><td class="n">${nf('cur',r.Precio)}</td><td class="n"><b>${nf('cur',r.Ventas)}</b></td></tr>`).join('')+'</tbody></table>';
+let dRows=[];
+function updDax(){
+  const m=MS[mi],f=$('#d-row').value,sl=$('#d-slc').value,outer=sl?{Categoría:sl}:{};
+  $('#d-code').innerHTML=hl(m.dax);
+  const ks=keysOf(f);dRows=ks.map(k=>({...outer,[f]:k}));dRows.push({...outer});
+  $('#d-p').innerHTML=`<table class="pt"><thead><tr><th>${esc(f)} ▾</th><th class="r">${esc(m.n)}</th></tr></thead><tbody>${dRows.map((c,i)=>`<tr class="${i===dRows.length-1?'gt':''}"><td>${i===dRows.length-1?'Total general':esc(lab(f,c[f]))}</td><td class="n" data-dc="${i}">${nf(m.fm,m.f(c))}</td></tr>`).join('')}</tbody></table>`;
+  $('#d-ctx').innerHTML=`<h4>Contexto de filtro</h4><p style="margin:0">Toca una celda para ver qué filtros recibe y cómo los cambia <b>${esc(m.n)}</b>.</p>`+(m.t&&!['Mes','Trimestre'].includes(f)?'<p style="margin:6px 0 0">Pon <b>Mes</b> en filas para ver esta medida de tiempo en acción.</p>':'')+(m.x?`<p style="margin:6px 0 0">${esc(m.x)}</p>`:'');
+}
+$('#d-p').addEventListener('click',e=>{const td=e.target.closest('[data-dc]');if(!td)return;$$('#d-p td.sel').forEach(x=>x.classList.remove('sel'));td.classList.add('sel');
+  const c=dRows[+td.dataset.dc],m=MS[mi],ent=Object.entries(c);
+  const n=FL(c).length;
+  $('#d-ctx').innerHTML=`<h4>Contexto de filtro de esta celda</h4>${ent.length?'<ul>'+ent.map(([k,v])=>`<li><code>${TB[k]}[${esc(k)}] = "${esc(lab(k,v))}"</code>${k==='Categoría'&&$('#d-slc').value?' (de la segmentación)':''}</li>`).join('')+'</ul>':'<p style="margin:4px 0">Ningún filtro: la medida se evalúa sobre todo fVentas.</p>'}<p style="margin:4px 0">Los filtros viajan por las relaciones hasta fVentas: quedan <b>${n}</b> de ${DATA.length} filas.</p>${m.mod?`<p style="margin:4px 0">${esc(m.mod)}</p>`:''}<p style="margin:4px 0">Resultado: <b>${td.textContent||'(vacío)'}</b></p>`});
+$('#d-ml').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mi=+b.dataset.m;$$('#d-ml button').forEach(x=>x.classList.toggle('on',x===b));if(MS[mi].t&&!['Mes','Trimestre'].includes($('#d-row').value))$('#d-row').value='Mes';updDax()};
+$('#d-row').onchange=updDax;$('#d-slc').onchange=updDax;
+updDax();
+
+/* ---------- 14 PP KPI ---------- */
+const RT=REGS.map(r=>[r,DATA.filter(x=>x.Región===r).reduce((a,x)=>a+x.Ventas,0)]).sort((a,b)=>b[1]-a[1]);
+const kmax=Math.ceil(Math.max(...RT.map(x=>x[1]))*1.25/5000)*5000;$('#k-meta').max=kmax;$('#k-meta').value=Math.round(RT[1][1]/5000)*5000;
+function updK(){
+  let u1=+$('#k-u1').value,u2=+$('#k-u2').value;if(u2<=u1){u2=u1+5;$('#k-u2').value=u2}
+  const meta=+$('#k-meta').value;$('#k-mv').textContent=nf('cur',meta);$('#k-u1v').textContent=u1+' %';$('#k-u2v').textContent=u2+' %';
+  const scale=Math.max(meta,...RT.map(x=>x[1]))*1.05;let g=0;
+  $('#k-list').innerHTML=RT.map(([r,v])=>{const p=v/meta*100,s=p>=u2?'g':p>=u1?'y':'r';if(s==='g')g++;return `<div class="kr"><b>${esc(r)}</b><div class="trk"><i style="width:${v/scale*100}%"></i><b style="left:${meta/scale*100}%" title="Meta"></b></div><span class="v">${nf('cur',v)}</span><span class="st ${s}"><i></i>${NF.int.format(p)} %</span></div>`}).join('');
+  $('#k-n').innerHTML=`<b>${g} de ${RT.length}</b> regiones alcanzan la meta. Círculo verde: ≥ ${u2} % · rombo ámbar: entre ${u1} % y ${u2} % · cuadrado rojo: &lt; ${u1} %. La raya negra marca la meta.`;
+}
+['#k-meta','#k-u1','#k-u2'].forEach(id=>$(id).oninput=updK);updK();
+
+/* ---------- 15 QUIZ ---------- */
+const QZ=[
+ ['¿Qué atajo actualiza la tabla dinámica activa?',['F9','Alt+F5','Ctrl+F5','F4'],1,'Alt+F5 actualiza la tabla activa; Ctrl+Alt+F5 actualiza todo el libro.'],
+ ['Agregaste filas debajo de un rango normal y actualizaste. No aparecen. ¿Por qué?',['La caché está dañada','El origen es un rango fijo: hay que cambiar el origen o usar formato de tabla','Faltan los encabezados','Hay que guardar el archivo'],1,'Un rango como A1:J261 no crece. Una tabla (Ctrl+T) sí.'],
+ ['Un campo calculado =Ventas/Unidades en el subtotal de Laptops devuelve…',['El promedio de los precios fila por fila','La suma de Ventas dividida entre la suma de Unidades','La suma de los cocientes de cada fila'],1,'Los campos calculados operan sobre las sumas de cada celda.'],
+ ['«Totales generales: Activado solo para filas» muestra…',['La fila Total general al final','La columna Total general a la derecha','Ningún total'],1,'Totaliza cada fila, así que aparece como columna.'],
+ ['En Power Pivot, sin relación entre fVentas y dProductos, una tabla por Categoría muestra…',['Un error #REF!','El mismo total repetido en cada categoría','Categorías vacías'],1,'El filtro de dProductos no llega a fVentas, así que cada fila ve todo.'],
+ ['¿Qué hace CALCULATE ( [Total Ventas], ALL ( dVendedores ) )?',['Suma solo el vendedor seleccionado','Quita los filtros de dVendedores y devuelve el total de todas las regiones','Cuenta vendedores'],1,'ALL elimina los filtros de esa tabla dentro de CALCULATE.'],
+ ['¿Cuál se calcula fila por fila y se guarda en la tabla del modelo?',['La medida','La columna calculada','El KPI'],1,'La medida se calcula en cada celda de la tabla dinámica según su contexto.'],
+ ['En formato tabular eliges subtotales «en la parte superior del grupo». ¿Qué pasa?',['Aparecen arriba','Excel los muestra abajo','Desaparecen'],1,'El diseño tabular solo admite subtotales al final del grupo.']];
+let qa={},qi=0;
+function rQ(){const q=QZ[qi],a=qa[qi];
+  $('#qz-d').innerHTML=QZ.map((_,i)=>`<button data-qi="${i}" class="${i===qi?'cur ':''}${qa[i]!=null?(qa[i]===QZ[i][2]?'ok':'no'):''}" aria-label="Pregunta ${i+1}">${i+1}</button>`).join('');
+  $('#qz').innerHTML=`<p class="qq">${qi+1}. ${esc(q[0])}</p><div class="qo" style="margin-top:18px">${q[1].map((o,j)=>`<button data-o="${j}" class="${a!=null?(j===q[2]?'ok':j===a?'no':''):''}"${a!=null?' disabled':''}>${esc(o)}</button>`).join('')}</div><p class="qwhy" style="margin-top:16px">${a!=null?(a===q[2]?'<b>Correcto.</b> ':'<b>No.</b> ')+esc(q[3]):''}</p>`;
+  const n=Object.keys(qa).length,ok=Object.entries(qa).filter(([i,x])=>QZ[i][2]===x).length;$('#qz-s').textContent=n?`${ok} / ${QZ.length}`:'';
+  $('#qz-p').disabled=qi===0;$('#qz-n').disabled=qi===QZ.length-1}
+$('#qz').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||qa[qi]!=null)return;qa[qi]=+b.dataset.o;rQ()};
+$('#qz-d').onclick=e=>{const b=e.target.closest('[data-qi]');if(b){qi=+b.dataset.qi;rQ()}};
+$('#qz-p').onclick=()=>{if(qi>0){qi--;rQ()}};$('#qz-n').onclick=()=>{if(qi<QZ.length-1){qi++;rQ()}};
+$('#qz-r').onclick=()=>{qa={};qi=0;rQ()};rQ();
+
+/* ---------- 16 RESUMEN ---------- */
+const SUM=[['2.2.1 Tablas dinámicas','Filas, Columnas, Valores y Filtros. Arrastra y la tabla se rehace.'],['2.2.2 Cambios','Alt+F5 actualiza. Usa Ctrl+T para que el origen crezca.'],['2.2.3 Filtrados','Filtro de informe, segmentación, escala de tiempo, etiqueta y valor.'],['2.2.4 Opciones','Compacta, esquema o tabular; totales generales; celdas vacías.'],['2.2.5 Campo de valor','Resumir por Suma, Cuenta, Promedio… y Mostrar como %.'],['2.2.6 Otras operaciones','Agrupar, campo calculado, mostrar detalle y ordenar.'],['2.2.7 Subtotales','Arriba, abajo o no mostrar; función personalizada.'],['2.2.8 Gráficos dinámicos','Filas = eje, Columnas = leyenda; filtran juntos.'],['Power Pivot','Modelo de varias tablas, relaciones uno a varios, medidas DAX y KPI.']];
+$('#sum').innerHTML=SUM.map(s=>`<div><h4>${esc(s[0])}</h4><p>${esc(s[1])}</p></div>`).join('');
+
+fit();go(0);fromHash();
+}
+</script>
+</body>
+</html>
