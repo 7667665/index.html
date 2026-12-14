@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Funciones avanzadas de Excel</title>
-<meta name="claude:search" content="Presentación interactiva sobre funciones avanzadas de Excel: estadística descriptiva, histogramas con la herramienta Análisis de datos y funciones financieras VA, VF, NPER, PAGO, PAGOINT, PAGOPRIN, TASA, TIR y VNA. Cada diapositiva tiene un laboratorio vivo: gráficos de puntos editables, el cuadro de Estadística descriptiva, histogramas con clases, calculadoras de ahorro y crédito, tabla de amortización y perfil del VAN. Estilo verde de Excel con cuestionario final.">
+<meta name="claude:search" content="Presentación interactiva de funciones avanzadas de Excel con una idea por diapositiva: media, mediana, moda, desviación estándar, forma, Estadística descriptiva, histograma y las funciones financieras VF, VA, PAGO, PAGOINT, PAGOPRIN, NPER, TASA, VNA y TIR. Cada diapositiva tiene una pregunta grande, el resultado, la fórmula en español y un solo control para moverlo. Fondo blanco y verde de Excel, con reto, laboratorio de fórmulas y cuestionario.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: aula de Excel avanzado, claro y práctico
-   IDEA la ventana de Excel y su cuadro Análisis de datos; las finanzas como una línea de tiempo de flechas de dinero
-   PICTURE en cada diapositiva un laboratorio vivo: puntos de notas, histograma, cuotas, amortización, curva del VAN
-   COLOUR noche verde #07120c con brillos, tinta #e8f3ec, verde neón suave #4ade80, naranja #ff8a4c para salidas de dinero
-   TYPE Figtree 700 + Inter, JetBrains Mono para fórmulas
-   LAYOUT lienzo 1600×900 escalado; texto breve a la izquierda, laboratorio a la derecha */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#07120c;--ink:#e8f3ec;--mut:#8ea597;--g:#4ade80;--gd:#04100a;--gl:rgba(74,222,128,.13);--ln:rgba(255,255,255,.09);--ac:#ff8a4c;--acl:rgba(255,138,76,.13);--card:rgba(255,255,255,.045);--bl:#60a5fa;--on:#052e16}
+/* VOICE everyday: clase de Excel, una idea a la vez, clara
+   IDEA cada diapositiva es una pregunta con su respuesta grande, como una tarjeta de estudio
+   PICTURE a la derecha un solo dibujo grande que se mueve con un solo control
+   COLOUR blanco, tinta #13231a, verde Excel #107c41, naranja #c2410c para lo que sale o resta
+   TYPE Figtree 800 para preguntas y resultados, Inter para texto, JetBrains Mono para fórmulas
+   LAYOUT lienzo 1600×900; pregunta + resultado + fórmula + control a la izquierda, dibujo a la derecha */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#ffffff;--ink:#13231a;--mut:#5b6b61;--g:#107c41;--gd:#0b5a2f;--gl:#e8f4ec;--ln:#dbe6df;--ac:#c2410c;--acl:#fff1e8;--card:#f4f9f6;--bl:#1c64c8}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
-h2{font:700 44px/1.05 Figtree,Inter,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font:800 46px/1.05 Figtree,Inter,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h3{font:700 20px/1.2 Figtree,Inter,sans-serif;margin:14px 0 8px}
 code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px}
 button,select,input{font:inherit;font-size:16px;color:inherit}
@@ -28,7 +28,6 @@ button,select,input{font:inherit;font-size:16px;color:inherit}
 </style>
 </head>
 <body>
-
 <style>
 .top{flex:none;display:flex;align-items:center;gap:10px;padding:8px max(2vw,12px);background:var(--gd);color:#fff;min-height:58px}
 .top .ttl{font:700 17px/1.1 Figtree,sans-serif;white-space:nowrap}
@@ -108,6 +107,67 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink);fo
 .toast.on{opacity:1}
 .err{color:var(--ac);font-weight:700}
 </style>
+
+<style>
+/* ===== plantilla: una idea por diapositiva ===== */
+.sl{padding:44px 72px 36px}
+.sl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--g)}
+.sl.fin::before{background:var(--ac)}
+.one{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:56px;align-items:center;flex:1 1 auto;min-height:0}
+body.flow .one{grid-template-columns:minmax(0,1fr);gap:20px}
+.one>div{min-height:0}
+.tag{display:inline-flex;gap:10px;align-items:center;font:600 16px Inter,sans-serif;color:var(--mut)}
+.fn{font:700 20px "JetBrains Mono",monospace;color:#fff;background:var(--g);padding:6px 14px;border-radius:8px}
+.fin .fn{background:var(--ac)}
+.q{font:800 60px/1.04 Figtree,sans-serif;letter-spacing:-.025em;margin:14px 0 26px;text-wrap:balance}
+body.flow .q{font-size:36px}
+.res{font:800 108px/1 Figtree,sans-serif;color:var(--g);font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
+.res.neg{color:var(--ac)}
+.res small{font-size:40px;color:var(--mut);font-weight:700;margin-left:10px}
+body.flow .res{font-size:64px}
+.form{display:inline-block;font:500 24px "JetBrains Mono",monospace;background:var(--card);border-left:5px solid var(--g);border-radius:0 10px 10px 0;padding:10px 18px;margin:18px 0 30px}
+.fin .form{border-left-color:var(--ac)}
+body.flow .form{font-size:16px}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;font-size:22px;max-width:640px}
+.ctrl input[type=range]{width:100%;height:28px;accent-color:var(--g)}
+.fin .ctrl input[type=range]{accent-color:var(--ac)}
+.ctrl b{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em;text-align:right}
+.tip{font-size:21px;color:var(--mut);margin:22px 0 0;max-width:34em;line-height:1.45}
+.tip b{color:var(--ink)}
+.bigbtn{min-height:56px;padding:0 24px;border-radius:12px;border:2px solid var(--g);background:#fff;color:var(--g);font:700 20px Inter,sans-serif;cursor:pointer}
+.bigbtn.on,.bigbtn:hover{background:var(--g);color:#fff}
+.fin .bigbtn{border-color:var(--ac);color:var(--ac)}.fin .bigbtn.on,.fin .bigbtn:hover{background:var(--ac);color:#fff}
+.vis{position:relative;height:600px;max-height:100%}
+body.flow .vis{height:380px}
+.vis>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:#fff;stroke-width:4px;fill:var(--ink);font:16px Inter,sans-serif}
+.axt{font:600 15px Inter,sans-serif;fill:var(--mut)!important}
+.cards{display:grid;gap:8px;justify-content:center;align-content:center;height:100%}
+.cardn{height:110px;border-radius:14px;background:var(--card);display:grid;place-items:center;font:800 40px Figtree,sans-serif;transition:transform .3s,background .3s}
+.cardn.mid{background:var(--g);color:#fff;transform:translateY(-14px)}
+.cardn.zero{background:var(--acl);color:var(--ac)}
+.cover2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center;flex:1}
+body.flow .cover2{grid-template-columns:minmax(0,1fr)}
+.cover2 h1{font:800 104px/.95 Figtree,sans-serif;letter-spacing:-.035em;margin:18px 0 20px}
+.cover2 h1 em{font-style:normal;color:var(--g)}
+.secs{display:grid;gap:14px;margin-top:26px}
+.secs button{all:unset;cursor:pointer;display:flex;gap:16px;align-items:center;font-size:22px;padding:14px 18px;border-radius:14px;background:var(--card)}
+.secs button:hover,.secs button:focus-visible{background:var(--gl)}
+.secs b{font:700 18px "JetBrains Mono",monospace;color:#fff;background:var(--g);padding:4px 10px;border-radius:8px}
+.secs button.f b{background:var(--ac)}
+.stepbig{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;height:100%;text-align:center}
+.stepbig .n{width:110px;height:110px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:800 56px Figtree,sans-serif}
+.stepbig .t{font:800 46px/1.1 Figtree,sans-serif}
+.stepbig .d{font-size:22px;color:var(--mut);max-width:24em}
+.dots{display:flex;gap:10px;justify-content:center}.dots i{width:14px;height:14px;border-radius:50%;background:var(--ln)}.dots i.on{background:var(--g)}
+.otab{border-collapse:collapse;font-size:19px;font-variant-numeric:tabular-nums;width:100%}
+.otab td{padding:5px 14px;border-bottom:1px solid var(--ln)}
+.otab td:last-child{text-align:right;font-weight:700}
+.otab tr:first-child td{font-weight:700;color:var(--g);border-bottom:2px solid var(--g)}
+.sumt{border-collapse:collapse;font-size:20px;width:100%}
+.sumt td{padding:9px 12px;border-bottom:1px solid var(--ln)}
+.sumt td:first-child{font:700 19px "JetBrains Mono",monospace;color:var(--g);white-space:nowrap}
+</style>
 <header class="top">
   <div class="ttl">Funciones avanzadas <span>· Unidad 2.3</span></div>
   <select id="nav" aria-label="Ir a la diapositiva"></select>
@@ -119,423 +179,267 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink);fo
 <div class="bar"><i id="prog"></i></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ff3a1"/><stop offset="1" stop-color="#15803d"/></linearGradient>
-<linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb07a"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
-<linearGradient id="gGh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#15803d"/><stop offset="1" stop-color="#6ff3a1"/></linearGradient>
-<linearGradient id="aG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ade80" stop-opacity=".45"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></linearGradient>
-<linearGradient id="aA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a4c" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a4c" stop-opacity="0"/></linearGradient>
-<radialGradient id="dG" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#b6ffd0"/><stop offset=".55" stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></radialGradient>
-</defs></svg>
 <main class="deck" id="deck"><div class="stage" id="stage">
 
-<!-- 1 PORTADA -->
-<style>
-.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
-.cover h1{font:800 76px/1 Figtree,sans-serif;letter-spacing:-.03em;margin:14px 0}
-.cover h1 em{font-style:normal;color:var(--g)}
-.cover .sub{font-size:19px;color:var(--mut);max-width:46ch;margin:0 0 22px}
-.agenda{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:0;padding:0;list-style:none}
-.agenda button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--ln);width:100%;font-size:16px}
-.agenda button:hover,.agenda button:focus-visible{color:var(--g)}
-.agenda b{color:var(--g);min-width:3.4em;font-size:14px}
-.win{border:1px solid var(--ln);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -24px #0b5a2f80;background:var(--bg)}
-.win .wt{display:flex;gap:6px;align-items:center;background:var(--g);color:#fff;padding:8px 12px;font-size:14px;font-weight:600}
-.win .wt i{width:10px;height:10px;border-radius:50%;background:#ffffff60}
-.win .wb{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;padding:14px}
-.win .fig{height:300px}
-.cv-l{display:flex;flex-direction:column;gap:10px;justify-content:center}
-@keyframes grow{from{transform:scaleY(0)}}
-.gbar{transform-origin:bottom;transform-box:fill-box;animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
-</style>
 <section class="sl" id="portada" data-t="Portada">
-  <div class="cover">
+  <div class="cover2">
     <div>
-      <span class="num">Unidad 2.3</span>
+      <span class="tag"><span class="fn">2.3</span> Excel avanzado</span>
       <h1>Funciones <em>avanzadas</em></h1>
-      <p class="sub">Primero describimos un conjunto de notas con estadística y un histograma. Después ponemos el dinero en el tiempo: ahorro, crédito e inversión con las funciones financieras.</p>
-      <ul class="agenda" id="agenda"></ul>
+      <p class="tip" style="margin:0">Una pregunta por diapositiva. Mueve el control y mira cómo cambia la respuesta.</p>
     </div>
-    <div class="win" aria-label="Vista previa: histograma de notas y una cuota de crédito">
-      <div class="wt"><i></i><i></i><i></i>&nbsp; FuncionesAvanzadas.xlsx</div>
-      <div class="wb">
-        <div class="fig"><svg id="cv-h" role="img" aria-label="Histograma de notas del Paralelo A"></svg></div>
-        <div class="cv-l">
-          <div class="kpi"><small>Promedio de notas</small><b id="cv-m"></b><code>=PROMEDIO(A2:A41)</code></div>
-          <div class="kpi"><small>Cuota de un crédito de $15.000</small><b id="cv-p" style="color:var(--ac)"></b><code>=PAGO(11%/12;60;15000)</code></div>
-        </div>
-      </div>
+    <div class="secs">
+      <button data-go="1"><b>2.3.1</b> Estadística: media, mediana, moda, dispersión, histograma</button>
+      <button data-go="9" class="f"><b>2.3.2</b> Finanzas: VF, VA, PAGO, NPER, TASA, VNA, TIR</button>
+      <button data-go="19"><b>Práctica</b> Reto, laboratorio de fórmulas y cuestionario</button>
     </div>
   </div>
 </section>
 
-<!-- 2 ACTIVAR -->
-<style>
-.dlg{border:1px solid var(--ln);border-radius:8px;background:var(--bg);box-shadow:0 14px 30px -18px #0007;max-width:520px}
-.dlg .dh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--ln);font-weight:600}
-.dlg .db{padding:12px}
-.lst{border:1px solid var(--ln);height:250px;overflow:auto;font-size:15px}
-.lst div{padding:3px 10px;cursor:pointer}
-.lst div:hover{background:var(--gl)}
-.lst div.on{background:var(--g);color:#fff}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.steps button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--ln);border-radius:8px;font-size:16px}
-.steps button.on{border-color:var(--g);background:var(--gl)}
-.xl{border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;min-height:330px;font-size:15px}
-.xl .tabs2{display:flex;gap:2px;background:var(--gd);padding:6px 8px 0}
-.xl .tabs2 button{border:0;background:none;color:#fff;padding:7px 12px;border-radius:6px 6px 0 0;cursor:pointer;font-size:14px}
-.xl .tabs2 button.on{background:var(--bg);color:var(--ink);font-weight:600}
-.xl .rbn{display:flex;gap:8px;align-items:stretch;padding:8px;border-bottom:1px solid var(--ln);min-height:78px;background:var(--card);flex-wrap:wrap}
-.xl .rbn button{border:1px solid var(--ln);background:var(--bg);border-radius:6px;padding:6px 10px;cursor:pointer;font-size:14px}
-.xl .body{flex:1;display:flex;min-height:0}
-.xl .side{width:170px;background:var(--gd);color:#fff;display:flex;flex-direction:column;padding:8px 0}
-.xl .side button{all:unset;cursor:pointer;padding:8px 16px;font-size:15px}
-.xl .side button:hover,.xl .side button:focus-visible{background:#ffffff22}
-.xl .pane{flex:1;padding:12px 14px;overflow:auto}
-.xl .cats{display:flex;flex-direction:column;border-right:1px solid var(--ln);min-width:170px}
-.xl .cats button{all:unset;cursor:pointer;padding:6px 12px;font-size:14px}
-.xl .cats button:hover{background:var(--gl)}
-.xl .hot{animation:pulse 1.4s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 45%,transparent)}}
-.steps li{list-style:none}
-.steps b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font-size:14px;flex:none}
-</style>
 <section class="sl" id="activar" data-t="2.3.1 Activar Análisis de datos">
-  <div class="sh"><span class="num">2.3.1</span><h2>Primero, activar Análisis de datos</h2></div>
-  <p class="lead">Viene con Excel, pero apagado. <b>Actívalo tú</b> en la simulación.</p>
-  <div class="two even">
+  <div class="one">
     <div>
-      <div class="note" id="ac-n" style="margin-top:0"></div>
-      <div class="xl grow" id="ac-x"></div>
-      <div style="display:flex;gap:10px;align-items:center;margin-top:10px"><ol class="steps" id="ac-steps" style="display:flex;gap:6px"></ol><button class="btn" id="ac-rs" style="margin-left:auto">Empezar de nuevo</button></div>
+      <span class="tag"><span class="fn">Complemento</span> 2.3.1</span>
+      <p class="q">Primero, activa Análisis de datos</p>
+      <p class="tip">Viene con Excel pero apagado. Son cinco clics, una sola vez.</p>
+      <div style="display:flex;gap:12px;margin-top:28px"><button class="bigbtn" id="ac-p">‹ Anterior</button><button class="bigbtn on" id="ac-n">Siguiente paso ›</button></div>
     </div>
-    <div>
-      <div class="dlg">
-        <div class="dh">Análisis de datos <span style="color:var(--mut)">? ✕</span></div>
-        <div class="db">
-          <p style="margin:0 0 6px;font-size:15px">Funciones para análisis</p>
-          <div style="display:grid;grid-template-columns:1fr auto;gap:12px">
-            <div class="lst" id="ac-l"></div>
-            <div style="display:flex;flex-direction:column;gap:8px"><button class="btn pri" id="ac-ok">Aceptar</button><button class="btn">Cancelar</button></div>
-          </div>
-        </div>
-      </div>
-      <p id="ac-d" style="margin-top:12px"></p>
-    </div>
+    <div class="vis"><div class="stepbig"><div class="n" id="ac-num">1</div><div class="t" id="ac-t"></div><div class="d" id="ac-d"></div><div class="dots" id="ac-dots"></div></div></div>
   </div>
 </section>
 
-<!-- 3 TENDENCIA CENTRAL -->
-<style>
-.dp{height:330px}
-.dp svg{touch-action:none}
-.dp circle{cursor:grab}
-.mis,.txt .mis{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.mis li{display:flex;gap:10px;align-items:center;border:1px solid var(--ln);border-radius:8px;padding:6px 10px;font-size:15px;background:var(--bg)}
-.mis li i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--ln);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
-.mis li.ok{border-color:var(--g);background:var(--gl)}.mis li.ok i{background:var(--g);border-color:var(--g);color:#fff}
-.mis li button{margin-left:auto;border:0;background:none;color:var(--g);cursor:pointer;font-size:14px;text-decoration:underline}
-.how{display:none;font-size:15px;color:var(--mut);margin:6px 0 0;line-height:1.45;background:var(--card);border-radius:12px;padding:10px 14px}.how.on{display:block}
-.howb{align-self:flex-start;margin-top:8px;border:0;background:rgba(74,222,128,.12);color:#4ade80;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:14px}.howb:hover{background:rgba(74,222,128,.22)}.how b{color:#4ade80}
-.axt{font:600 13px Inter,sans-serif;fill:#4ade80!important}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:8px 0}
-.legend i{display:inline-block;width:18px;height:4px;margin-right:6px;vertical-align:middle;border-radius:2px}
-</style>
-<section class="sl" id="central" data-t="2.3.1 Tendencia central">
-  <div class="sh"><span class="num">2.3.1</span><h2>¿Cuál es la nota típica del curso?</h2></div>
-  <p class="lead"><b>Arrastra</b> un punto, tócalo para quitarlo o toca el eje para agregar uno.</p>
-  <div class="two">
-    <div class="txt">
-      <div class="kpis" id="ce-k" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
-      <div class="ctl" style="margin-top:12px">
-        <button class="btn" id="ce-out">Agregar un 0 (atípico)</button>
-        <button class="btn" id="ce-out2">Agregar tres 20</button><button class="btn" id="ce-clr">Vaciar a 4 notas</button>
-        <button class="btn" id="ce-rs">Restaurar Paralelo A</button>
-      </div>
-      <div class="ctl">
-        <label><input type="checkbox" id="ce-g"> Modo adivinar: oculta las medidas</label>
-        <div class="sld" id="ce-gr" hidden><span>Tu estimación de la media</span><input type="range" id="ce-gv" min="0" max="20" step="0.1" value="12"><b id="ce-gvv"></b></div>
-        <button class="btn pri" id="ce-rev" hidden>Revelar</button>
-      </div>
-      <div class="note" id="ce-n"></div>
-      <ul class="mis" id="ce-m"></ul>
-    </div>
+<section class="sl" id="media" data-t="2.3.1 Media">
+  <div class="one">
     <div>
-      <div class="fig dp grow"><svg id="ce-svg" role="img" aria-label="Gráfico de puntos de las notas"></svg></div>
-      <div class="legend"><span><i style="background:var(--ac)"></i>Media</span><span><i style="background:var(--g)"></i>Mediana</span><span><i style="background:var(--bl)"></i>Moda</span></div>
-      <p class="how"><b>Cómo leer:</b> Cada punto es un estudiante y la columna sobre un número muestra cuántos sacaron esa nota. La línea naranja (media) es el promedio; la verde punteada (mediana) deja la mitad de notas a cada lado; el triángulo azul marca la moda.</p>
+      <span class="tag"><span class="fn">PROMEDIO</span> 2.3.1 · Media</span>
+      <p class="q">¿Cuál es la nota típica?</p>
+      <div class="res" id="me-r"></div>
+      <div class="form">=PROMEDIO(A2:A11)</div>
+      <div><button class="bigbtn" id="me-0">Agregar un 0 (no rindió)</button></div>
+      <p class="tip"><b>Arrastra una barra</b> hacia arriba o abajo para cambiar esa nota.</p>
     </div>
+    <div class="vis"><svg id="me-svg" role="img" aria-label="Notas de 10 estudiantes con su promedio" style="touch-action:none"></svg></div>
   </div>
 </section>
 
-<!-- 4 DISPERSIÓN -->
-<section class="sl" id="dispersion" data-t="2.3.1 Dispersión">
-  <div class="sh"><span class="num">2.3.1</span><h2>Mismo promedio, cursos muy distintos</h2></div>
-  <p class="lead">¿Qué tan lejos de la media están las notas? Junta o separa los puntos.</p>
-  <div class="two">
-    <div class="txt">
-      <div class="kpis" id="di-k" style="grid-template-columns:1fr 1fr"></div>
-      <div class="ctl" style="margin-top:12px">
-        <button class="btn" id="di-in">Juntar (−20 %)</button>
-        <button class="btn" id="di-out">Separar (+25 %)</button>
-        <button class="btn" id="di-b">Cargar Paralelo B</button>
-        <button class="btn" id="di-rs">Restaurar Paralelo A</button>
-      </div>
-      
-      <ul class="mis" id="di-m"></ul>
-    </div>
+<section class="sl" id="mediana" data-t="2.3.1 Mediana">
+  <div class="one">
     <div>
-      <div class="fig dp grow"><svg id="di-svg" role="img" aria-label="Notas con banda de una desviación estándar"></svg></div>
-      <div class="legend"><span><i style="background:var(--ac)"></i>Media</span><span><i style="background:color-mix(in srgb,var(--g) 30%,transparent);height:12px"></i>Media ± 1 desviación estándar (≈ 2 de cada 3 notas)</span><span><i style="background:var(--mut)"></i>Rango (mín. a máx.)</span></div>
-      <p class="how"><b>Cómo leer:</b> Si la franja verde es <b>angosta</b>, el curso es parejo (desviación pequeña); si es <b>ancha</b>, las notas están muy repartidas. La barra gris de arriba va de la nota más baja a la más alta.</p>
+      <span class="tag"><span class="fn">MEDIANA</span> 2.3.1 · Mediana</span>
+      <p class="q">¿Qué nota queda justo en el centro?</p>
+      <div class="res" id="md-r"></div>
+      <div class="form">=MEDIANA(A2:A11)</div>
+      <div><button class="bigbtn" id="md-0">Agregar un 0 (no rindió)</button></div>
+      <p class="tip" id="md-tip"></p>
     </div>
+    <div class="vis"><div class="cards" id="md-c"></div></div>
   </div>
 </section>
 
-<!-- 5 FORMA -->
-<section class="sl" id="forma" data-t="2.3.1 Asimetría y curtosis">
-  <div class="sh"><span class="num">2.3.1</span><h2>La forma: asimetría y curtosis</h2></div>
-  <p class="lead">Mueve los controles y mira la silueta.</p>
-  <div class="two">
-    <div class="txt">
-      <div class="ctl"><span class="lb">Mueve la forma</span>
-        <div class="sld"><span>Asimetría</span><input type="range" id="fo-g" min="-0.8" max="0.8" step="0.05" value="0"><b id="fo-gv" style="font-size:13px"></b></div>
-        <div class="sld"><span>Colas</span><input type="range" id="fo-h" min="-1" max="0.4" step="0.05" value="0"><b id="fo-hv" style="font-size:13px"></b></div>
-        <span class="lb">O elige un ejemplo</span><div class="seg" id="fo-seg"><button data-v="0;0" class="on">Simétrica</button><button data-v="0.7;0">Cola derecha</button><button data-v="-0.7;0">Cola izquierda</button><button data-v="0;0.35">Puntiaguda</button><button data-v="0;-1">Plana</button></div></div>
-      <div class="kpis" id="fo-k" style="grid-template-columns:1fr 1fr"></div>
-      <div class="note" id="fo-n"></div>
-      <table class="xt" style="margin-top:6px"><tr><th>Valor</th><th>Asimetría</th><th>Curtosis</th></tr><tr><td>&gt; 0</td><td>Cola a la derecha</td><td>Más puntiaguda que la normal</td></tr><tr><td>≈ 0</td><td>Simétrica</td><td>Como la normal</td></tr><tr><td>&lt; 0</td><td>Cola a la izquierda</td><td>Más plana que la normal</td></tr></table>
+<section class="sl" id="moda" data-t="2.3.1 Moda">
+  <div class="one">
+    <div>
+      <span class="tag"><span class="fn">MODA.UNO</span> 2.3.1 · Moda</span>
+      <p class="q">¿Qué nota se repite más?</p>
+      <div class="res" id="mo-r"></div>
+      <div class="form">=MODA.UNO(A2:A11)</div>
+      <p class="tip"><b>Toca una columna</b> para sumar un estudiante con esa nota.</p>
+      <div><button class="bigbtn" id="mo-rs">Volver a las 10 notas</button></div>
     </div>
-    <div><div class="fig grow"><svg id="fo-svg" role="img" aria-label="Histograma de la forma elegida"></svg></div><p class="how"><b>Cómo leer:</b> cada barra cuenta cuántos de los 200 estudiantes sacaron esa nota. La <b>asimetría</b> dice hacia qué lado se estira la cola; la <b>curtosis</b>, si el centro es un pico alto o una meseta.</p></div>
+    <div class="vis"><svg id="mo-svg" role="img" aria-label="Cuántos estudiantes sacaron cada nota"></svg></div>
   </div>
 </section>
 
-<!-- 6 ESTADÍSTICA DESCRIPTIVA (herramienta) -->
-<style>
-.sheet{border:1px solid var(--ln);border-radius:8px;overflow:hidden;font-size:14px;font-variant-numeric:tabular-nums}
-.sheet table{border-collapse:collapse;width:100%}
-.sheet th,.sheet td{border:1px solid var(--ln);padding:3px 8px;text-align:right;height:27px}
-.sheet th{background:var(--card);color:var(--mut);font-weight:500;text-align:center}
-.sheet td.h{font-weight:700;text-align:center;background:var(--gl)}
-.sheet td.l{text-align:left}
-.dfrm{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;font-size:15px}
-.dfrm input[type=text]{min-height:36px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);padding:0 8px;width:100%}
-.dfrm .cb{grid-column:1/3;display:flex;gap:8px;align-items:center}
-.dfrm .cb input[type=checkbox]{width:18px;height:18px;accent-color:var(--g)}
-.dfrm input[type=number]{width:70px;min-height:34px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);padding:0 6px}
-.out td.n{text-align:right}
-.sheet td{padding:0}
-.sheet input{width:100%;height:26px;border:0;background:transparent;text-align:right;padding:0 8px;font:inherit;font-size:14px}
-.sheet input:focus{outline:2px solid var(--g);outline-offset:-2px;background:var(--gl)}
-.sheet input.chg{background:var(--acl);font-weight:700}
-</style>
+<section class="sl" id="desv" data-t="2.3.1 Desviación estándar">
+  <div class="one">
+    <div>
+      <span class="tag"><span class="fn">DESVEST.M</span> 2.3.1 · Dispersión</span>
+      <p class="q">¿Qué tan parejas son las notas?</p>
+      <div class="res" id="de-r"></div>
+      <div class="form">=DESVEST.M(A2:A41)</div>
+      <div class="ctrl"><span>Parejas</span><input type="range" id="de-k" min="0.2" max="1.8" step="0.05" value="1" aria-label="Qué tan dispersas"><span>Dispersas</span></div>
+      <p class="tip" id="de-tip"></p>
+    </div>
+    <div class="vis"><svg id="de-svg" role="img" aria-label="Notas sobre una recta de 0 a 20 con la franja de una desviación"></svg></div>
+  </div>
+</section>
+
+<section class="sl" id="forma" data-t="2.3.1 Asimetría">
+  <div class="one">
+    <div>
+      <span class="tag"><span class="fn">COEFICIENTE.ASIMETRIA</span> 2.3.1</span>
+      <p class="q">¿Hacia qué lado se inclinan las notas?</p>
+      <div class="res" id="fo-r"></div>
+      <div class="form">=COEFICIENTE.ASIMETRIA(A2:A201)</div>
+      <div class="ctrl"><span>← Izquierda</span><input type="range" id="fo-g" min="-0.8" max="0.8" step="0.05" value="0.6" aria-label="Inclinación"><span>Derecha →</span></div>
+      <p class="tip" id="fo-tip"></p>
+    </div>
+    <div class="vis"><svg id="fo-svg" role="img" aria-label="Histograma de 200 notas"></svg></div>
+  </div>
+</section>
+
 <section class="sl" id="descriptiva" data-t="2.3.1 Estadística descriptiva">
-  <div class="sh"><span class="num">2.3.1</span><h2>Estadística descriptiva en un clic</h2></div>
-  <p class="lead"><span class="rib"><b>Datos</b> › Análisis de datos › Estadística descriptiva</span> → Aceptar.</p>
-  <div class="two" style="grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)">
-    <div style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px">
-      <div class="sheet" style="height:100%;overflow:auto" id="ed-sh"></div>
-      <div>
-        <div class="dlg" style="max-width:none">
-          <div class="dh">Estadística descriptiva <span style="color:var(--mut)">? ✕</span></div>
-          <div class="db dfrm">
-            <span>Rango de entrada:</span><select id="ed-rg" style="min-height:36px;border:1px solid var(--ln);border-radius:6px;background:var(--bg)"><option value="A">$A$1:$A$41</option><option value="AB" selected>$A$1:$B$41</option><option value="B">$B$1:$B$41</option></select>
-            <span>Agrupado por:</span><span><label><input type="radio" checked> Columnas</label></span>
-            <span class="cb"><input type="checkbox" id="ed-rot" checked><label for="ed-rot">Rótulos en la primera fila</label></span>
-            <span>Opciones de salida:</span><span>Rango de salida: <b class="mono">$D$1</b></span>
-            <span class="cb"><input type="checkbox" id="ed-res" checked><label for="ed-res">Resumen de estadísticas</label></span>
-            <span class="cb"><input type="checkbox" id="ed-ic" checked><label for="ed-ic">Nivel de confianza para la media:</label><input type="number" id="ed-icv" value="95" min="80" max="99"> %</span>
-            <span class="cb"><input type="checkbox" id="ed-km"><label for="ed-km">K-ésimo mayor:</label><input type="number" id="ed-kmv" value="1" min="1" max="40"></span>
-            <span class="cb"><input type="checkbox" id="ed-kn"><label for="ed-kn">K-ésimo menor:</label><input type="number" id="ed-knv" value="1" min="1" max="40"></span>
-            <span class="cb"><button class="btn pri" id="ed-ok">Aceptar</button></span>
-          </div>
-        </div>
-        <div class="note" id="ed-fn">Toca una fila del resultado.</div>
-      </div>
+  <div class="one">
+    <div>
+      <span class="tag"><span class="fn">Análisis de datos</span> 2.3.1</span>
+      <p class="q">Todas las medidas en un solo clic</p>
+      <p class="tip" style="margin:0 0 20px"><b>Datos › Análisis de datos › Estadística descriptiva</b>. Marca «Rótulos en la primera fila» y «Resumen de estadísticas».</p>
+      <button class="bigbtn on" id="ed-ok">Aceptar</button>
+      <p class="tip">Excel pega <b>valores fijos</b>: si cambias las notas, debes repetirlo.</p>
     </div>
-    <div><div style="overflow:auto" class="grow" id="ed-out"></div></div>
+    <div class="vis" style="overflow:auto"><div id="ed-out" style="display:grid;place-items:center;height:100%;color:var(--mut);font-size:22px">Pulsa <b>&nbsp;Aceptar&nbsp;</b> para ver el resultado</div></div>
   </div>
 </section>
 
-<!-- 7 HISTOGRAMA -->
 <section class="sl" id="histograma" data-t="2.3.1 Histograma">
-  <div class="sh"><span class="num">2.3.1</span><h2>Histograma: cuántas notas caen en cada clase</h2></div>
-  <p class="lead"><span class="rib"><b>Datos</b> › Análisis de datos › Histograma</span> · cada clase cuenta las notas hasta su límite.</p>
-  <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)">
+  <div class="one">
     <div>
-      <div class="ctl">
-        <label>Datos <select id="hi-src"><option value="A">Paralelo A</option><option value="B">Paralelo B</option><option value="W">Datos de trabajo</option></select></label>
-        <label style="width:100%">Rango de clases <input type="text" id="hi-bins" value="8;10;12;14;16;18;20" style="flex:1" class="mono"></label>
-        <div class="sld"><span>Comenzar en</span><input type="range" id="hi-s" min="0" max="10" value="6"><b id="hi-sv"></b></div>
-        <div class="sld"><span>Ancho de clase</span><input type="range" id="hi-w" min="1" max="6" value="2"><b id="hi-wv"></b></div>
-        <button class="btn" id="hi-emp">Dejar vacío (Excel decide)</button>
-        <label><input type="checkbox" id="hi-par"> Pareto (histograma ordenado)</label>
-        <label><input type="checkbox" id="hi-acc" checked> Porcentaje acumulado</label>
-      </div>
-      <div style="overflow:auto" class="grow" id="hi-t"></div>
+      <span class="tag"><span class="fn">FRECUENCIA</span> 2.3.1 · Histograma</span>
+      <p class="q">¿Cuántas notas caen en cada grupo?</p>
+      <div class="res" id="hi-r" style="font-size:72px"></div>
+      <div class="form">=FRECUENCIA(A2:A41; clases)</div>
+      <div class="ctrl"><span>Ancho del grupo</span><input type="range" id="hi-w" min="1" max="5" value="2" aria-label="Ancho de cada grupo"><b id="hi-wv"></b></div>
+      <p class="tip">Datos › Análisis de datos › <b>Histograma</b> lo dibuja solo.</p>
     </div>
-    <div>
-      <div class="fig grow"><svg id="hi-svg" role="img" aria-label="Histograma de frecuencias"></svg></div>
-      <p class="how"><b>Cómo leer:</b> cada barra es una clase y su altura dice cuántas notas caen en ella (escala izquierda). La línea naranja va sumando de izquierda a derecha hasta llegar a 100 % (escala derecha).</p>
-      <div class="note" id="hi-n"></div>
-    </div>
+    <div class="vis"><svg id="hi-svg" role="img" aria-label="Histograma de 40 notas"></svg></div>
   </div>
 </section>
 
-<!-- 8 DINERO EN EL TIEMPO -->
-<style>
-.args{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.arg{border:1px solid var(--ln);border-radius:8px;padding:8px 10px;background:var(--bg)}
-.arg b{font:700 16px "JetBrains Mono",monospace;color:var(--g)}
-.arg p{margin:2px 0 0;font-size:14px;color:var(--mut)}
-.arg em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
-.arg[data-u]{cursor:pointer}.arg[data-u]:hover{border-color:var(--g)}
-.arg.unk{border:2px solid var(--ac);background:var(--acl)}.arg.unk b{color:var(--ac)}
-</style>
-<section class="sl" id="tiempo" data-t="2.3.2 El dinero en el tiempo">
-  <div class="sh"><span class="num fin">2.3.2</span><h2>Las finanzas son flechas en una línea de tiempo</h2></div>
-  <p class="lead">Dinero que <b style="color:var(--g)">entra</b> = positivo · que <b style="color:var(--ac)">sale</b> = negativo.</p>
-  <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)">
+<section class="sl fin" id="signos" data-t="2.3.2 La regla de los signos">
+  <div class="one">
     <div>
-      <div class="ctl"><span class="lb">Caso</span><div class="seg" id="ti-seg"><button data-v="ah" class="on">Ahorro mensual</button><button data-v="pr">Préstamo</button><button data-v="in">Depósito a plazo</button></div>
-        <span class="lb">tipo</span><div class="seg" id="ti-tp"><button data-v="0" class="on">0 · al final del periodo</button><button data-v="1">1 · al inicio</button></div></div>
-      <p style="margin:0 0 6px;font-size:15px"><b>Toca un argumento</b> para volverlo la incógnita: verás qué función lo calcula.</p>
-      <div class="args" id="ti-a"></div>
-      <div class="fx" style="margin-top:10px"><span>fx</span><code id="ti-fx"></code></div>
-      <div class="note" id="ti-n"></div>
+      <span class="tag"><span class="fn">Regla de oro</span> 2.3.2 · Finanzas</span>
+      <p class="q">El dinero que entra es +, el que sale es −</p>
+      <p class="tip">Todas las funciones financieras de Excel siguen esta regla. Por eso una cuota sale <b>negativa</b>.</p>
+      <div style="margin-top:26px"><button class="bigbtn" id="sg-b">Ver desde el banco</button></div>
     </div>
-    <div><div class="fig grow"><svg id="ti-svg" role="img" aria-label="Línea de tiempo de flujos de dinero"></svg></div><p class="how"><b>Cómo leer:</b> la línea horizontal son los meses. Una flecha <b>verde hacia arriba</b> es dinero que recibes; una <b style="color:#ff8a4c">naranja hacia abajo</b>, dinero que pagas. El largo de la flecha indica el monto.</p></div>
+    <div class="vis"><svg id="sg-svg" role="img" aria-label="Flechas de dinero que entra y sale"></svg></div>
   </div>
 </section>
 
-<!-- 9 VF / VA -->
-<section class="sl" id="vfva" data-t="2.3.2 VF y VA">
-  <div class="sh"><span class="num fin">2.3.2</span><h2>VF y VA: hacia el futuro y de vuelta al presente</h2></div>
-  <p class="lead"><b>VF</b>: cuánto tendrás. <b>VA</b>: cuánto vale hoy.</p>
-  <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)">
+<section class="sl fin" id="vf" data-t="2.3.2 VF">
+  <div class="one">
     <div>
-      <div class="ctl">
-        <div class="seg" id="vf-m"><button data-v="vf" class="on">VF · ¿cuánto tendré?</button><button data-v="va">VA · ¿cuánto necesito hoy?</button></div>
-        <div class="sld"><span>Tasa anual</span><input type="range" id="vf-r" min="1" max="15" step="0.5" value="6"><b id="vf-rv"></b></div>
-        <div class="sld"><span>Años</span><input type="range" id="vf-y" min="1" max="30" value="10"><b id="vf-yv"></b></div>
-        <div class="sld"><span>Aporte mensual</span><input type="range" id="vf-p" min="0" max="500" step="10" value="100"><b id="vf-pv"></b></div>
-        <div class="sld" id="vf-row0"><span>Depósito inicial</span><input type="range" id="vf-0" min="0" max="10000" step="250" value="1000"><b id="vf-0v"></b></div>
-        <div class="sld" id="vf-rowm" hidden><span>Meta al final</span><input type="range" id="vf-g" min="5000" max="100000" step="1000" value="30000"><b id="vf-gv"></b></div>
-      </div>
-      <div class="kpi"><small id="vf-lab"></small><div class="big" id="vf-big"></div></div>
-      <div class="fx" style="margin-top:10px"><span>fx</span><code id="vf-fx"></code></div>
-      <p id="vf-n" style="margin:10px 0 0"></p>
-      <p id="vf-y2" style="margin:8px 0 0;font-size:15px;color:var(--mut)">Toca una barra del gráfico para ver el saldo de ese año.</p>
+      <span class="tag"><span class="fn">VF</span> 2.3.2 · Valor futuro</span>
+      <p class="q">¿Cuánto tendré en 10 años?</p>
+      <div class="res" id="vf-r"></div>
+      <div class="form" id="vf-f"></div>
+      <div class="ctrl"><span>Ahorro mensual</span><input type="range" id="vf-p" min="20" max="500" step="10" value="100" aria-label="Ahorro mensual"><b id="vf-pv"></b></div>
+      <p class="tip" id="vf-tip"></p>
     </div>
-    <div><div class="fig grow"><svg id="vf-svg" role="img" aria-label="Crecimiento del ahorro por año"></svg></div>
-      <div class="legend"><span><i style="background:var(--g);height:12px"></i>Lo que aportaste</span><span><i style="background:var(--ac);height:12px"></i>Intereses ganados</span></div>
-      <p class="how"><b>Cómo leer:</b> cada barra es tu dinero al terminar ese año. La parte verde es lo que tú pusiste; la naranja, lo que ganó el interés. El naranja crece cada vez más rápido: es el <b>interés compuesto</b>.</p></div>
+    <div class="vis"><svg id="vf-svg" role="img" aria-label="Ahorro acumulado por año"></svg></div>
   </div>
 </section>
 
-<!-- 10 PAGO / PAGOINT / PAGOPRIN -->
-<section class="sl" id="pago" data-t="2.3.2 PAGO, PAGOINT y PAGOPRIN">
-  <div class="sh"><span class="num fin">2.3.2</span><h2>La cuota y lo que hay dentro de ella</h2></div>
-  <p class="lead">Cada cuota = <b style="color:var(--ac)">interés</b> + <b style="color:var(--g)">capital</b>.</p>
-  <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)">
+<section class="sl fin" id="va" data-t="2.3.2 VA">
+  <div class="one">
     <div>
-      <div class="ctl">
-        <div class="sld"><span>Monto del crédito</span><input type="range" id="pa-v" min="1000" max="40000" step="500" value="15000"><b id="pa-vv"></b></div>
-        <div class="sld"><span>Tasa anual</span><input type="range" id="pa-r" min="4" max="24" step="0.5" value="11"><b id="pa-rv"></b></div>
-        <div class="sld"><span>Plazo</span><input type="range" id="pa-n" min="6" max="84" step="6" value="60"><b id="pa-nv"></b></div>
-        <div class="sld"><span style="color:var(--ac);font-weight:600">Mirar la cuota n.º</span><input type="range" id="pa-k" min="1" max="60" value="1"><b id="pa-kv"></b></div>
-      </div>
-      <div class="kpis" id="pa-k3"></div>
-      <p id="pa-n2" style="margin:10px 0 8px"></p>
-      <table class="xt" id="pa-tb" style="font-size:14px"></table>
+      <span class="tag"><span class="fn">VA</span> 2.3.2 · Valor actual</span>
+      <p class="q">¿Cuánto debo depositar hoy?</p>
+      <div class="res neg" id="va-r"></div>
+      <div class="form" id="va-f"></div>
+      <div class="ctrl"><span>Meta en 5 años</span><input type="range" id="va-g" min="2000" max="50000" step="1000" value="10000" aria-label="Meta"><b id="va-gv"></b></div>
+      <p class="tip">Sale <b>negativo</b> porque es dinero que sale hoy de tu bolsillo (al 8 % anual).</p>
     </div>
-    <div><div class="fig grow"><svg id="pa-svg" role="img" aria-label="Interés y capital de cada cuota"></svg></div>
-      <div class="legend"><span><i style="background:var(--ac);height:12px"></i>PAGOINT (interés)</span><span><i style="background:var(--g);height:12px"></i>PAGOPRIN (capital)</span></div>
-      <p class="how"><b>Cómo leer:</b> cada barra es una cuota y todas miden lo mismo (cuota fija). Dentro de cada una, el <b style="color:#ff8a4c">naranja</b> es interés y el <b>verde</b> es lo que baja tu deuda. Con el tiempo el naranja se achica y el verde crece.</p></div>
+    <div class="vis"><svg id="va-svg" role="img" aria-label="Lo que depositas hoy frente a la meta"></svg></div>
   </div>
 </section>
 
-<!-- 11 NPER / TASA -->
-<section class="sl" id="npertasa" data-t="2.3.2 NPER y TASA">
-  <div class="sh"><span class="num fin">2.3.2</span><h2>NPER y TASA: lo que falta averiguar</h2></div>
-  <p class="lead">Falta el plazo → <b>NPER</b>. Falta la tasa → <b>TASA</b>.</p>
-  <div class="two even">
+<section class="sl fin" id="pago" data-t="2.3.2 PAGO">
+  <div class="one">
     <div>
-      <h3 style="margin-top:0">NPER · ¿En cuántos meses termino de pagar?</h3>
-      <div class="ctl">
-        <div class="sld"><span>Deuda de la tarjeta</span><input type="range" id="np-v" min="500" max="10000" step="100" value="3000"><b id="np-vv"></b></div>
-        <div class="sld"><span>Tasa anual</span><input type="range" id="np-r" min="6" max="30" step="0.5" value="16"><b id="np-rv"></b></div>
-        <div class="sld"><span>Pago mensual</span><input type="range" id="np-p" min="10" max="600" step="5" value="120"><b id="np-pv"></b></div>
-      </div>
-      <div class="kpi"><small>Meses para pagarla</small><div class="big" id="np-big"></div></div>
-      <div class="fx" style="margin-top:10px"><span>fx</span><code id="np-fx"></code></div>
-      <p id="np-n" style="margin:10px 0 0"></p>
-      <div class="fig grow" style="margin-top:8px"><svg id="np-svg" role="img" aria-label="Saldo de la deuda mes a mes"></svg></div><p class="how"><b>Cómo leer:</b> la curva es lo que aún debes cada mes; donde toca 0 terminaste de pagar.</p>
+      <span class="tag"><span class="fn">PAGO</span> 2.3.2 · Cuota</span>
+      <p class="q">¿Cuánto pago al mes?</p>
+      <div class="res neg" id="pa-r"></div>
+      <div class="form" id="pa-f"></div>
+      <div class="ctrl"><span>Monto</span><input type="range" id="pa-v" min="1000" max="40000" step="500" value="15000" aria-label="Monto del crédito"><b id="pa-vv"></b></div>
+      <p class="tip">Crédito al 11 % anual a 5 años: <b>60 cuotas iguales</b>.</p>
     </div>
-    <div>
-      <h3 style="margin-top:0">TASA · ¿Cuánto interés esconde la oferta?</h3>
-      <div class="ctl">
-        <div class="sld"><span>Precio de contado</span><input type="range" id="ta-v" min="300" max="3000" step="50" value="900"><b id="ta-vv"></b></div>
-        <div class="sld"><span>Número de cuotas</span><input type="range" id="ta-n" min="3" max="36" value="12"><b id="ta-nv"></b></div>
-        <div class="sld"><span>Valor de cada cuota</span><input type="range" id="ta-p" min="10" max="400" step="1" value="90"><b id="ta-pv"></b></div>
-      </div>
-      <div class="kpis"><div class="kpi"><small>Tasa mensual</small><b id="ta-m"></b><code id="ta-fx"></code></div><div class="kpi"><small>Tasa anual (×12)</small><b id="ta-a"></b><code>=TASA(…)*12</code></div></div>
-      <p id="ta-n2" style="margin:10px 0 0"></p>
-      <div class="fig grow" style="margin-top:8px"><svg id="ta-svg" role="img" aria-label="Precio de contado frente a lo pagado en cuotas"></svg></div><p class="how"><b>Cómo leer:</b> compara las dos barras; el pedazo naranja es el costo de comprar a cuotas.</p>
-    </div>
+    <div class="vis"><svg id="pa-svg" role="img" aria-label="60 cuotas iguales"></svg></div>
   </div>
 </section>
 
-<!-- 12 VNA / TIR -->
-<style>
-.flows{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.flows label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
-.flows input{min-height:40px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);padding:0 8px;font-variant-numeric:tabular-nums;width:100%}
-.flows input.neg{color:var(--ac);font-weight:600}
-</style>
-<section class="sl" id="vnatir" data-t="2.3.2 VNA y TIR">
-  <div class="sh"><span class="num fin">2.3.2</span><h2>VNA y TIR: ¿conviene invertir?</h2></div>
-  <p class="lead"><b>VAN &gt; 0</b>: conviene. <b>TIR</b>: la tasa donde el VAN es 0.</p>
-  <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)">
+<section class="sl fin" id="pagoint" data-t="2.3.2 PAGOINT y PAGOPRIN">
+  <div class="one">
     <div>
-      <div class="ctl" style="display:block">
-        <span class="lb" style="display:block;margin-bottom:6px">Flujos de caja (edítalos)</span>
-        <div class="flows" id="vn-f"></div>
-        <div class="sld" style="margin-top:10px"><span>Tasa de descuento</span><input type="range" id="vn-r" min="0" max="40" step="0.5" value="10"><b id="vn-rv"></b></div>
-        <label style="margin-top:8px"><input type="checkbox" id="vn-bad"> Ver el error común: incluir el año 0 dentro de VNA</label>
-      </div>
-      <div class="kpis" id="vn-k"></div>
-      <p id="vn-n" style="margin:10px 0 0"></p>
+      <span class="tag"><span class="fn">PAGOINT · PAGOPRIN</span> 2.3.2</span>
+      <p class="q">¿Qué hay dentro de cada cuota?</p>
+      <div class="res" style="font-size:64px"><span style="color:var(--ac)" id="pi-i"></span> <small>interés</small></div>
+      <div class="res" style="font-size:64px;margin-top:8px"><span id="pi-c"></span> <small>capital</small></div>
+      <div class="form" id="pi-f" style="font-size:19px"></div>
+      <div class="ctrl"><span>Cuota n.º</span><input type="range" id="pi-k" min="1" max="60" value="1" aria-label="Número de cuota"><b id="pi-kv"></b></div>
     </div>
-    <div><div class="fig grow"><svg id="vn-svg" role="img" aria-label="Perfil del VAN según la tasa"></svg></div><p class="how"><b>Cómo leer:</b> cada punto de la curva dice cuánto gana (arriba de 0) o pierde (abajo de 0) el proyecto según la tasa que exijas. El punto naranja es tu tasa actual; donde la curva cruza el 0 está la <b>TIR</b>.</p></div>
+    <div class="vis"><svg id="pi-svg" role="img" aria-label="Interés y capital de las 60 cuotas"></svg></div>
   </div>
 </section>
 
-<!-- 13 RESUMEN -->
-<section class="sl" id="resumen" data-t="Resumen de sintaxis">
-  <div class="sh"><span class="num">Cierre</span><h2>Resumen: qué función usar</h2></div>
-  <div class="two even" style="margin-top:12px">
-    <div><table class="xt" style="font-size:15px">
-      <tr><th>Quiero saber…</th><th>Función</th></tr>
-      <tr><td>Valor típico</td><td class="mono">PROMEDIO · MEDIANA · MODA.UNO</td></tr>
-      <tr><td>Qué tan dispersos</td><td class="mono">DESVEST.M · VAR.S · MAX − MIN</td></tr>
-      <tr><td>La forma</td><td class="mono">COEFICIENTE.ASIMETRIA · CURTOSIS</td></tr>
-      <tr><td>Contar por clases</td><td class="mono">FRECUENCIA(datos; clases)</td></tr>
-      <tr><td>Todo junto</td><td>Datos › Análisis de datos</td></tr>
-    </table></div>
-    <div><table class="xt" style="font-size:15px">
-      <tr><th>Función</th><th>Sintaxis</th></tr>
-      <tr><td><b>VF</b></td><td class="mono">VF(tasa; nper; pago; [va]; [tipo])</td></tr>
-      <tr><td><b>VA</b></td><td class="mono">VA(tasa; nper; pago; [vf]; [tipo])</td></tr>
-      <tr><td><b>PAGO</b></td><td class="mono">PAGO(tasa; nper; va; [vf]; [tipo])</td></tr>
-      <tr><td><b>PAGOINT</b></td><td class="mono">PAGOINT(tasa; período; nper; va)</td></tr>
-      <tr><td><b>PAGOPRIN</b></td><td class="mono">PAGOPRIN(tasa; período; nper; va)</td></tr>
-      <tr><td><b>NPER</b></td><td class="mono">NPER(tasa; pago; va; [vf]; [tipo])</td></tr>
-      <tr><td><b>TASA</b></td><td class="mono">TASA(nper; pago; va; [vf]; [tipo])</td></tr>
-      <tr><td><b>VNA</b></td><td class="mono">VNA(tasa; valor1; [valor2]; …)</td></tr>
-      <tr><td><b>TIR</b></td><td class="mono">TIR(valores; [estimar])</td></tr>
+<section class="sl fin" id="nper" data-t="2.3.2 NPER">
+  <div class="one">
+    <div>
+      <span class="tag"><span class="fn">NPER</span> 2.3.2 · Plazo</span>
+      <p class="q">¿En cuántos meses termino de pagar?</p>
+      <div class="res" id="np-r"></div>
+      <div class="form" id="np-f"></div>
+      <div class="ctrl"><span>Pago mensual</span><input type="range" id="np-p" min="20" max="600" step="10" value="150" aria-label="Pago mensual"><b id="np-pv"></b></div>
+      <p class="tip" id="np-tip"></p>
+    </div>
+    <div class="vis"><svg id="np-svg" role="img" aria-label="Saldo de la deuda mes a mes"></svg></div>
+  </div>
+</section>
+
+<section class="sl fin" id="tasa" data-t="2.3.2 TASA">
+  <div class="one">
+    <div>
+      <span class="tag"><span class="fn">TASA</span> 2.3.2 · Interés</span>
+      <p class="q">¿Cuánto interés esconde la oferta?</p>
+      <div class="res neg" id="ta-r"></div>
+      <div class="form" id="ta-f"></div>
+      <div class="ctrl"><span>Valor de la cuota</span><input type="range" id="ta-p" min="76" max="120" step="1" value="90" aria-label="Valor de cada cuota"><b id="ta-pv"></b></div>
+      <p class="tip">Celular de <b>$900</b> de contado o en <b>12 cuotas</b>.</p>
+    </div>
+    <div class="vis"><svg id="ta-svg" role="img" aria-label="Contado frente a cuotas"></svg></div>
+  </div>
+</section>
+
+<section class="sl fin" id="vna" data-t="2.3.2 VNA">
+  <div class="one">
+    <div>
+      <span class="tag"><span class="fn">VNA</span> 2.3.2 · Valor actual neto</span>
+      <p class="q">¿Cuánto gana hoy el proyecto?</p>
+      <div class="res" id="vn-r"></div>
+      <div class="form" id="vn-f"></div>
+      <div class="ctrl"><span>Tasa exigida</span><input type="range" id="vn-t" min="0" max="30" step="0.5" value="10" aria-label="Tasa de descuento"><b id="vn-tv"></b></div>
+      <p class="tip" id="vn-tip"></p>
+    </div>
+    <div class="vis"><svg id="vn-svg" role="img" aria-label="Flujos del proyecto y su valor de hoy"></svg></div>
+  </div>
+</section>
+
+<section class="sl fin" id="tir" data-t="2.3.2 TIR">
+  <div class="one">
+    <div>
+      <span class="tag"><span class="fn">TIR</span> 2.3.2 · Rentabilidad</span>
+      <p class="q">¿Qué rentabilidad tiene el proyecto?</p>
+      <div class="res" id="ti-r"></div>
+      <div class="form">=TIR(B1:B6)</div>
+      <div class="ctrl"><span>Tu tasa</span><input type="range" id="ti-t" min="0" max="30" step="0.5" value="10" aria-label="Tu tasa"><b id="ti-tv"></b></div>
+      <p class="tip" id="ti-tip"></p>
+    </div>
+    <div class="vis"><svg id="ti-svg" role="img" aria-label="Ganancia del proyecto según la tasa"></svg></div>
+  </div>
+</section>
+
+<section class="sl" id="resumen" data-t="Resumen">
+  <div class="one" style="align-items:start">
+    <div>
+      <span class="tag"><span class="fn">Resumen</span></span>
+      <p class="q">¿Qué función uso?</p>
+      <p class="tip">Tasa y plazo en la misma unidad: <b>tasa/12</b> con <b>años*12</b>.</p>
+    </div>
+    <table class="sumt">
+      <tr><td>PROMEDIO</td><td>La nota típica</td></tr><tr><td>MEDIANA</td><td>La nota del centro</td></tr><tr><td>MODA.UNO</td><td>La nota más repetida</td></tr><tr><td>DESVEST.M</td><td>Qué tan parejas son</td></tr><tr><td>FRECUENCIA</td><td>Cuántas en cada grupo</td></tr>
+      <tr><td>VF</td><td>Cuánto tendré</td></tr><tr><td>VA</td><td>Cuánto vale hoy</td></tr><tr><td>PAGO</td><td>La cuota</td></tr><tr><td>PAGOINT · PAGOPRIN</td><td>Interés y capital de una cuota</td></tr><tr><td>NPER</td><td>En cuántos periodos</td></tr><tr><td>TASA</td><td>Qué interés cobran</td></tr><tr><td>VNA · TIR</td><td>Si conviene un proyecto</td></tr>
     </table>
-    <div class="note">Tres reglas: la tasa y el nper en la <b>misma unidad</b> (anual/12 y años×12), el dinero que sale es <b>negativo</b>, y VNA <b>no</b> incluye la inversión del año 0.</div></div>
   </div>
 </section>
 
@@ -640,90 +544,9 @@ body.flow .qo{grid-template-columns:1fr}
   </div>
 </section>
 
+
 </div></main>
 
-<style>
-/* ===== estilo oscuro moderno ===== */
-body{background:radial-gradient(1100px 620px at 88% -8%,rgba(74,222,128,.16),transparent 62%),radial-gradient(900px 560px at -8% 108%,rgba(255,138,76,.10),transparent 60%),#07120c}
-.top{background:rgba(4,16,10,.85);border-bottom:1px solid rgba(74,222,128,.18);backdrop-filter:blur(8px)}
-.top select,.top .nb{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
-.bar{background:transparent}.bar i{background:linear-gradient(90deg,#4ade80,#ff8a4c);box-shadow:0 0 12px #4ade80}
-h2{font-size:48px;letter-spacing:-.025em}
-.num{background:var(--gl);color:var(--g);border:1px solid rgba(74,222,128,.35);padding:7px 12px;border-radius:999px}
-.num.fin{background:var(--acl);color:var(--ac);border-color:rgba(255,138,76,.4)}
-.lead{color:var(--mut);font-size:18px}
-.lead b,.txt b{color:var(--ink)}
-.rib{background:rgba(255,255,255,.06);border:0;color:var(--ink)}
-.kb{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:var(--ink)}
-.ctl{background:transparent;border:0;padding:4px 0;margin-bottom:14px}
-.ctl .lb{color:var(--g);text-transform:none;letter-spacing:0}
-.ctl select,.ctl input[type=text],.ctl input[type=number],.dfrm input,.dfrm select,.flows input,.top select{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;color:var(--ink)}
-select option{background:#0b1c13;color:#e8f3ec}
-input[type=range]{accent-color:#4ade80}
-.btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--ink);border-radius:10px}
-.btn:hover{border-color:var(--g);background:rgba(74,222,128,.1)}
-.btn.pri,.btn.on{background:linear-gradient(180deg,#6ff3a1,#22c55e);border:0;color:var(--on);font-weight:700;box-shadow:0 6px 20px -8px #4ade80}
-.seg{background:rgba(255,255,255,.05);border:0;border-radius:10px;padding:3px;gap:3px}
-.seg button{border:0!important;border-radius:8px;color:var(--mut)}
-.seg button.on{background:linear-gradient(180deg,#6ff3a1,#22c55e);color:var(--on);font-weight:700}
-.kpi{border:0;background:var(--card);border-radius:16px;padding:14px 16px}
-.kpi b{font-size:30px}
-.kpi code{color:#6ee7a8;opacity:.8}
-.big{font-size:60px;text-shadow:0 0 30px rgba(74,222,128,.25)}
-.big.neg{text-shadow:0 0 30px rgba(255,138,76,.3)}
-.fig{border:0;background:radial-gradient(120% 90% at 50% 0%,rgba(74,222,128,.07),rgba(255,255,255,.02));border-radius:18px}
-.note{background:linear-gradient(90deg,rgba(255,138,76,.14),rgba(255,138,76,.03));border-left:3px solid var(--ac);border-radius:0 12px 12px 0}
-.fx,.fbar{border:0;background:rgba(255,255,255,.05);border-radius:12px}
-.fx span,.fbar b,.fbar i{background:rgba(74,222,128,.14);color:var(--g);border:0}
-.fx code{color:#bff5d3}
-.xt th,.xt td{border:0;border-bottom:1px solid rgba(255,255,255,.07)}
-.xt th{background:transparent;color:var(--g);font-weight:600;border-bottom:1px solid rgba(74,222,128,.35)}
-.xt tr.hl td{background:rgba(255,138,76,.14)}
-.xt tr.click:hover td{background:rgba(74,222,128,.08)}
-.dlg{background:#0d1f15;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 60px -20px #000c;border-radius:14px}
-.dlg .dh{border-bottom-color:rgba(255,255,255,.08)}
-.lst{border-color:rgba(255,255,255,.1);border-radius:8px}
-.lst div.on{background:linear-gradient(90deg,#22c55e,#16a34a);color:var(--on);font-weight:600}
-.steps button{border:0;background:var(--card);border-radius:12px}
-.steps button.on{background:var(--gl)}
-.steps b{color:var(--on)}
-.arg{border:0;background:var(--card);border-radius:14px}
-.arg.unk{border:1px solid var(--ac);background:var(--acl);box-shadow:0 0 24px -6px rgba(255,138,76,.5)}
-.mis li{border:0;background:var(--card);border-radius:10px}
-.mis li.ok{background:var(--gl)}.mis li.ok i{color:var(--on)}
-.xl{border:0;background:#0b1a12;border-radius:16px;box-shadow:0 20px 50px -25px #000}
-.xl .tabs2{background:#0f3a22}
-.xl .tabs2 button.on{background:#0b1a12;color:var(--ink)}
-.xl .rbn{background:rgba(255,255,255,.03);border-bottom-color:rgba(255,255,255,.07)}
-.xl .rbn button,.xl .side{border-color:rgba(255,255,255,.1)}
-.xl .side{background:#0f3a22}
-.xl .cats{border-right-color:rgba(255,255,255,.08)}
-.sheet,.mini{border:0;background:rgba(255,255,255,.03);border-radius:12px}
-.sheet th,.mini th{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.06)}
-.sheet td,.mini td{border-color:rgba(255,255,255,.06)}
-.sheet td.h{background:rgba(74,222,128,.12);color:var(--g)}
-.mini td.sel{outline-color:#4ade80;background:rgba(74,222,128,.12)}
-.win{border:0;background:#0b1a12;box-shadow:0 40px 80px -30px #000,0 0 0 1px rgba(74,222,128,.15)}
-.win .wt{background:linear-gradient(90deg,#14532d,#166534)}
-.cover h1{font-size:92px;line-height:.95}
-.cover h1 em{background:linear-gradient(90deg,#6ff3a1,#4ade80 40%,#ff8a4c);-webkit-background-clip:text;background-clip:text;color:transparent}
-.agenda button{border-bottom-color:rgba(255,255,255,.07)}
-.qo button,.rcard{border:0;background:var(--card)}
-.qo button.ok{background:var(--gl);box-shadow:inset 0 0 0 2px var(--g)}
-.qo button.no{background:var(--acl);box-shadow:inset 0 0 0 2px var(--ac)}
-.qdots button{background:var(--card);border-color:transparent;color:var(--ink)}
-.qdots button.ok{color:var(--on)}
-.fns button{border:0;background:var(--card);color:var(--ink)}
-.fns button.ok{background:linear-gradient(180deg,#6ff3a1,#22c55e);color:var(--on)}
-.fns button.no{background:var(--acl);color:var(--ac)}
-.rbar i{background:rgba(255,255,255,.1)}
-.legend{color:var(--mut)}
-svg text{fill:#c9dccf;stroke:#07120c}
-svg rect[fill^="url(#gG"],svg circle[fill="url(#dG)"]{filter:drop-shadow(0 0 5px rgba(74,222,128,.45))}
-svg rect[fill^="url(#gA"]{filter:drop-shadow(0 0 5px rgba(255,138,76,.45))}
-svg polyline{filter:drop-shadow(0 0 6px currentColor)}
-.toast{background:#e8f3ec;color:#07120c}
-</style>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -735,7 +558,6 @@ const f=(k,x)=>(x!=null&&Math.abs(x)<.005&&(x=0),0)||x==null||!isFinite(x)?'#¡N
 const fx=x=>String(Math.round(x*100)/100).replace('.',',');
 const segBind=(id,fn)=>{const s=$(id);s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',s).forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})};
 const RO=(el,fn)=>{const ro=new ResizeObserver(fn);ro.observe(el);return ro};
-
 /* ---------- DATOS ---------- */
 let seed=2311;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const norm=()=>{let u=0,v=0;while(!u)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
@@ -770,6 +592,9 @@ const TASA=(n,p,pv,fv=0)=>{let r=.01;for(let i=0;i<100;i++){const g=x=>pv*P(1+x,
 const VNA=(r,fl)=>fl.reduce((s,x,i)=>s+x/P(1+r,i+1),0);
 const TIR=fl=>{const g=r=>fl[0]+VNA(r,fl.slice(1));let lo=-.9,hi=5;if(g(lo)*g(hi)>0)return NaN;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(g(lo)*g(m)<=0)hi=m;else lo=m}return (lo+hi)/2};
 
+
+const NPERt=(r,p,pv,fv,t)=>{const a=p*(1+r*t),num=a-fv*r,den=a+pv*r;return num/den>0?Math.log(num/den)/Math.log(1+r):NaN};
+const TASAt=(n,p,pv,fv,t)=>{let r=.01;for(let i=0;i<200;i++){const g=x=>pv*P(1+x,n)+p*(1+x*t)*(P(1+x,n)-1)/x+fv;const y=g(r),d=(g(r+1e-7)-y)/1e-7,r2=r-y/d;if(!isFinite(r2))return NaN;if(Math.abs(r2-r)<1e-12)return r2;r=Math.max(r2,-.99)}return r};
 /* ---------- NAVEGACIÓN ---------- */
 const deck=$('#deck'),stage=$('#stage'),slides=$$('.sl',deck),nav=$('#nav');
 nav.innerHTML=slides.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.dataset.t)}</option>`).join('');
@@ -783,6 +608,7 @@ $('#fs').onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscre
 let tx=null,ty=0;deck.addEventListener('touchstart',e=>{if(e.target.closest('input,select,svg,.lst')){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 deck.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1));tx=null});
 addEventListener('hashchange',()=>{const i=slides.findIndex(s=>'#'+s.id===location.hash);if(i>=0)go(i)});
+
 
 /* ---------- utilidades de gráfico ---------- */
 const nice=m=>{if(m<=0)return 1;const p=10**Math.floor(Math.log10(m));for(const s of [1,2,2.5,5,10])if(s*p>=m)return s*p;return 10*p};
@@ -803,304 +629,172 @@ function histo(svg,counts,labels,opt={}){
   svg.innerHTML=o;
 }
 
-$$('.how').forEach(p=>{p.innerHTML=p.innerHTML.replace(/^<b>Cómo leer:<\/b>\s*/,'');const b=document.createElement('button');b.className='howb';b.textContent='? Cómo leer este gráfico';b.setAttribute('aria-expanded','false');p.before(b);b.onclick=()=>{const on=p.classList.toggle('on');b.setAttribute('aria-expanded',on);b.textContent=on?'✕ Ocultar explicación':'? Cómo leer este gráfico'}});
-/* ---------- 1 PORTADA ---------- */
-$('#agenda').innerHTML=slides.slice(1).map((s,i)=>{const m=s.dataset.t.match(/^(\d\.\d\.\d)\s(.*)$/);return `<li><button data-go="${i+1}"><b>${m?m[1]:'·'}</b>${esc(m?m[2]:s.dataset.t)}</button></li>`}).join('');
-$('#agenda').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)};
-$('#cv-m').textContent=NF.d2.format(mean(PA));$('#cv-p').textContent=f('cur2',PAGO(.11/12,60,15000));
-const cvBins=[8,10,12,14,16,18,20],cvC=cvBins.map((b,i)=>PA.filter(x=>x<=b&&(i?x>cvBins[i-1]:true)).length);
-const drawCv=()=>histo($('#cv-h'),cvC,cvBins.map((b,i)=>i?`${cvBins[i-1]+1}-${b}`:`≤${b}`),{anim:!RM,yt:'N.º de estudiantes',xt:'Rango de notas'});
-RO($('#cv-h').parentNode,drawCv);onShow.portada=drawCv;
 
-/* ---------- 2 ACTIVAR ---------- */
-const ACI=['Haz clic en <b>Archivo</b>.','Abajo a la izquierda, haz clic en <b>Opciones</b>.','En la lista de la izquierda, elige <b>Complementos</b>.','Abajo dice <i>Administrar: Complementos de Excel</i>. Pulsa <b>Ir…</b>','Marca <b>Herramientas para análisis</b> y pulsa <b>Aceptar</b>.','¡Listo! Ve a la pestaña <b>Datos</b> y pulsa <b>Análisis de datos</b>.','Se abre el cuadro de la derecha: elige una herramienta y pulsa Aceptar.'];
-let acSt=0,acTab='Inicio';const acHint=['Archivo','Opciones','Complementos','Ir…','Herramientas para análisis','Datos › Análisis de datos'];
-const TABS=['Archivo','Inicio','Insertar','Fórmulas','Datos','Revisar','Vista'];
-function acDraw(){const x=$('#ac-x');let h='';
-  if(acSt===0||acSt>=5){h=`<div class="tabs2">${TABS.map(t=>`<button data-a="tab" data-t="${t}" class="${t===acTab?'on':''} ${acSt===0&&t==='Archivo'||acSt===5&&acTab!=='Datos'&&t==='Datos'?'hot':''}">${t}</button>`).join('')}</div>`;
-    const R={Inicio:['Pegar','Fuente','Alineación','Número','Estilos'],Insertar:['Tabla dinámica','Tabla','Gráficos'],Fórmulas:['Insertar función','Autosuma','Financieras','Más funciones'],Datos:['Obtener datos','Ordenar','Filtro','Herramientas de datos'].concat(acSt>=5?['Análisis de datos']:[]),Revisar:['Ortografía','Comentarios'],Vista:['Zoom','Inmovilizar']}[acTab]||[];
-    h+=`<div class="rbn">${R.map(b=>`<button data-a="rb" data-b="${b}" class="${b==='Análisis de datos'&&acSt===5?'hot':''}" ${b==='Análisis de datos'?'style="border-color:var(--g);font-weight:700"':''}>${b}</button>`).join('')}</div><div class="pane" style="color:var(--mut)">${acSt>=6?'<b style="color:var(--g)">Análisis de datos abierto →</b>':'Hoja de cálculo…'}</div>`}
-  else if(acSt===1){h=`<div class="body"><div class="side">${['← Volver','Inicio','Nuevo','Abrir','Información','Guardar','Guardar como','Imprimir','Compartir','Exportar','Cerrar','Cuenta','Opciones'].map(b=>`<button data-a="bs" data-b="${b}" class="${b==='Opciones'?'hot':''}">${b}</button>`).join('')}</div><div class="pane"><b>Buenas noches</b><p style="color:var(--mut)">Libros recientes…</p></div></div>`}
-  else if(acSt===2||acSt===3){h=`<div class="dh" style="padding:8px 12px;border-bottom:1px solid var(--ln);font-weight:600">Opciones de Excel</div><div class="body"><div class="cats">${['General','Fórmulas','Datos','Revisión','Guardar','Idioma','Accesibilidad','Avanzadas','Personalizar cinta de opciones','Barra de herramientas de acceso rápido','Complementos','Centro de confianza'].map(b=>`<button data-a="cat" data-b="${b}" class="${b==='Complementos'&&acSt===2?'hot':''}" ${b==='Complementos'&&acSt===3?'style="background:var(--gl);font-weight:600"':''}>${b}</button>`).join('')}</div><div class="pane">${acSt===3?`<b>Ver y administrar complementos de Microsoft Office.</b><p style="font-size:14px;color:var(--mut)">Complementos de aplicaciones inactivos: Herramientas para análisis, Solver…</p><div style="display:flex;gap:8px;align-items:center;margin-top:30px">Administrar: <span style="border:1px solid var(--ln);padding:4px 8px;border-radius:4px">Complementos de Excel ▾</span><button class="btn hot" data-a="ir">Ir…</button></div>`:'<p style="color:var(--mut)">Opciones generales para trabajar con Excel.</p>'}</div></div>`}
-  else if(acSt===4){h=`<div class="pane"><div class="dlg" style="margin:auto"><div class="dh">Complementos <span>? ✕</span></div><div class="db"><p style="margin:0 0 6px">Complementos disponibles:</p>${['Herramientas para análisis','Herramientas para análisis - VBA','Solver','Euro Currency Tools'].map((c,i)=>`<label style="display:flex;gap:8px;align-items:center;padding:3px 0"><input type="checkbox" data-a="chk" data-i="${i}" ${i===0?'class="hot"':''} style="width:18px;height:18px;accent-color:var(--g)"> ${c}</label>`).join('')}<div style="display:flex;gap:8px;margin-top:10px"><button class="btn pri" data-a="ok">Aceptar</button><button class="btn" data-a="cancel">Cancelar</button></div></div></div></div>`}
-  x.innerHTML=h;$('#ac-n').innerHTML=`<b>Paso ${Math.min(acSt+1,6)} de 6.</b> `+ACI[Math.min(acSt,6)];
-  $('#ac-steps').innerHTML=[0,1,2,3,4,5].map(i=>`<li><b style="${i<acSt?'':i===acSt?'background:var(--ac)':'background:var(--ln);color:var(--mut)'}">${i<acSt?'✓':i+1}</b></li>`).join('')}
-const acNo=()=>toast('Ahí no. Busca: '+acHint[Math.min(acSt,5)]);
-$('#ac-x').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
-  if(a==='tab'){if(acSt===0){if(b.dataset.t==='Archivo'){acSt=1}else{acTab=b.dataset.t;acNo()}}else{if(b.dataset.t!=='Archivo')acTab=b.dataset.t}}
-  else if(a==='rb'){if(b.dataset.b==='Análisis de datos'){acSt=6;acSel='Estadística descriptiva';acL();toast('¡Muy bien! El cuadro Análisis de datos está a la derecha.')}else if(acSt===5)acNo()}
-  else if(a==='bs'){if(b.dataset.b==='Opciones')acSt=2;else acNo()}
-  else if(a==='cat'){if(acSt===2&&b.dataset.b==='Complementos')acSt=3;else if(acSt===2)acNo()}
-  else if(a==='ir')acSt=4;
-  else if(a==='ok'){const c=$$('#ac-x [data-a=chk]');if(c[0].checked){acSt=5;acTab='Inicio'}else{toast('Primero marca Herramientas para análisis.');return}}
-  else if(a==='cancel'){acSt=3}
-  else if(a==='chk')return;
-  acDraw()});
-$('#ac-rs').onclick=()=>{acSt=0;acTab='Inicio';acDraw()};acDraw();
-const TOOLS=['Análisis de varianza de un factor','Análisis de varianza de dos factores con varias muestras por grupo','Análisis de varianza de dos factores con una sola muestra por grupo','Coeficiente de correlación','Covarianza','Estadística descriptiva','Suavización exponencial','Prueba F para varianzas de dos muestras','Análisis de Fourier','Histograma','Media móvil','Generación de números aleatorios','Jerarquía y percentil','Regresión','Muestra','Prueba t para medias de dos muestras emparejadas','Prueba t para dos muestras suponiendo varianzas iguales','Prueba t para dos muestras suponiendo varianzas desiguales','Prueba z para medias de dos muestras'];
-const TD={'Estadística descriptiva':'Calcula de una vez media, mediana, moda, desviación, curtosis, asimetría, rango y más. <b>La vemos en la diapositiva 6.</b>','Histograma':'Cuenta cuántos datos caen en cada clase y dibuja el gráfico. <b>Lo vemos en la diapositiva 7.</b>'};
-let acSel='Estadística descriptiva';
-const acL=()=>{$('#ac-l').innerHTML=TOOLS.map(t=>`<div class="${t===acSel?'on':''}" data-t="${esc(t)}">${esc(t)}</div>`).join('');$('#ac-d').innerHTML=TD[acSel]||'Otra herramienta del complemento. En esta unidad usamos <b>Estadística descriptiva</b> e <b>Histograma</b>.'};
-$('#ac-l').onclick=e=>{const d=e.target.closest('[data-t]');if(d){acSel=d.dataset.t;acL()}};acL();
-$('#ac-l').addEventListener('dblclick',()=>$('#ac-ok').click());
-$('#ac-ok').onclick=()=>{if(acSel==='Estadística descriptiva')go(5);else if(acSel==='Histograma')go(6);else toast('Esa herramienta no es parte de esta unidad.')};
+/* ---------- PORTADA ---------- */
+$$('.secs [data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+const G1='#21a366',G2='#107c41',O1='#e8590c',GR='#e3ece6',MU='#5b6b61';
+const T_=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'start'}" style="fill:${o.c||'#13231a'};font-size:${o.s||16}px;font-weight:${o.w||400}${o.ns?';stroke-width:0':''}">${t}</text>`;
+const sz=svg=>[svg.clientWidth,svg.clientHeight];
 
-/* ---------- gráfico de puntos (3 y 4) ---------- */
-function dotplot(svg,a,mode2,onClick){
-  const W2=svg.clientWidth,H=svg.clientHeight;if(!W2||!H)return;
-  const L=26,R=26,T=24,Bm=58,pw=W2-L-R,base=H-Bm,X=v=>L+pw*v/20;
-  const cnt={},pts=[];a.forEach((v,i)=>{cnt[v]=(cnt[v]||0)+1;pts.push([v,cnt[v],i])});
-  const maxc=Math.max(...Object.values(cnt),1),r=Math.min(11,(base-T-30)/(maxc*2.2),pw/21/2.3);
-  let o=`<rect x="0" y="0" width="${W2}" height="${H}" fill="transparent" data-axis="1"/>`;
-  const m=mean(a),s=sd(a);
-  if(mode2==='disp'){o+=`<rect x="${X(Math.max(0,m-s))}" y="${T}" width="${X(Math.min(20,m+s))-X(Math.max(0,m-s))}" height="${base-T}" fill="var(--g)" opacity=".16"/>`+`<text x="${(X(Math.max(0,m-s))+X(Math.min(20,m+s)))/2}" y="${T+62}" text-anchor="middle" font-weight="700" style="fill:#4ade80">media ± 1 desviación</text><text x="${(X(Math.max(0,m-s))+X(Math.min(20,m+s)))/2}" y="${T+80}" text-anchor="middle" style="fill:#4ade80">aquí está la mayoría</text>`;
-    const mn=Math.min(...a),mx=Math.max(...a);o+=`<line x1="${X(mn)}" x2="${X(mx)}" y1="${T+6}" y2="${T+6}" stroke="var(--mut)" stroke-width="3"/><text x="${X(mn)}" y="${T+28}" style="fill:var(--mut)" font-weight="700">Rango: de ${mn} a ${mx}</text><line x1="${X(mn)}" x2="${X(mn)}" y1="${T}" y2="${T+12}" stroke="var(--mut)" stroke-width="3"/><line x1="${X(mx)}" x2="${X(mx)}" y1="${T}" y2="${T+12}" stroke="var(--mut)" stroke-width="3"/>`}
-  for(let v=0;v<=20;v++){o+=`<line x1="${X(v)}" x2="${X(v)}" y1="${base}" y2="${base+6}" stroke="var(--mut)"/><text x="${X(v)}" y="${base+24}" text-anchor="middle">${v}</text>`}
-  o+=`<line x1="${L}" x2="${W2-R}" y1="${base}" y2="${base}" stroke="var(--mut)" stroke-width="2"/>`+xTit('Nota obtenida (sobre 20)',L+pw/2,H-8)+`<text x="${L}" y="${H-8}" style="fill:var(--mut)">Cada ● = 1 estudiante</text>`;
-  pts.forEach(([v,k,i])=>o+=`<circle data-i="${i}" cx="${X(v)}" cy="${base-r*1.15-(k-1)*r*2.2}" r="${r}" fill="url(#dG)" stroke="#07120c" stroke-width="1.5" style="cursor:pointer"><title>Nota ${v} (toca para quitar)</title></circle>`);
-  const line=(v,c,lb,dy,dash,anc)=>`<line x1="${X(v)}" x2="${X(v)}" y1="${T+4}" y2="${base}" stroke="${c}" stroke-width="3" ${dash?'stroke-dasharray="7 5"':''}/><text x="${X(v)+(anc==='end'?-8:8)}" y="${T+16+dy}" text-anchor="${anc||'start'}" font-weight="700" style="fill:${c}">${lb}</text>`;
-  o+=line(m,'var(--ac)','Media '+NF.d2.format(m),0,false,mode2==='cent'&&median(a)>m?'end':'start');
-  if(mode2==='hide'){svg.innerHTML=o.replace(/<line[^>]*stroke="var\(--ac\)"[^>]*\/><text[^>]*>Media[^<]*<\/text>/,'');return}
-  if(mode2==='cent'){const md=median(a),mo=mode(a);o+=line(md,'var(--g)','Mediana '+fx(md),22,true,md>m?'start':'end');if(mo!=null)o+=`<path d="M${X(mo)-8},${base+30} L${X(mo)+8},${base+30} L${X(mo)},${base+38}Z" fill="var(--bl)"/>`}
-  svg.innerHTML=o;
-}
-const svgDrag=(svg,redraw)=>{let di=null,moved=false;
-  const val=e=>{const r=svg.getBoundingClientRect(),s=r.width/svg.clientWidth,x=(e.clientX-r.left)/s;return Math.round((x-26)/(svg.clientWidth-52)*20)};
-  svg.addEventListener('pointerdown',e=>{const c=e.target.closest('circle[data-i]');if(!c)return;di=+c.dataset.i;moved=false;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
-  svg.addEventListener('pointermove',e=>{if(di==null)return;const v=Math.max(0,Math.min(20,val(e)));if(v!==W[di]){W[di]=v;moved=true;redraw()}});
-  svg.addEventListener('pointerup',e=>{
-    if(di!=null){const i=di;di=null;if(moved){setW(W.slice());return}if(W.length<=4){toast('Deja al menos 4 notas.');return}const a=W.slice();a.splice(i,1);setW(a);return}
-    const v=val(e);if(v>=0&&v<=20){if(W.length>=80){toast('Máximo 80 notas.');return}setW([...W,v])}});};
+/* ---------- ACTIVAR ---------- */
+const AC=[['Archivo','Haz clic en la pestaña Archivo.'],['Opciones','Abajo a la izquierda.'],['Complementos','En la lista de la izquierda.'],['Ir…','Junto a «Administrar: Complementos de Excel».'],['☑ Herramientas para análisis','Márcala y pulsa Aceptar. Ya aparece en Datos › Análisis de datos.']];
+let acI=0;const acD=()=>{$('#ac-num').textContent=acI+1;$('#ac-t').textContent=AC[acI][0];$('#ac-d').textContent=AC[acI][1];$('#ac-dots').innerHTML=AC.map((_,i)=>`<i class="${i<=acI?'on':''}"></i>`).join('');$('#ac-n').textContent=acI===AC.length-1?'¡Listo! ›':'Siguiente paso ›'};
+$('#ac-n').onclick=()=>{if(acI<AC.length-1){acI++;acD()}else go(cur+1)};$('#ac-p').onclick=()=>{if(acI>0){acI--;acD()}};acD();
 
-/* ---------- 3 CENTRAL ---------- */
-let G3={on:false,rev:false};
-function upd3(){
-  const a=W,m=mean(a),md=median(a),mo=mode(a),hide=G3.on&&!G3.rev;
-  $('#ce-k').innerHTML=`<div class="kpi"><small>Media (promedio)</small><b style="color:var(--ac)">${NF.d2.format(m)}</b><code>=PROMEDIO(A2:A${a.length+1})</code></div><div class="kpi"><small>Mediana (el valor del centro)</small><b style="color:var(--g)">${fx(md)}</b><code>=MEDIANA(A2:A${a.length+1})</code></div><div class="kpi"><small>Moda (el más repetido)</small><b style="color:var(--bl)">${mo==null?'#N/D':mo}</b><code>=MODA.UNO(A2:A${a.length+1})</code></div>`;
-  $('#ce-gr').hidden=!G3.on;$('#ce-rev').hidden=!G3.on;$('#ce-gvv').textContent=NF.d2.format(+$('#ce-gv').value).replace(/,00$/,'');
-  if(hide){$$('#ce-k b').forEach(b=>b.textContent='?');$('#ce-n').innerHTML='Mira los puntos, mueve el control con tu estimación de la media y pulsa <b>Revelar</b>.';dotplot($('#ce-svg'),a,'hide');return}
-  if(G3.on&&G3.rev){const e=Math.abs(+$('#ce-gv').value-m);$('#ce-n').innerHTML=`Tu estimación: <b>${NF.d2.format(+$('#ce-gv').value)}</b> · media real: <b style="color:var(--ac)">${NF.d2.format(m)}</b>. `+(e<.5?'¡Muy cerca!':e<1.5?'Bastante cerca.':'Lejos: fíjate dónde se concentran los puntos.');dotplot($('#ce-svg'),a,'cent');return}
-  misDraw('#ce-m','ce');
-  const d=m-md;$('#ce-n').innerHTML=`${a.length} notas. `+(Math.abs(d)<.4?'Media y mediana casi iguales: los datos están equilibrados.':d<0?'La media quedó <b>por debajo</b> de la mediana: unas pocas notas bajas la arrastran. La mediana resiste a los atípicos.':'La media quedó <b>por encima</b> de la mediana: unas pocas notas altas la empujan.');
-  dotplot($('#ce-svg'),a,'cent');
-}
-subs.push(()=>{if(cur===2)upd3()});svgDrag($('#ce-svg'),upd3);RO($('#ce-svg'),upd3);onShow.central=upd3;
-$('#ce-g').onchange=e=>{G3={on:e.target.checked,rev:false};upd3()};$('#ce-gv').oninput=()=>{G3.rev=false;upd3()};$('#ce-rev').onclick=()=>{G3.rev=true;upd3()};
-$('#ce-out').onclick=()=>setW([...W,0]);$('#ce-clr').onclick=()=>setW([10,12,14,16]);$('#ce-out2').onclick=()=>setW([...W,20,20,20]);$('#ce-rs').onclick=()=>setW(PA.slice());
+/* ---------- NOTAS (media, mediana, moda) ---------- */
+const N0=[12,15,14,9,18,14,16,11,14,17];let NT=N0.slice(),cero=false;
+const notas=()=>cero?[...NT,0]:NT;
+const zeroBtn=()=>{$$('#me-0,#md-0').forEach(b=>{b.classList.toggle('on',cero);b.textContent=cero?'Quitar el 0':'Agregar un 0 (no rindió)'})};
+function drawMedia(){const svg=$('#me-svg'),[W,H]=sz(svg);const a=notas(),m=mean(a);$('#me-r').textContent=NF.d2.format(m);if(!W)return;
+  const L=56,R=20,T=40,B=60,pw=W-L-R,ph=H-T-B,n=a.length,bw=pw/n,Y=v=>T+ph-ph*v/20;let o='';
+  for(let v=0;v<=20;v+=5)o+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${GR}"/>`+T_(L-10,Y(v)+5,v,{a:'end',c:MU});
+  a.forEach((v,i)=>{const x=L+bw*i+bw*.16,w=bw*.68,z=i>=NT.length;o+=`<rect data-i="${z?'':i}" x="${x}" y="${Y(v)}" width="${w}" height="${Math.max(2,Y(0)-Y(v))}" rx="8" fill="${z?O1:G1}" style="cursor:${z?'default':'ns-resize'}"/>`+T_(x+w/2,Y(v)-10,v,{a:'middle',w:700,s:20})+T_(x+w/2,Y(0)+26,z?'nuevo':'E'+(i+1),{a:'middle',c:MU,s:14})});
+  o+=`<line x1="${L}" x2="${W-R}" y1="${Y(m)}" y2="${Y(m)}" stroke="${O1}" stroke-width="4" stroke-dasharray="12 7"/>`+T_(W-R,Y(m)-12,'Promedio '+NF.d2.format(m),{a:'end',c:'#c2410c',w:800,s:22});
+  o+=T_(L+pw/2,H-8,'Cada barra es la nota de un estudiante',{a:'middle',c:MU,s:15});svg.innerHTML=o}
+{const svg=$('#me-svg');let di=null;const val=e=>{const r=svg.getBoundingClientRect(),s=r.height/svg.clientHeight,y=(e.clientY-r.top)/s,ph=svg.clientHeight-100;return Math.max(0,Math.min(20,Math.round(20*(40+ph-y)/ph)))};
+  svg.addEventListener('pointerdown',e=>{const b=e.target.closest('rect[data-i]');if(!b||b.dataset.i==='')return;di=+b.dataset.i;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  svg.addEventListener('pointermove',e=>{if(di==null)return;const v=val(e);if(v!==NT[di]){NT[di]=v;drawMedia()}});
+  svg.addEventListener('pointerup',()=>{di=null});}
+function drawMediana(){const a=notas(),s=[...a].sort((x,y)=>x-y),n=s.length,md=median(a);$('#md-r').textContent=fx(md);
+  const mid=n%2?[(n-1)/2]:[n/2-1,n/2];$('#md-c').style.gridTemplateColumns=`repeat(${n},minmax(0,84px))`;$('#md-c').innerHTML=s.map((v,i)=>`<div class="cardn${mid.includes(i)?' mid':''}${cero&&v===0&&i===0?' zero':''}">${v}</div>`).join('');
+  $('#md-tip').innerHTML=cero?`Con el 0, el promedio bajó a <b>${NF.d2.format(mean(a))}</b>, pero la mediana casi no se movió. <b>La mediana resiste a los valores raros.</b>`:'Ordena las notas: la del centro es la mediana. Si son pares, se promedian las dos del centro.'}
+function drawModa(){const svg=$('#mo-svg'),[W,H]=sz(svg);const a=notas(),mo=mode(a);$('#mo-r').textContent=mo==null?'#N/D':mo;if(!W)return;
+  const L=56,R=20,T=40,B=70,pw=W-L-R,ph=H-T-B,vals=Array.from({length:21},(_,v)=>v).filter(v=>v>=6),cnt=v=>a.filter(x=>x===v).length,mx=Math.max(4,...vals.map(cnt)),bw=pw/vals.length,Y=c=>T+ph-ph*c/mx;let o='';
+  for(let c=0;c<=mx;c++)o+=`<line x1="${L}" x2="${W-R}" y1="${Y(c)}" y2="${Y(c)}" stroke="${GR}"/>`+T_(L-10,Y(c)+5,c,{a:'end',c:MU});
+  vals.forEach((v,i)=>{const c=cnt(v),x=L+bw*i+bw*.14,w=bw*.72,top=v===mo;o+=`<rect data-v="${v}" x="${L+bw*i}" y="${T}" width="${bw}" height="${ph}" fill="transparent" style="cursor:pointer"/>`;if(c)o+=`<rect x="${x}" y="${Y(c)}" width="${w}" height="${Y(0)-Y(c)}" rx="8" fill="${top?O1:G1}" pointer-events="none"/>`+T_(x+w/2,Y(c)-10,c,{a:'middle',w:700,s:20});o+=T_(x+w/2,Y(0)+26,v,{a:'middle',c:top?'#c2410c':MU,w:top?800:400,s:16})});
+  o+=T_(L+pw/2,H-10,'Nota · la altura es cuántos estudiantes la sacaron',{a:'middle',c:MU,s:15});svg.innerHTML=o}
+$('#mo-svg').addEventListener('click',e=>{const r=e.target.closest('[data-v]');if(!r)return;if(NT.length>=20){toast('Máximo 20 notas.');return}NT.push(+r.dataset.v);drawAll()});
+$('#mo-rs').onclick=()=>{NT=N0.slice();cero=false;zeroBtn();drawAll()};
+const drawAll=()=>{drawMedia();drawMediana();drawModa()};
+$$('#me-0,#md-0').forEach(b=>b.onclick=()=>{cero=!cero;zeroBtn();drawAll()});
+RO($('#me-svg'),drawMedia);RO($('#mo-svg'),drawModa);drawMediana();
+onShow.media=drawMedia;onShow.mediana=drawMediana;onShow.moda=drawModa;
 
-/* ---------- 4 DISPERSIÓN ---------- */
-const MIS={ce:[['Logra que la media quede por encima de la mediana',a=>mean(a)>median(a)+.05],['Deja la mediana exactamente en 16',a=>median(a)===16],['Haz que la moda sea 10',a=>mode(a)===10]],
-  di:[['Baja la desviación estándar a menos de 2',a=>sd(a)<2],['Haz que el rango sea 20',a=>Math.max(...a)-Math.min(...a)===20],['Logra una varianza mayor que 25',a=>varS(a)>25]]};
-const misDraw=(id,k)=>{let n=0;$(id).innerHTML=MIS[k].map(([t,fn])=>{const ok=fn(W);if(ok)n++;return `<li class="${ok?'ok':''}"><i>${ok?'✓':''}</i>${t}</li>`}).join('')};
-function upd4(){
-  const a=W,n=a.length,mn=Math.min(...a),mx=Math.max(...a),m=mean(a),R='A2:A'+(n+1);
-  const wit=a.filter(x=>x>=m-sd(a)&&x<=m+sd(a)).length;
-  $('#di-k').innerHTML=[['Rango',fx(mx-mn),`=MAX(${R})-MIN(${R})`],['Varianza (muestra)',NF.d2.format(varS(a)),`=VAR.S(${R})`],['Desviación estándar',NF.d2.format(sd(a)),`=DESVEST.M(${R})`],['Error típico',NF.d2.format(sd(a)/Math.sqrt(n)),`=DESVEST.M(${R})/RAIZ(${n})`],['Varianza (población)',NF.d2.format(varP(a)),`=VAR.P(${R})`],['Dentro de media ± 1 desv.',`${wit} de ${n}`,'≈ 68 % si es normal']].map(([t,v,c])=>`<div class="kpi"><small>${t}</small><b>${v}</b><code>${c}</code></div>`).join('');
-  dotplot($('#di-svg'),a,'disp');misDraw('#di-m','di');
-}
-subs.push(()=>{if(cur===3)upd4()});svgDrag($('#di-svg'),upd4);RO($('#di-svg'),upd4);onShow.dispersion=upd4;
-const scaleW=k=>{const m=mean(W);setW(W.map(x=>clamp(m+(x-m)*k)))};
-$('#di-in').onclick=()=>scaleW(.8);$('#di-out').onclick=()=>scaleW(1.25);$('#di-b').onclick=()=>setW(PB.slice());$('#di-rs').onclick=()=>setW(PA.slice());
+/* ---------- DESVIACIÓN ---------- */
+function drawDesv(){const k=+$('#de-k').value,m0=mean(PA),a=PA.map(x=>clamp(m0+(x-m0)*k)),m=mean(a),s=sd(a);$('#de-r').textContent=NF.d2.format(s);
+  $('#de-tip').innerHTML=s<2?'Desviación <b>pequeña</b>: casi todos sacaron parecido.':s>4?'Desviación <b>grande</b>: hay notas muy altas y muy bajas.':'La franja verde (media ± 1 desviación) tiene a <b>2 de cada 3</b> estudiantes.';
+  const svg=$('#de-svg'),[W,H]=sz(svg);if(!W)return;const L=30,R=30,base=H-80,pw=W-L-R,X=v=>L+pw*v/20,cnt={};let o='';
+  o+=`<rect x="${X(Math.max(0,m-s))}" y="40" width="${X(Math.min(20,m+s))-X(Math.max(0,m-s))}" height="${base-40}" rx="12" fill="${G1}" opacity=".14"/>`+T_((X(Math.max(0,m-s))+X(Math.min(20,m+s)))/2,30,'media ± 1 desviación',{a:'middle',c:G2,w:700,s:18});
+  for(let v=0;v<=20;v++)o+=`<line x1="${X(v)}" x2="${X(v)}" y1="${base}" y2="${base+8}" stroke="${MU}"/>`+(v%2===0?T_(X(v),base+30,v,{a:'middle',c:MU}):'');
+  o+=`<line x1="${L}" x2="${W-R}" y1="${base}" y2="${base}" stroke="${MU}" stroke-width="2"/>`;
+  const r=Math.min(10,pw/21/2.4);a.forEach(v=>{cnt[v]=(cnt[v]||0)+1;o+=`<circle cx="${X(v)}" cy="${base-r*1.2-(cnt[v]-1)*r*2.2}" r="${r}" fill="${G1}"/>`});
+  o+=`<line x1="${X(m)}" x2="${X(m)}" y1="44" y2="${base}" stroke="${O1}" stroke-width="4"/>`+T_(X(m)+10,64,'Media '+NF.d2.format(m),{c:'#c2410c',w:800,s:18});
+  o+=T_(L+pw/2,H-12,'Nota (cada punto es un estudiante)',{a:'middle',c:MU,s:15});svg.innerHTML=o}
+$('#de-k').oninput=drawDesv;RO($('#de-svg'),drawDesv);onShow.desv=drawDesv;
 
-/* ---------- 5 FORMA ---------- */
-seed=777;const ZB=Array.from({length:200},()=>norm()).sort((x,y)=>x-y);
-const erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y};
-function shape(g,h){const y=ZB.map(z=>{let v=g?(Math.exp(g*z)-1)/g:z;if(h>0)v*=Math.exp(h*z*z/2);else if(h<0){const u=(.5*(1+erf(z/Math.SQRT2))-.5)*Math.sqrt(12);v=(1+h)*v+(-h)*u}return v});
-  const m=mean(y),s2=Math.sqrt(varP(y));return y.map(v=>clamp(10+2.7*(v-m)/s2))}
-function upd5(){const g=+$('#fo-g').value,h=+$('#fo-h').value,a=shape(g,h),sk=skew(a),ku=kurt(a);
-  $('#fo-gv').textContent=g<-.05?'← izquierda':g>.05?'derecha →':'centrada';$('#fo-hv').textContent=h<-.05?'más plana':h>.05?'más puntiaguda':'normal';
-  $('#fo-k').innerHTML=`<div class="kpi"><small>Coeficiente de asimetría</small><b>${NF.d2.format(sk)}</b><code>=COEFICIENTE.ASIMETRIA(A2:A201)</code></div><div class="kpi"><small>Curtosis</small><b>${NF.d2.format(ku)}</b><code>=CURTOSIS(A2:A201)</code></div>`;
-  $('#fo-n').innerHTML=(Math.abs(sk)<.3?'Casi <b>simétrica</b>.':sk>0?'<b>Cola a la derecha</b>: muchas notas bajas y pocas muy altas (como los ingresos de una ciudad).':'<b>Cola a la izquierda</b>: muchas notas altas y pocas muy bajas (como un examen fácil).')+' '+(ku>.5?'Curtosis positiva: datos <b>amontonados</b> en el centro.':ku<-.5?'Curtosis negativa: datos <b>repartidos</b>, forma plana.':'Curtosis cerca de 0: parecida a la normal.')+' (200 datos de ejemplo.)';
-  const c=Array.from({length:21},(_,v)=>a.filter(x=>x===v).length);histo($('#fo-svg'),c,c.map((_,i)=>String(i)),{every:2,yt:'N.º de estudiantes',xt:'Nota obtenida (0 a 20)'});
-  const sv=$('#fo-svg'),Wd=sv.clientWidth;if(Wd&&Math.abs(sk)>=.3)sv.insertAdjacentHTML('beforeend',note(sk>0?Wd-30:96,60,sk>0?'cola larga →':'← cola larga',sk>0?'end':'start','#ff8a4c'));
-  if(Wd&&Math.abs(sk)>=.3)sv.insertAdjacentHTML('beforeend',note(sk>0?96:Wd-30,34,'aquí se amontonan las notas',sk>0?'start':'end','#4ade80'));}
-segBind('#fo-seg',v=>{const [g,h]=v.split(';');$('#fo-g').value=g;$('#fo-h').value=h;upd5()});
-['#fo-g','#fo-h'].forEach(id=>$(id).oninput=()=>{$$('#fo-seg button').forEach(b=>b.classList.remove('on'));upd5()});
-RO($('#fo-svg'),upd5);onShow.forma=upd5;
+/* ---------- FORMA ---------- */
+seed=777;const ZB=Array.from({length:200},()=>norm());
+function drawForma(){const g=+$('#fo-g').value,y=ZB.map(z=>g?(Math.exp(g*z)-1)/g:z),m=mean(y),s2=Math.sqrt(varP(y)),a=y.map(v=>clamp(10+2.7*(v-m)/s2)),sk=skew(a);
+  $('#fo-r').textContent=NF.d2.format(sk);$('#fo-tip').innerHTML=Math.abs(sk)<.3?'Cerca de <b>0</b>: las notas están equilibradas a ambos lados.':sk>0?'<b>Positiva</b>: muchas notas bajas y unas pocas muy altas (cola a la derecha).':'<b>Negativa</b>: muchas notas altas y unas pocas muy bajas (cola a la izquierda).';
+  const svg=$('#fo-svg'),[W,H]=sz(svg);if(!W)return;const L=50,R=20,T=40,B=60,pw=W-L-R,ph=H-T-B,c=Array.from({length:21},(_,v)=>a.filter(x=>x===v).length),mx=nice(Math.max(...c)),bw=pw/21,Y=v=>T+ph-ph*v/mx;let o='';
+  for(let i=0;i<=4;i++){const v=mx*i/4;o+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${GR}"/>`+T_(L-8,Y(v)+5,NF.int.format(v),{a:'end',c:MU})}
+  c.forEach((v,i)=>{o+=`<rect x="${L+bw*i+bw*.1}" y="${Y(v)}" width="${bw*.8}" height="${Y(0)-Y(v)}" rx="5" fill="${G1}"/>`;if(i%2===0)o+=T_(L+bw*(i+.5),Y(0)+24,i,{a:'middle',c:MU})});
+  if(Math.abs(sk)>=.3)o+=T_(sk>0?W-R-10:L+10,T+30,sk>0?'cola larga →':'← cola larga',{a:sk>0?'end':'start',c:'#c2410c',w:800,s:22});
+  o+=T_(L+pw/2,H-10,'Nota · la altura es cuántos estudiantes (de 200)',{a:'middle',c:MU,s:15});svg.innerHTML=o}
+$('#fo-g').oninput=drawForma;RO($('#fo-svg'),drawForma);onShow.forma=drawForma;
 
-/* ---------- 6 DESCRIPTIVA ---------- */
-const EA=PA.slice(),EB=PB.slice();let edStale=false;
-$('#ed-sh').innerHTML='<table><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td class="h">Paralelo A</td><td class="h">Paralelo B</td></tr>'+PA.map((v,i)=>`<tr><th>${i+2}</th><td><input data-c="A" data-i="${i}" value="${v}" inputmode="decimal" aria-label="A${i+2}"></td><td><input data-c="B" data-i="${i}" value="${PB[i]}" inputmode="decimal" aria-label="B${i+2}"></td></tr>`).join('')+'</table>';
-$('#ed-sh').addEventListener('change',e=>{const t=e.target.closest('input[data-c]');if(!t)return;const v=parseFloat(t.value.replace(',','.'));if(!isFinite(v)){toast('Escribe un número.');t.value=(t.dataset.c==='A'?EA:EB)[+t.dataset.i];return}(t.dataset.c==='A'?EA:EB)[+t.dataset.i]=v;t.classList.add('chg');edStale=true;
-  const o=$('#ed-out');if(!$('#ed-stale')&&o.querySelector('table'))o.insertAdjacentHTML('afterbegin','<div class="note" id="ed-stale" style="margin-top:0"><b>Cambiaste un dato</b>, pero el resultado no cambia: Análisis de datos escribe valores fijos. Pulsa <b>Aceptar</b> otra vez.</div>')});
-const EDF={'Media':'=PROMEDIO(rango)','Error típico':'=DESVEST.M(rango)/RAIZ(CONTAR(rango))','Mediana':'=MEDIANA(rango)','Moda':'=MODA.UNO(rango)','Desviación estándar':'=DESVEST.M(rango)','Varianza de la muestra':'=VAR.S(rango)','Curtosis':'=CURTOSIS(rango)','Coeficiente de asimetría':'=COEFICIENTE.ASIMETRIA(rango)','Rango':'=MAX(rango)-MIN(rango)','Mínimo':'=MIN(rango)','Máximo':'=MAX(rango)','Suma':'=SUMA(rango)','Cuenta':'=CONTAR(rango)','Mayor':'=K.ESIMO.MAYOR(rango; k)','Menor':'=K.ESIMO.MENOR(rango; k)','Nivel de confianza':'=INTERVALO.CONFIANZA.T(1-nivel; DESVEST.M(rango); CONTAR(rango))'};
-function edRun(){
-  const rg=$('#ed-rg').value,rot=$('#ed-rot').checked;
-  if(!rot){$('#ed-out').innerHTML=`<div class="dlg" style="max-width:420px"><div class="dh">Microsoft Excel</div><div class="db"><p class="err" style="margin:0 0 8px">Estadística descriptiva: el rango de entrada contiene datos no numéricos.</p><p style="margin:0">El rango incluye los encabezados de la fila 1. Marca <b>Rótulos en la primera fila</b>.</p></div></div>`;return}
-  const cols=[...rg].map(c=>c==='A'?['Paralelo A',EA]:['Paralelo B',EB]);edStale=false;
-  if(!$('#ed-res').checked&&!$('#ed-ic').checked&&!$('#ed-km').checked&&!$('#ed-kn').checked){$('#ed-out').innerHTML='<p class="err">Elige al menos una opción de salida (Resumen de estadísticas, Nivel de confianza o K-ésimo).</p>';return}
-  const lv=Math.min(99,Math.max(80,+$('#ed-icv').value||95)),km=Math.max(1,Math.min(40,+$('#ed-kmv').value||1)),kn=Math.max(1,Math.min(40,+$('#ed-knv').value||1));
-  const rows=a=>{const r=[];if($('#ed-res').checked){const s=[...a].sort((x,y)=>x-y),mo=mode(a);r.push(['Media',mean(a)],['Error típico',sd(a)/Math.sqrt(a.length)],['Mediana',median(a)],['Moda',mo==null?'#N/D':mo],['Desviación estándar',sd(a)],['Varianza de la muestra',varS(a)],['Curtosis',kurt(a)],['Coeficiente de asimetría',skew(a)],['Rango',s[s.length-1]-s[0]],['Mínimo',s[0]],['Máximo',s[s.length-1]],['Suma',sum(a)],['Cuenta',a.length])}
-    if($('#ed-km').checked)r.push([`Mayor (${km})`,[...a].sort((x,y)=>y-x)[km-1]]);if($('#ed-kn').checked)r.push([`Menor (${kn})`,[...a].sort((x,y)=>x-y)[kn-1]]);
-    if($('#ed-ic').checked)r.push([`Nivel de confianza(${NF.d2.format(lv).replace(/,00$/,',0')}%)`,tinv2(1-lv/100,a.length-1)*sd(a)/Math.sqrt(a.length)]);return r};
-  const R=cols.map(([n,a])=>rows(a));
-  const fmt=v=>typeof v==='number'?(Number.isInteger(v)?String(v):String(+v.toFixed(9)).replace('.',',')):v;
-  let h='<table class="xt out"><tr>'+cols.map(([n])=>`<th colspan="2">${n}</th>`).join('')+'</tr>';
-  for(let i=0;i<R[0].length;i++)h+=`<tr class="click" data-k="${esc(R[0][i][0].replace(/\s*\(.*$/,'').replace(/\(.*/,''))}">`+R.map(r=>`<td>${esc(r[i][0])}</td><td class="n">${esc(fmt(r[i][1]))}</td>`).join('')+'</tr>';
-  $('#ed-out').innerHTML=h+'</table><p style="font-size:14px;color:var(--mut)">Excel escribe valores, no fórmulas: si cambias los datos, debes repetir el análisis.</p>';
-}
-$('#ed-ok').onclick=edRun;
-$('#ed-out').addEventListener('click',e=>{const t=e.target.closest('tr[data-k]');if(!t)return;$$('#ed-out tr').forEach(x=>x.classList.toggle('hl',x===t));const k=t.dataset.k.replace('Nivel de confianza','Nivel de confianza');const key=Object.keys(EDF).find(x=>k.startsWith(x));$('#ed-fn').innerHTML=`<b>${esc(t.cells[0].textContent)}</b> con fórmula: <code>${esc(EDF[key]||'')}</code>`});
-edRun();
+/* ---------- DESCRIPTIVA ---------- */
+$('#ed-ok').onclick=()=>{const a=PA,s=[...a].sort((x,y)=>x-y),v=x=>Number.isInteger(x)?String(x):String(+x.toFixed(4)).replace('.',',');
+  const R=[['Paralelo A',''],['Media',mean(a)],['Error típico',sd(a)/Math.sqrt(a.length)],['Mediana',median(a)],['Moda',mode(a)],['Desviación estándar',sd(a)],['Varianza de la muestra',varS(a)],['Curtosis',kurt(a)],['Coeficiente de asimetría',skew(a)],['Rango',s[39]-s[0]],['Mínimo',s[0]],['Máximo',s[39]],['Suma',sum(a)],['Cuenta',a.length]];
+  $('#ed-out').style.display='block';$('#ed-out').innerHTML='<table class="otab">'+R.map(([k,x])=>`<tr><td>${k}</td><td>${x===''?'':v(x)}</td></tr>`).join('')+'</table>';$('#ed-ok').textContent='Aceptar otra vez'};
 
-/* ---------- 7 HISTOGRAMA ---------- */
-const hiData=()=>({A:PA,B:PB,W:W})[$('#hi-src').value];
-function binsAuto(a){const mn=Math.min(...a),mx=Math.max(...a),k=Math.ceil(Math.sqrt(a.length)),w=(mx-mn)/k;return Array.from({length:k},(_,i)=>+(mn+w*(i+1)).toFixed(2))}
-function upd7(){
-  const a=hiData();const txt=$('#hi-bins').value.trim();let bins,auto=false;
-  if(!txt){bins=binsAuto(a);auto=true}else{bins=txt.split(/[;\s]+/).map(s=>parseFloat(s.replace(',','.'))).filter(x=>isFinite(x));if(!bins.length){$('#hi-t').innerHTML='<p class="err">Escribe límites separados por punto y coma.</p>';return}bins=[...new Set(bins)].sort((x,y)=>x-y)}
-  const cnt=bins.map((b,i)=>a.filter(x=>x<=b&&(i?x>bins[i-1]:true)).length);cnt.push(a.filter(x=>x>bins[bins.length-1]).length);
-  let lab=bins.map(b=>fx(b));lab.push('y mayor...');
-  let C=cnt.slice(),Lb=lab.slice();
-  if($('#hi-par').checked){const o=C.map((c,i)=>[c,Lb[i]]).sort((x,y)=>y[0]-x[0]);C=o.map(x=>x[0]);Lb=o.map(x=>x[1])}
-  const acc=$('#hi-acc').checked;let s=0;
-  $('#hi-t').innerHTML='<table class="xt"><tr><th>Clase</th><th>Frecuencia</th>'+(acc?'<th>% acumulado</th>':'')+'</tr>'+C.map((c,i)=>{s+=c;return `<tr><td>${esc(Lb[i])}</td><td class="n">${c}</td>${acc?`<td class="n">${NF.pct2.format(s/a.length)}</td>`:''}</tr>`}).join('')+'</table>';
-  histo($('#hi-svg'),C,Lb.map(x=>x==='y mayor...'?'y mayor…':(auto||Lb.length>9)?x:'≤ '+x),{acc,rot:C.length>9,yt:'Frecuencia (n.º de notas)',xt:'Clase (límite superior de la nota)',y2t:acc?'% acumulado':''});
-  const mi=C.indexOf(Math.max(...C));
-  $('#hi-n').innerHTML=(auto?'Con el rango de clases vacío, Excel crea clases de igual ancho entre el mínimo y el máximo; por eso salen límites con decimales. ':'')+`La clase con más notas es <b>${esc(Lb[mi])}</b> (${C[mi]} de ${a.length}). Con fórmula: <code>=FRECUENCIA(A2:A41; clases)</code>.`;
-}
-const hiSl=()=>{const st=+$('#hi-s').value,w=+$('#hi-w').value,b=[];$('#hi-sv').textContent=st;$('#hi-wv').textContent=w;for(let x=st+w;x<20+w;x+=w)b.push(Math.min(20,x));$('#hi-bins').value=[...new Set(b)].join(';');upd7()};
-['#hi-s','#hi-w'].forEach(id=>$(id).oninput=hiSl);$('#hi-emp').onclick=()=>{$('#hi-bins').value='';upd7()};$('#hi-sv').textContent=6;$('#hi-wv').textContent=2;
-$('#hi-svg').addEventListener('click',e=>{const r=e.target.closest('rect[data-bi]');if(!r)return;const i=+r.dataset.bi;$$('#hi-t tr').forEach((t,j)=>t.classList.toggle('hl',j===i+1));const row=$$('#hi-t tr')[i+1];row&&row.scrollIntoView({block:'nearest'});toast(row?`Clase ${row.cells[0].textContent}: ${row.cells[1].textContent} notas`:'')});
-['#hi-src','#hi-par','#hi-acc'].forEach(id=>$(id).onchange=upd7);$('#hi-bins').oninput=upd7;RO($('#hi-svg'),upd7);onShow.histograma=upd7;
+/* ---------- HISTOGRAMA ---------- */
+function drawHist(){const w=+$('#hi-w').value;$('#hi-wv').textContent=w+(w===1?' punto':' puntos');const bins=[];for(let x=6+w;x<20+w;x+=w)bins.push(Math.min(20,x));const B=[...new Set(bins)];
+  const c=B.map((b,i)=>PA.filter(x=>x<=b&&(i?x>B[i-1]:true)).length),lab=B.map((b,i)=>i?(B[i-1]+1===b?String(b):`${B[i-1]+1}–${b}`):`≤${b}`),mi=c.indexOf(Math.max(...c));
+  $('#hi-r').textContent=`${lab[mi]}: ${c[mi]} notas`;
+  const svg=$('#hi-svg'),[W,H]=sz(svg);if(!W)return;const L=50,R=20,T=40,Bm=60,pw=W-L-R,ph=H-T-Bm,mx=Math.max(...c)+2,bw=pw/c.length,Y=v=>T+ph-ph*v/mx;let o='';
+  for(let v=0;v<=mx;v+=Math.ceil(mx/5))o+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${GR}"/>`+T_(L-8,Y(v)+5,v,{a:'end',c:MU});
+  c.forEach((v,i)=>{const x=L+bw*i+bw*.08,ww=bw*.84;o+=`<rect x="${x}" y="${Y(v)}" width="${ww}" height="${Y(0)-Y(v)}" rx="8" fill="${i===mi?O1:G1}"/>`+T_(x+ww/2,Y(v)-10,v,{a:'middle',w:700,s:20});if(c.length<=12||i%2===0)o+=T_(x+ww/2,Y(0)+26,lab[i],{a:'middle',c:MU,s:15})});
+  o+=T_(L+pw/2,H-10,'Grupo de notas · la altura es cuántos estudiantes (de 40)',{a:'middle',c:MU,s:15});svg.innerHTML=o}
+$('#hi-w').oninput=drawHist;RO($('#hi-svg'),drawHist);onShow.histograma=drawHist;
 
-/* ---------- 8 TIEMPO ---------- */
-const TIC={ah:{n:12,r:.06,pv:0,p:-100,u:'vf',t:'Ahorras $100 cada mes durante 12 meses al 6 % anual. Salen pagos (−) y al final entra el VF (+).'},pr:{n:12,r:.12,pv:2000,fv:0,u:'pago',t:'El banco te entrega $2.000 hoy (+). Luego salen 12 cuotas (−) hasta que el saldo final (vf) es 0.'},in:{n:12,r:.08,pv:-5000,p:0,u:'vf',t:'Depositas $5.000 hoy (−) a 12 meses al 8 % anual; no hay pagos y al final recibes el VF (+).'}};
-let tiC='ah',tiT=0,tiU='vf';
-const NPERt=(r,p,pv,fv,t)=>{const a=p*(1+r*t),num=a-fv*r,den=a+pv*r;return num/den>0?Math.log(num/den)/Math.log(1+r):NaN};
-const TASAt=(n,p,pv,fv,t)=>{let r=.01;for(let i=0;i<200;i++){const g=x=>pv*P(1+x,n)+p*(1+x*t)*(P(1+x,n)-1)/x+fv;const y=g(r),d=(g(r+1e-7)-y)/1e-7,r2=r-y/d;if(!isFinite(r2))return NaN;if(Math.abs(r2-r)<1e-12)return r2;r=Math.max(r2,-.99)}return r};
-function upd8(){
-  const c=TIC[tiC],r=c.r/12,n=c.n;let pv=c.pv,p=c.p,fv=c.fv;
-  if(fv==null)fv=VF(r,n,p,pv,tiT);if(p==null)p=PAGO(r,n,pv,fv,tiT);
-  const num=v=>String(Math.round(v*100)/100).replace('.',',');
-  const FN={vf:`=VF(${fx(c.r*100)}%/12; ${n}; ${num(p)}; ${num(pv)}; ${tiT})`,va:`=VA(${fx(c.r*100)}%/12; ${n}; ${num(p)}; ${num(fv)}; ${tiT})`,pago:`=PAGO(${fx(c.r*100)}%/12; ${n}; ${num(pv)}; ${num(fv)}; ${tiT})`,nper:`=NPER(${fx(c.r*100)}%/12; ${num(p)}; ${num(pv)}; ${num(fv)}; ${tiT})`,tasa:`=TASA(${n}; ${num(p)}; ${num(pv)}; ${num(fv)}; ${tiT})`};
-  const RES={vf:VF(r,n,p,pv,tiT),va:VA(r,n,p,fv,tiT),pago:p===0&&tiC==='in'?0:PAGO(r,n,pv,fv,tiT),nper:p===0?Math.log(-fv/pv)/Math.log(1+r):NPERt(r,p,pv,fv,tiT),tasa:TASAt(n,p,pv,fv,tiT)};
-  const A=[['tasa',NF.pct2.format(r),'Interés por periodo. Anual ÷ 12 si los pagos son mensuales.'],['nper',n,'Número total de pagos o periodos.'],['pago',f('cur2',p),'Pago fijo de cada periodo.'],['va',f('cur2',pv),'Valor actual: lo que pasa hoy.'],['vf',f('cur2',fv),'Valor futuro: lo que queda al final.'],['tipo',tiT,tiT?'1: pagos al inicio de cada periodo.':'0 u omitido: pagos al final.']];
-  $('#ti-a').innerHTML=A.map(([k,v,d])=>`<div class="arg${k===tiU?' unk':''}"${k!=='tipo'?` data-u="${k}" role="button" tabindex="0"`:''}><b>${k}${k===tiU?' = ?':''}</b> <em>${v}</em><p>${k===tiU?'Lo calcula la función '+k.toUpperCase()+'.':d}</p></div>`).join('');
-  const rv=RES[tiU];$('#ti-fx').textContent=FN[tiU]+'  →  '+(tiU==='tasa'?NF.pct2.format(rv):tiU==='nper'?NF.d2.format(rv):f('cur2',rv));
-  $('#ti-n').textContent=c.t;
-  const svg=$('#ti-svg'),Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;
-  const L=70,Rr=60,mid=H/2,X=i=>L+(Wd-L-Rr)*i/n;const mxa=Math.max(Math.abs(pv),Math.abs(fv),Math.abs(p)*3,1),sc=v=>Math.sign(v)*Math.max(18,Math.sqrt(Math.abs(v)/mxa)*(mid-56));
-  let o=`<line x1="${L}" x2="${Wd-Rr}" y1="${mid}" y2="${mid}" stroke="var(--mut)" stroke-width="2"/>`;
-  for(let i=0;i<=n;i++)o+=`<line x1="${X(i)}" x2="${X(i)}" y1="${mid-6}" y2="${mid+6}" stroke="var(--mut)"/><text x="${X(i)}" y="${H-36}" text-anchor="middle" style="fill:var(--mut)">${i}</text>`;
-  const arrow=(i,v,lb,dx=0)=>{if(!v)return '';const x=X(i)+dx,h=sc(v),y2=mid-h,col=v>0?'var(--g)':'var(--ac)',hd=v>0?-1:1;return `<line x1="${x}" x2="${x}" y1="${mid}" y2="${y2}" stroke="${col}" stroke-width="4"/><path d="M${x-7},${y2-hd*10} L${x+7},${y2-hd*10} L${x},${y2}Z" fill="${col}"/>`+(lb?`<text x="${x}" y="${y2+(v>0?-10:22)}" text-anchor="middle" font-weight="700" style="fill:${col}">${lb}</text>`:'')};
-  o+=arrow(0,pv,pv?'va '+short(pv)+(tiU==='va'?' ?':''):'',-8);
-  if(p)for(let i=1;i<=n;i++){const k=tiT?i-1:i;o+=arrow(k,p,i===1?'pago '+short(p)+(tiU==='pago'?' ?':''):'',k===0||k===n?8:0)}
-  o+=arrow(n,fv,Math.abs(fv)>.5?'vf '+short(fv)+(tiU==='vf'?' ?':''):'',-8);
-  o+=`<text x="${L}" y="${H-10}" style="fill:var(--mut)">Periodo (meses) →</text><text x="${Wd-Rr}" y="20" text-anchor="end" style="fill:var(--g)" font-weight="700">↑ entra dinero (+)</text><text x="${Wd-Rr}" y="${H-10}" text-anchor="end" style="fill:var(--ac)" font-weight="700">↓ sale dinero (−)</text>`;
-  svg.innerHTML=o;
-}
-segBind('#ti-seg',v=>{tiC=v;tiU=TIC[v].u;upd8()});
-$('#ti-a').addEventListener('click',e=>{const d=e.target.closest('[data-u]');if(d){tiU=d.dataset.u;upd8()}});
-$('#ti-a').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const d=e.target.closest('[data-u]');if(d){e.preventDefault();tiU=d.dataset.u;upd8()}}});segBind('#ti-tp',v=>{tiT=+v;upd8()});RO($('#ti-svg'),upd8);onShow.tiempo=upd8;
+/* ---------- SIGNOS ---------- */
+let banco=false;
+function drawSg(){const svg=$('#sg-svg'),[W,H]=sz(svg);$('#sg-b').classList.toggle('on',banco);$('#sg-b').textContent=banco?'Ver desde ti':'Ver desde el banco';if(!W)return;
+  const mid=H/2,arr=(x,up,col,lab,val)=>{const y2=up?mid-200:mid+200,h=up?-1:1;return `<line x1="${x}" x2="${x}" y1="${mid}" y2="${y2-h*20}" stroke="${col}" stroke-width="14" stroke-linecap="round"/><path d="M${x-30},${y2-h*26} L${x+30},${y2-h*26} L${x},${y2+h*8}Z" fill="${col}"/>`+T_(x,up?y2-30:y2+52,val,{a:'middle',c:col,w:800,s:34})+T_(x,up?y2-70:y2+86,lab,{a:'middle',c:MU,s:18})};
+  let o=`<line x1="40" x2="${W-40}" y1="${mid}" y2="${mid}" stroke="${MU}" stroke-width="3"/>`+T_(40,mid-14,'hoy',{c:MU})+T_(W-40,mid-14,'meses →',{a:'end',c:MU});
+  o+=arr(W*.28,!banco,banco?O1:G2,banco?'el banco presta':'recibes el préstamo',banco?'−15.000':'+15.000');
+  o+=arr(W*.68,banco,banco?G2:O1,banco?'el banco cobra':'pagas la cuota',banco?'+326':'−326');
+  svg.innerHTML=o}
+$('#sg-b').onclick=()=>{banco=!banco;drawSg()};RO($('#sg-svg'),drawSg);onShow.signos=drawSg;
 
-/* ---------- 9 VF / VA ---------- */
-let vfM='vf';
-function upd9(){
-  const ra=+$('#vf-r').value/100,y=+$('#vf-y').value,p=+$('#vf-p').value,v0=+$('#vf-0').value,g=+$('#vf-g').value,r=ra/12,n=y*12;
-  $('#vf-rv').textContent=NF.d2.format(ra*100)+' %';$('#vf-yv').textContent=y+' años';$('#vf-pv').textContent=f('cur',p);$('#vf-0v').textContent=f('cur',v0);$('#vf-gv').textContent=f('cur',g);
-  $('#vf-row0').hidden=vfM==='va';$('#vf-rowm').hidden=vfM==='vf';
-  const tasa=`${fx(ra*100)}%/12`;let yrs=[];
-  if(vfM==='vf'){const v=VF(r,n,-p,-v0);$('#vf-lab').textContent=`Tendrás al final de ${y} años`;$('#vf-big').textContent=f('cur2',v);$('#vf-big').className='big';
-    $('#vf-fx').textContent=`=VF(${tasa}; ${y}*12; -${p}; -${v0})`;
-    const ap=v0+p*n;$('#vf-n').innerHTML=`Aportaste <b>${f('cur',ap)}</b> y los intereses suman <b style="color:var(--ac)">${f('cur',v-ap)}</b>. Aporte y depósito van en negativo porque salen de tu bolsillo; por eso VF sale positivo.`;
-    for(let k=1;k<=y;k++){const vv=VF(r,k*12,-p,-v0),a=v0+p*12*k;yrs.push([a,vv-a])}}
-  else{const v=VA(r,n,-p,g);$('#vf-lab').textContent=`Debes depositar hoy para llegar a ${f('cur',g)}`;$('#vf-big').textContent=v>0?f('cur2',0):f('cur2',v);$('#vf-big').className='big'+(v<0?' neg':'');
-    $('#vf-fx').textContent=`=VA(${tasa}; ${y}*12; -${p}; ${g})`;
-    $('#vf-n').innerHTML=v>0?`Con ${f('cur',p)} al mes ya superas la meta sin depósito inicial: VA da positivo (${f('cur2',v)}), así que no necesitas depositar nada.`:`El resultado sale <b style="color:var(--ac)">negativo</b>: es dinero que sale hoy de tu bolsillo. Sumando ${f('cur',p)} al mes llegas a ${f('cur',g)}.`;
-    const d=Math.max(0,-v);for(let k=1;k<=y;k++){const vv=VF(r,k*12,-p,-d),a=d+p*12*k;yrs.push([a,vv-a])}}
-  const svg=$('#vf-svg'),Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;
-  const L=86,R=14,T=28,B=50,pw=Wd-L-R,ph=H-T-B,mx=nice(Math.max(...yrs.map(x=>x[0]+x[1]),1)),bw=pw/yrs.length;let o='';
-  for(let i=0;i<=4;i++){const yy=T+ph-ph*i/4;o+=`<line x1="${L}" x2="${Wd-R}" y1="${yy}" y2="${yy}" stroke="var(--ln)"/><text x="${L-6}" y="${yy+5}" text-anchor="end">${short(mx*i/4)}</text>`}
-  if(vfM==='va')o+=`<line x1="${L}" x2="${Wd-R}" y1="${T+ph-ph*g/mx}" y2="${T+ph-ph*g/mx}" stroke="var(--ink)" stroke-dasharray="6 4" stroke-width="2"/><text x="${L+6}" y="${T+ph-ph*g/mx-6}" font-weight="700">Meta</text>`;
-  yrs.forEach(([a,i],k)=>{const x=L+bw*k+bw*.12,w=bw*.76,ha=ph*a/mx,hi=ph*Math.max(0,i)/mx;o+=`<rect data-y="${k+1}" x="${x}" y="${T}" width="${w}" height="${ph}" fill="transparent" style="cursor:pointer"/><rect x="${x}" y="${T+ph-ha}" width="${w}" height="${ha}" fill="url(#gG)" pointer-events="none"><title>Año ${k+1}: aportado ${f('cur',a)}</title></rect><rect x="${x}" y="${T+ph-ha-hi}" width="${w}" height="${hi}" fill="url(#gA)" pointer-events="none"><title>Año ${k+1}: intereses ${f('cur',i)}</title></rect>`;if(yrs.length<=15||k%2===0||k===yrs.length-1)o+=`<text x="${x+w/2}" y="${H-28}" text-anchor="middle">${k+1}</text>`});
-  {const [a,i]=yrs[yrs.length-1],xe=L+bw*(yrs.length-1)+bw*.5;o+=note(Math.min(xe,Wd-R-4),T+ph-ph*(a+i)/mx-8,'Total '+short(a+i),xe>Wd-120?'end':'middle')}
-  o+=yTit('Dinero acumulado',T,ph)+xTit('Año',L+pw/2,H-6);
-  svg.innerHTML=o;
-}
-segBind('#vf-m',v=>{vfM=v;upd9()});
-$('#vf-svg').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;const k=+b.dataset.y,ra=+$('#vf-r').value/100,p=+$('#vf-p').value,r=ra/12;let d=vfM==='vf'?+$('#vf-0').value:Math.max(0,-VA(r,+$('#vf-y').value*12,-p,+$('#vf-g').value));const v=VF(r,k*12,-p,-d);
-  $('#vf-y2').innerHTML=`Al final del año <b>${k}</b>: <code>=VF(${fx(ra*100)}%/12; ${k}*12; -${p}; -${Math.round(d)})</code> = <b style="color:var(--ink)">${f('cur2',v)}</b>`});['#vf-r','#vf-y','#vf-p','#vf-0','#vf-g'].forEach(id=>$(id).oninput=upd9);RO($('#vf-svg'),upd9);onShow.vfva=upd9;
+/* ---------- VF ---------- */
+function drawVF(){const p=+$('#vf-p').value,r=.06/12,v=VF(r,120,-p);$('#vf-pv').textContent=f('cur',p);$('#vf-r').textContent=f('cur',v);$('#vf-f').textContent=`=VF(6%/12; 10*12; -${p})`;
+  $('#vf-tip').innerHTML=`Tú pones <b>${f('cur',p*120)}</b>; el interés agrega <b style="color:#c2410c">${f('cur',v-p*120)}</b>.`;
+  const svg=$('#vf-svg'),[W,H]=sz(svg);if(!W)return;const L=80,R=20,T=40,B=60,pw=W-L-R,ph=H-T-B,yr=Array.from({length:10},(_,k)=>[p*12*(k+1),VF(r,12*(k+1),-p)]),mx=nice(yr[9][1]),bw=pw/10,Y=x=>T+ph-ph*x/mx;let o='';
+  for(let i=0;i<=4;i++){const x=mx*i/4;o+=`<line x1="${L}" x2="${W-R}" y1="${Y(x)}" y2="${Y(x)}" stroke="${GR}"/>`+T_(L-8,Y(x)+5,short(x),{a:'end',c:MU})}
+  yr.forEach(([a,t],k)=>{const x=L+bw*k+bw*.15,w=bw*.7;o+=`<rect x="${x}" y="${Y(a)}" width="${w}" height="${Y(0)-Y(a)}" fill="${G1}"/><rect x="${x}" y="${Y(t)}" width="${w}" height="${Y(a)-Y(t)}" fill="${O1}"/>`+T_(x+w/2,Y(0)+26,k+1,{a:'middle',c:MU})});
+  o+=T_(L+pw/2,H-10,'Año',{a:'middle',c:MU,s:15})+`<rect x="${L+10}" y="${T}" width="16" height="16" fill="${G1}"/>`+T_(L+32,T+14,'lo que pones')+`<rect x="${L+170}" y="${T}" width="16" height="16" fill="${O1}"/>`+T_(L+192,T+14,'lo que gana el interés');
+  svg.innerHTML=o}
+$('#vf-p').oninput=drawVF;RO($('#vf-svg'),drawVF);onShow.vf=drawVF;
 
-/* ---------- 10 PAGO ---------- */
-function upd10(){
-  const v=+$('#pa-v').value,ra=+$('#pa-r').value/100,n=+$('#pa-n').value,r=ra/12;$('#pa-k').max=n;let k=Math.min(+$('#pa-k').value,n);$('#pa-k').value=k;
-  $('#pa-vv').textContent=f('cur',v);$('#pa-rv').textContent=NF.d2.format(ra*100)+' %';$('#pa-nv').textContent=n+' meses';$('#pa-kv').textContent='n.º '+k;
-  const p=PAGO(r,n,v),ip=PAGOINT(r,k,n,v),pp=PAGOPRIN(r,k,n,v),t=`${fx(ra*100)}%/12`;
-  const saldo=v*P(1+r,k)+p*(P(1+r,k)-1)/r;
-  $('#pa-k3').innerHTML=`<div class="kpi" style="grid-column:1/-1"><small>Cuota mensual fija</small><b style="color:var(--ac)">${f('cur2',p)}</b><code>=PAGO(${t}; ${n}; ${v})</code></div><div class="kpi"><small>Interés de la cuota ${k}</small><b style="color:var(--ac)">${f('cur2',ip)}</b><code>=PAGOINT(${t}; ${k}; ${n}; ${v})</code></div><div class="kpi"><small>Capital de la cuota ${k}</small><b style="color:var(--g)">${f('cur2',pp)}</b><code>=PAGOPRIN(${t}; ${k}; ${n}; ${v})</code></div>`;
-  const rowsT=[];for(let i=Math.max(1,k-2);i<=Math.min(n,Math.max(1,k-2)+4);i++){const sl=v*P(1+r,i)+p*(P(1+r,i)-1)/r;rowsT.push(`<tr class="${i===k?'hl':''} click" data-k="${i}"><td>${i}</td><td class="n">${f('cur2',-p)}</td><td class="n" style="color:var(--ac)">${f('cur2',-PAGOINT(r,i,n,v))}</td><td class="n" style="color:var(--g)">${f('cur2',-PAGOPRIN(r,i,n,v))}</td><td class="n">${f('cur2',Math.max(0,sl))}</td></tr>`)}
-  $('#pa-tb').innerHTML='<tr><th>Cuota</th><th>Pago</th><th>Interés</th><th>Capital</th><th>Saldo</th></tr>'+rowsT.join('');
-  $('#pa-n2').innerHTML=`Saldo tras la cuota ${k}: <b>${f('cur2',Math.max(0,saldo))}</b> · Intereses totales: <b style="color:var(--ac)">${f('cur',-p*n-v)}</b>`;
-  const svg=$('#pa-svg'),Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;
-  const L=84,R=14,T=16,B=50,pw=Wd-L-R,ph=H-T-B,mx=nice(-p),bw=pw/n;let o='';
-  for(let i=0;i<=4;i++){const yy=T+ph-ph*i/4;o+=`<line x1="${L}" x2="${Wd-R}" y1="${yy}" y2="${yy}" stroke="var(--ln)"/><text x="${L-6}" y="${yy+5}" text-anchor="end">${short(mx*i/4)}</text>`}
-  for(let i=1;i<=n;i++){const a=-PAGOINT(r,i,n,v),b=-PAGOPRIN(r,i,n,v),x=L+bw*(i-1),w=Math.max(1,bw-1),hb=ph*b/mx,ha=ph*a/mx,sel=i===k;
-    o+=`<g data-k="${i}" style="cursor:pointer" opacity="${sel?1:.78}"><rect x="${x}" y="${T}" width="${bw}" height="${ph}" fill="transparent"/><rect x="${x}" y="${T+ph-hb}" width="${w}" height="${hb}" fill="url(#gG)"/><rect x="${x}" y="${T+ph-hb-ha}" width="${w}" height="${ha}" fill="url(#gA)"/><title>Cuota ${i}: interés ${f('cur2',a)} · capital ${f('cur2',b)}</title></g>`;
-    if(sel)o+=`<rect x="${x-2}" y="${T+ph-hb-ha-2}" width="${w+4}" height="${hb+ha+4}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
-    if(i===1||i%12===0)o+=`<text x="${x+bw/2}" y="${H-28}" text-anchor="middle">${i}</text>`}
-  const yTop=T+ph-ph*(-p)/mx;o+=note(L+8,yTop-30,'Al inicio: mucho interés (naranja)','start','#ff8a4c')+note(Wd-R-4,yTop-12,'Al final: casi todo es capital (verde)','end','#4ade80');
-  o+=yTit('Valor de la cuota',T,ph)+xTit('Número de cuota (mes)',L+pw/2,H-6);
-  svg.innerHTML=o;
-}
-['#pa-v','#pa-r','#pa-n','#pa-k'].forEach(id=>$(id).oninput=upd10);RO($('#pa-svg'),upd10);onShow.pago=upd10;
-$('#pa-tb').addEventListener('click',e=>{const t=e.target.closest('tr[data-k]');if(t){$('#pa-k').value=t.dataset.k;upd10()}});
-$('#pa-svg').addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g){$('#pa-k').value=g.dataset.k;upd10()}});
+/* ---------- VA ---------- */
+function drawVA(){const g=+$('#va-g').value,v=VA(.08,5,0,g);$('#va-gv').textContent=f('cur',g);$('#va-r').textContent=f('cur',v);$('#va-f').textContent=`=VA(8%; 5; 0; ${g})`;
+  const svg=$('#va-svg'),[W,H]=sz(svg);if(!W)return;const T=60,B=80,ph=H-T-B,Y=x=>T+ph-ph*x/g,bw=Math.min(180,W*.25),x1=W*.25-bw/2,x2=W*.72-bw/2;let o='';
+  o+=`<rect x="${x1}" y="${Y(-v)}" width="${bw}" height="${Y(0)-Y(-v)}" rx="12" fill="${O1}"/><rect x="${x2}" y="${T}" width="${bw}" height="${ph}" rx="12" fill="${G1}"/>`;
+  o+=T_(x1+bw/2,Y(-v)-14,f('cur',-v),{a:'middle',w:800,s:28,c:'#c2410c'})+T_(x2+bw/2,T-14,f('cur',g),{a:'middle',w:800,s:28,c:G2})+T_(x1+bw/2,H-B+34,'Hoy depositas',{a:'middle',c:MU,s:18})+T_(x2+bw/2,H-B+34,'En 5 años tienes',{a:'middle',c:MU,s:18});
+  o+=`<path d="M${x1+bw+16},${Y(-v)+30} C ${W*.5},${Y(-v)-40} ${W*.5},${T+40} ${x2-20},${T+60}" fill="none" stroke="${MU}" stroke-width="3" stroke-dasharray="8 6"/>`+T_(W*.485,(Y(-v)+T)/2,'+ 8 % al año',{a:'middle',c:MU,w:700,s:18});svg.innerHTML=o}
+$('#va-g').oninput=drawVA;RO($('#va-svg'),drawVA);onShow.va=drawVA;
 
-/* ---------- 11 NPER / TASA ---------- */
-function upd11(){
-  const v=+$('#np-v').value,ra=+$('#np-r').value/100,p=+$('#np-p').value,r=ra/12;
-  $('#np-vv').textContent=f('cur',v);$('#np-rv').textContent=NF.d2.format(ra*100)+' %';$('#np-pv').textContent=f('cur',p);
-  const n=NPER(r,-p,v);$('#np-fx').textContent=`=NPER(${fx(ra*100)}%/12; -${p}; ${v})`;
-  if(!isFinite(n)){$('#np-big').innerHTML='<span class="err">#¡NUM!</span>';$('#np-n').innerHTML=`El pago no alcanza ni para el interés del mes (${f('cur2',v*r)}): la deuda nunca se termina de pagar.`}
-  else{$('#np-big').textContent=NF.d2.format(n);$('#np-n').innerHTML=`Unos <b>${Math.ceil(n)} meses</b> (${NF.d2.format(n/12)} años). Pagarías en total ${f('cur',p*n)}, es decir <b style="color:var(--ac)">${f('cur',p*n-v)}</b> de intereses. Sube el pago y mira cuánto se acorta.`}
-  const tv=+$('#ta-v').value,tn=+$('#ta-n').value,tp=+$('#ta-p').value;$('#ta-vv').textContent=f('cur',tv);$('#ta-nv').textContent=tn+' cuotas';$('#ta-pv').textContent=f('cur',tp);
-  $('#ta-fx').textContent=`=TASA(${tn}; -${tp}; ${tv})`;
-  if(tp*tn<=tv){$('#ta-m').innerHTML=tp*tn===tv?'0,00 %':'<span class="err">#¡NUM!</span>';$('#ta-a').textContent='—';$('#ta-n2').innerHTML=tp*tn<tv?'Las cuotas suman menos que el precio: no hay una tasa que lo explique.':'Las cuotas suman lo mismo que el precio: crédito sin intereses.';return}
-  const t=TASA(tn,-tp,tv);$('#ta-m').textContent=f('pct2',t);$('#ta-a').textContent=f('pct2',t*12);
-  $('#ta-n2').innerHTML=`Pagas ${f('cur',tp*tn)} por algo que cuesta ${f('cur',tv)} de contado: <b style="color:var(--ac)">${f('cur',tp*tn-tv)}</b> extra. Eso equivale a un crédito al <b>${f('pct2',t*12)}</b> anual.`;
-}
-function npDraw(){const svg=$('#np-svg'),Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;
-  const v=+$('#np-v').value,r=+$('#np-r').value/1200,p=+$('#np-p').value,n=NPER(r,-p,v),N=isFinite(n)?Math.ceil(n):60;
-  const sal=[v];for(let k=1;k<=N&&k<=360;k++){sal.push(Math.max(0,sal[k-1]*(1+r)-p))}
-  const L=80,Rr=14,T=26,B=40,pw=Wd-L-Rr,ph=H-T-B,mx=nice(Math.max(...sal)),X=k=>L+pw*k/(sal.length-1||1),Y=y=>T+ph-ph*y/mx;let o='';
-  for(let i=0;i<=2;i++){const y=T+ph-ph*i/2;o+=`<line x1="${L}" x2="${Wd-Rr}" y1="${y}" y2="${y}" stroke="var(--ln)"/><text x="${L-6}" y="${y+5}" text-anchor="end">${short(mx*i/2)}</text>`}
-  o+=`<polygon points="${L},${T+ph} ${sal.map((y,k)=>X(k)+','+Y(y)).join(' ')} ${X(sal.length-1)},${T+ph}" fill="url(#aA)"/><polyline points="${sal.map((y,k)=>X(k)+','+Y(y)).join(' ')}" fill="none" stroke="var(--ac)" stroke-width="3"/>`;
-  o+=`<text x="${L+6}" y="${T-8}" style="fill:var(--mut)">Saldo de la deuda mes a mes${isFinite(n)?'':' (no baja)'}</text><text x="${Wd-Rr}" y="${H-8}" text-anchor="end">${isFinite(n)?'deuda en 0 en el mes '+N:'60 meses'}</text><text x="${L}" y="${H-8}">mes 0</text>`+yTit('Lo que debes',T,ph)+xTit('Meses →',L+pw/2,H-8);svg.innerHTML=o}
-function taDraw(){const svg=$('#ta-svg'),Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;
-  const tv=+$('#ta-v').value,tt=+$('#ta-n').value*+$('#ta-p').value,mx=Math.max(tv,tt),L=130,Rr=90,bh=Math.min(56,(H-40)/2.6),y1=H/2-bh-8,y2=H/2+8,w=x=>(Wd-L-Rr)*x/mx;
-  svg.innerHTML=`<text x="${L-10}" y="${y1+bh/2+5}" text-anchor="end">De contado</text><rect x="${L}" y="${y1}" width="${w(tv)}" height="${bh}" fill="url(#gGh)" rx="8"/><text x="${L+w(tv)+8}" y="${y1+bh/2+5}" font-weight="700">${f('cur',tv)}</text>`+
-  `<text x="${L-10}" y="${y2+bh/2+5}" text-anchor="end">En cuotas</text><rect x="${L}" y="${y2}" width="${w(Math.min(tv,tt))}" height="${bh}" fill="url(#gGh)" rx="8"/>${tt>tv?`<rect x="${L+w(tv)}" y="${y2}" width="${w(tt-tv)}" height="${bh}" fill="var(--ac)"/>`:''}<text x="${L+w(tt)+8}" y="${y2+bh/2+5}" font-weight="700">${f('cur',tt)}</text>${tt>tv?note(L+w(tv)+w(tt-tv)/2,y2+bh+24,'↑ lo extra que pagas: '+f('cur',tt-tv),'middle','#ff8a4c'):''}`}
-const u11=()=>{upd11();npDraw();taDraw()};
-['#np-v','#np-r','#np-p','#ta-v','#ta-n','#ta-p'].forEach(id=>$(id).oninput=u11);RO($('#np-svg'),npDraw);RO($('#ta-svg'),taDraw);upd11();onShow.npertasa=u11;
+/* ---------- PAGO ---------- */
+function drawPago(){const v=+$('#pa-v').value,p=PAGO(.11/12,60,v);$('#pa-vv').textContent=f('cur',v);$('#pa-r').textContent=f('cur2',p);$('#pa-f').textContent=`=PAGO(11%/12; 60; ${v})`;
+  const svg=$('#pa-svg'),[W,H]=sz(svg);if(!W)return;const cols=10,rows=6,gap=10,cw=(W-40-gap*(cols-1))/cols,ch=Math.min(70,(H-120-gap*(rows-1))/rows);let o='';
+  for(let i=0;i<60;i++){const x=20+(i%cols)*(cw+gap),y=40+Math.floor(i/cols)*(ch+gap);o+=`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="10" fill="${O1}" opacity="${.55+.45*(1-i/60)}"/>`+T_(x+cw/2,y+ch/2+6,i+1,{a:'middle',c:'#fff',w:700,s:15,ns:1})}
+  o+=T_(W/2,40+rows*(ch+gap)+30,`60 cuotas de ${f('cur2',-p)} · total ${f('cur',-p*60)}`,{a:'middle',w:800,s:24});svg.innerHTML=o}
+$('#pa-v').oninput=drawPago;RO($('#pa-svg'),drawPago);onShow.pago=drawPago;
 
-/* ---------- 12 VNA / TIR ---------- */
-let FL=[-10000,2500,3000,3500,3500,3000];
-$('#vn-f').innerHTML=FL.map((v,i)=>`<label>Año ${i}<input type="number" step="100" value="${v}" data-i="${i}" class="${v<0?'neg':''}" aria-label="Flujo del año ${i}"></label>`).join('');
-$('#vn-f').addEventListener('input',e=>{const t=e.target.closest('[data-i]');if(!t)return;FL[+t.dataset.i]=+t.value||0;t.classList.toggle('neg',FL[+t.dataset.i]<0);upd12()});
-function upd12(){
-  const r=+$('#vn-r').value/100,bad=$('#vn-bad').checked;$('#vn-rv').textContent=NF.d2.format(r*100)+' %';
-  const van=FL[0]+VNA(r,FL.slice(1)),wrong=VNA(r,FL),tir=TIR(FL);
-  $('#vn-k').innerHTML=`<div class="kpi"><small>VAN correcto</small><b style="color:${van>=0?'var(--g)':'var(--ac)'}">${f('cur2',van)}</b><code>=B1+VNA(${fx(r*100)}%; B2:B6)</code></div><div class="kpi"><small>TIR</small><b>${isFinite(tir)?f('pct2',tir):'#¡NUM!'}</b><code>=TIR(B1:B6)</code></div>`+(bad?`<div class="kpi" style="grid-column:1/-1;border-color:var(--ac)"><small>Error común: =VNA(${fx(r*100)}%; B1:B6)</small><b style="color:var(--ac)">${f('cur2',wrong)}</b><code>Descuenta también el año 0: subestima el VAN en ${f('cur2',van-wrong)}</code></div>`:'');
-  $('#vn-n').innerHTML=!isFinite(tir)?'Con estos flujos no hay una TIR (el VAN no cruza el cero).':van>=0?`VAN positivo: con ${NF.d2.format(r*100)} % el proyecto <b style="color:var(--g)">crea valor</b>. Conviene mientras tu tasa sea menor que la TIR (${f('pct2',tir)}).`:`VAN negativo: con ${NF.d2.format(r*100)} % el proyecto <b style="color:var(--ac)">destruye valor</b>. Tu tasa supera la TIR (${f('pct2',tir)}).`;
-  const svg=$('#vn-svg'),Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;
-  const L=90,R=20,T=24,B=54,pw=Wd-L-R,ph=H-T-B,rates=Array.from({length:81},(_,i)=>i*.005),vals=rates.map(x=>FL[0]+VNA(x,FL.slice(1)));
-  const ymax=nice(Math.max(...vals.map(Math.abs),1)),X=x=>L+pw*x/.4,Y=v=>T+ph/2-ph/2*v/ymax;let o='';
-  for(let i=-2;i<=2;i++){const v=ymax*i/2,y=Y(v);o+=`<line x1="${L}" x2="${Wd-R}" y1="${y}" y2="${y}" stroke="${i?'var(--ln)':'var(--mut)'}" stroke-width="${i?1:2}"/><text x="${L-6}" y="${y+5}" text-anchor="end">${short(v)}</text>`}
-  for(let i=0;i<=8;i++)o+=`<text x="${X(i*.05)}" y="${H-30}" text-anchor="middle">${i*5}%</text>`;
-  const cpts=rates.map((x,i)=>X(x)+','+Y(Math.max(-ymax,Math.min(ymax,vals[i])))).join(' ');
-  const pp=rates.map((x,i)=>X(x)+','+Y(Math.max(0,Math.min(ymax,vals[i])))).join(' '),pn=rates.map((x,i)=>X(x)+','+Y(Math.min(0,Math.max(-ymax,vals[i])))).join(' ');
-  o+=`<polygon points="${X(0)},${Y(0)} ${pp} ${X(.4)},${Y(0)}" fill="url(#aG)"/><polygon points="${X(0)},${Y(0)} ${pn} ${X(.4)},${Y(0)}" fill="#ff8a4c" opacity=".18"/>`;
-  o+=`<polygon points="0,0" fill="none"/><polyline points="${cpts}" fill="none" stroke="#4ade80" color="#4ade80" stroke-width="4" stroke-linecap="round"/>`;
-  if(isFinite(tir)&&tir>=0&&tir<=.4)o+=`<circle cx="${X(tir)}" cy="${Y(0)}" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="${X(tir)}" y="${Y(0)+28}" text-anchor="middle" font-weight="700">TIR ${f('pct',tir)}</text>`;
-  o+=`<line x1="${X(r)}" x2="${X(r)}" y1="${T}" y2="${T+ph}" stroke="var(--ac)" stroke-dasharray="6 4" stroke-width="2"/><circle cx="${X(r)}" cy="${Y(Math.max(-ymax,Math.min(ymax,van)))}" r="7" fill="var(--ac)"/><text x="${X(r)+10}" y="${Y(Math.max(-ymax,Math.min(ymax,van)))-10}" font-weight="700" style="fill:var(--ac)">VAN ${short(van)}</text>`;
-  o+=note(Wd-R-6,Y(0)-14,'▲ Arriba de 0: el proyecto CONVIENE','end','#4ade80')+note(Wd-R-6,Y(0)+26,'▼ Abajo de 0: NO conviene','end','#ff8a4c');
-  o+=yTit('VAN: ganancia en dinero de hoy',T,ph)+xTit('Tasa de descuento (lo que te pide tu dinero)',L+pw/2,H-6);
-  svg.innerHTML=o;
-}
-$('#vn-r').oninput=upd12;
-{const sv=$('#vn-svg');let dn=false;const setR=e=>{const r=sv.getBoundingClientRect(),s=r.width/sv.clientWidth,x=(e.clientX-r.left)/s,v=Math.max(0,Math.min(40,Math.round((x-74)/(sv.clientWidth-94)*80)/2));$('#vn-r').value=v;upd12()};
- sv.style.touchAction='none';sv.style.cursor='ew-resize';sv.addEventListener('pointerdown',e=>{dn=true;try{sv.setPointerCapture(e.pointerId)}catch(_){}setR(e)});sv.addEventListener('pointermove',e=>{if(dn)setR(e)});sv.addEventListener('pointerup',()=>dn=false);}$('#vn-bad').onchange=upd12;RO($('#vn-svg'),upd12);onShow.vnatir=upd12;
+/* ---------- PAGOINT / PAGOPRIN ---------- */
+function drawPI(){const k=+$('#pi-k').value,r=.11/12,i=PAGOINT(r,k,60,15000),c=PAGOPRIN(r,k,60,15000);$('#pi-kv').textContent='n.º '+k;$('#pi-i').textContent=f('cur2',-i);$('#pi-c').textContent=f('cur2',-c);$('#pi-f').textContent=`=PAGOINT(11%/12; ${k}; 60; 15000)`;
+  const svg=$('#pi-svg'),[W,H]=sz(svg);if(!W)return;const L=20,R=20,T=60,B=60,pw=W-L-R,ph=H-T-B,p=-PAGO(r,60,15000),bw=pw/60;let o='';
+  for(let n=1;n<=60;n++){const a=-PAGOINT(r,n,60,15000),hb=ph*(p-a)/p,ha=ph*a/p,x=L+bw*(n-1),sel=n===k;o+=`<g data-k="${n}" style="cursor:pointer" opacity="${sel?1:.55}"><rect x="${x}" y="${T}" width="${bw}" height="${ph}" fill="transparent"/><rect x="${x+.5}" y="${T+ph-hb}" width="${bw-1}" height="${hb}" fill="${G1}"/><rect x="${x+.5}" y="${T}" width="${bw-1}" height="${ha}" fill="${O1}"/></g>`}
+  const xs=L+bw*(k-.5);o+=`<line x1="${xs}" x2="${xs}" y1="${T-12}" y2="${T+ph}" stroke="#13231a" stroke-width="2"/>`+T_(Math.min(Math.max(xs,L+60),W-R-60),T-20,'cuota '+k,{a:'middle',w:800,s:18});
+  o+=T_(L,H-26,'cuota 1',{c:MU})+T_(W-R,H-26,'cuota 60',{a:'end',c:MU})+T_(L+pw/2,H-26,'naranja = interés · verde = capital',{a:'middle',w:700,s:16});svg.innerHTML=o}
+$('#pi-k').oninput=drawPI;$('#pi-svg').addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g){$('#pi-k').value=g.dataset.k;drawPI()}});RO($('#pi-svg'),drawPI);onShow.pagoint=drawPI;
+
+/* ---------- NPER ---------- */
+function drawNP(){const p=+$('#np-p').value,r=.16/12,n=NPER(r,-p,3000);$('#np-pv').textContent=f('cur',p);$('#np-f').textContent=`=NPER(16%/12; -${p}; 3000)`;
+  if(!isFinite(n)){$('#np-r').innerHTML='<span style="color:var(--ac)">#¡NUM!</span>';$('#np-tip').innerHTML='El pago no cubre ni el interés del mes: <b>la deuda nunca baja</b>.'}else{$('#np-r').innerHTML=`${Math.ceil(n)}<small>meses</small>`;$('#np-tip').innerHTML=`Deuda de <b>$3.000</b> al 16 % anual. Pagas en total <b>${f('cur',p*n)}</b>.`}
+  const svg=$('#np-svg'),[W,H]=sz(svg);if(!W)return;const N=isFinite(n)?Math.ceil(n):60,sal=[3000];for(let k=1;k<=N;k++)sal.push(Math.max(0,sal[k-1]*(1+r)-p));
+  const L=70,R=20,T=40,B=60,pw=W-L-R,ph=H-T-B,mx=Math.max(3000,...sal)*1.05,X=k=>L+pw*k/N,Y=y=>T+ph-ph*y/mx,pts=sal.map((y,k)=>X(k)+','+Y(y)).join(' ');let o='';
+  for(let i=0;i<=3;i++){const y=mx*i/3;o+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="${GR}"/>`+T_(L-8,Y(y)+5,short(y),{a:'end',c:MU})}
+  o+=`<polygon points="${L},${Y(0)} ${pts} ${X(N)},${Y(0)}" fill="${O1}" opacity=".15"/><polyline points="${pts}" fill="none" stroke="${O1}" stroke-width="5" stroke-linejoin="round"/>`;
+  if(isFinite(n))o+=`<circle cx="${X(N)}" cy="${Y(0)}" r="9" fill="${G2}"/>`+T_(X(N)-12,Y(0)-18,'¡pagada!',{a:'end',c:G2,w:800,s:20});
+  o+=T_(L,H-12,'mes 0',{c:MU})+T_(W-R,H-12,'mes '+N,{a:'end',c:MU})+T_(L+pw/2,H-12,'Lo que debes cada mes',{a:'middle',c:MU,s:15});svg.innerHTML=o}
+$('#np-p').oninput=drawNP;RO($('#np-svg'),drawNP);onShow.nper=drawNP;
+
+/* ---------- TASA ---------- */
+function drawTA(){const p=+$('#ta-p').value,t=TASA(12,-p,900);$('#ta-pv').textContent=f('cur',p);$('#ta-f').textContent=`=TASA(12; -${p}; 900)*12`;$('#ta-r').innerHTML=p*12<=900?'0 %':`${f('pct',t*12)}<small>al año</small>`;
+  const svg=$('#ta-svg'),[W,H]=sz(svg);if(!W)return;const tt=p*12,mx=Math.max(900,tt),L=40,R=40,bh=110,w=x=>(W-L-R)*x/mx,y1=H/2-bh-30,y2=H/2+30;let o='';
+  o+=T_(L,y1-16,'De contado',{c:MU,s:20})+`<rect x="${L}" y="${y1}" width="${w(900)}" height="${bh}" rx="14" fill="${G1}"/>`+T_(L+20,y1+bh/2+12,'$900',{c:'#fff',w:800,s:34,ns:1});
+  o+=T_(L,y2-16,'En 12 cuotas de '+f('cur',p),{c:MU,s:20})+`<rect x="${L}" y="${y2}" width="${w(Math.min(900,tt))}" height="${bh}" rx="14" fill="${G1}"/>`+(tt>900?`<rect x="${L+w(900)-14}" y="${y2}" width="${w(tt-900)+14}" height="${bh}" rx="14" fill="${O1}"/>`+T_(L+w(900)+w(tt-900)/2,y2+bh+36,'+'+f('cur',tt-900)+' extra',{a:'middle',c:'#c2410c',w:800,s:24}):'')+T_(L+20,y2+bh/2+12,f('cur',tt),{c:'#fff',w:800,s:34,ns:1});
+  svg.innerHTML=o}
+$('#ta-p').oninput=drawTA;RO($('#ta-svg'),drawTA);onShow.tasa=drawTA;
+
+/* ---------- VNA ---------- */
+const FLP=[-10000,2500,3000,3500,3500,3000];
+function drawVN(){const t=+$('#vn-t').value/100,van=FLP[0]+VNA(t,FLP.slice(1));$('#vn-tv').textContent=NF.d2.format(t*100).replace(/,00$/,'')+' %';$('#vn-r').textContent=f('cur',van);$('#vn-r').classList.toggle('neg',van<0);$('#vn-f').textContent=`=B1+VNA(${fx(t*100)}%; B2:B6)`;
+  $('#vn-tip').innerHTML=van>=0?'<b style="color:var(--g)">Positivo: conviene.</b> Lo que devuelve, traído a hoy, supera la inversión.':'<b style="color:var(--ac)">Negativo: no conviene</b> con esa tasa.';
+  const svg=$('#vn-svg'),[W,H]=sz(svg);if(!W)return;const L=70,R=20,T=50,B=70,pw=W-L-R,ph=H-T-B,mx=10000,zero=T+ph*.45,Y=v=>zero-(v/mx)*ph*.45,bw=pw/6;let o='';
+  o+=`<line x1="${L}" x2="${W-R}" y1="${zero}" y2="${zero}" stroke="${MU}" stroke-width="2"/>`;
+  FLP.forEach((v,i)=>{const x=L+bw*i+bw*.18,w=bw*.64,d=i?v/P(1+t,i):v;
+    if(i){o+=`<rect x="${x}" y="${Y(v)}" width="${w}" height="${zero-Y(v)}" rx="8" fill="${G1}" opacity=".25"/><rect x="${x+w*.18}" y="${Y(d)}" width="${w*.64}" height="${zero-Y(d)}" rx="6" fill="${G1}"/>`+T_(x+w/2,Y(v)-10,short(v),{a:'middle',c:MU,s:15})+T_(x+w/2,Y(d)+22,short(d),{a:'middle',c:'#fff',w:700,s:14,ns:1})}
+    else o+=`<rect x="${x}" y="${zero}" width="${w}" height="${Y(v)-zero}" rx="8" fill="${O1}"/>`+T_(x+w/2,Y(v)+26,short(v),{a:'middle',c:'#c2410c',w:800,s:18});
+    o+=T_(x+w/2,H-B+40,'Año '+i,{a:'middle',c:MU})});
+  o+=T_(L+bw,T-16,'claro = lo que entra · oscuro = lo que vale hoy',{c:MU,s:16});svg.innerHTML=o}
+$('#vn-t').oninput=drawVN;RO($('#vn-svg'),drawVN);onShow.vna=drawVN;
+
+/* ---------- TIR ---------- */
+const TIRv=TIR(FLP);$('#ti-r').textContent=f('pct',TIRv);
+function drawTI(){const t=+$('#ti-t').value/100,van=FLP[0]+VNA(t,FLP.slice(1));$('#ti-tv').textContent=NF.d2.format(t*100).replace(/,00$/,'')+' %';
+  $('#ti-tip').innerHTML=t<TIRv?`Tu tasa (${NF.d2.format(t*100).replace(/,00$/,'')} %) es menor que la TIR: <b style="color:var(--g)">conviene</b>.`:`Tu tasa supera la TIR: <b style="color:var(--ac)">no conviene</b>.`;
+  const svg=$('#ti-svg'),[W,H]=sz(svg);if(!W)return;const L=80,R=20,T=40,B=60,pw=W-L-R,ph=H-T-B,rs=Array.from({length:61},(_,i)=>i*.005),vs=rs.map(x=>FLP[0]+VNA(x,FLP.slice(1))),ym=6000,X=x=>L+pw*x/.3,Y=v=>T+ph/2-ph/2*v/ym;let o='';
+  o+=`<rect x="${L}" y="${T}" width="${pw}" height="${ph/2}" fill="${G1}" opacity=".07"/><rect x="${L}" y="${T+ph/2}" width="${pw}" height="${ph/2}" fill="${O1}" opacity=".07"/>`+T_(W-R-10,T+30,'gana',{a:'end',c:G2,w:800,s:22})+T_(W-R-10,T+ph-14,'pierde',{a:'end',c:'#c2410c',w:800,s:22});
+  o+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="${MU}" stroke-width="2"/>`;
+  o+=`<polyline points="${rs.map((x,i)=>X(x)+','+Y(Math.max(-ym,Math.min(ym,vs[i])))).join(' ')}" fill="none" stroke="${G2}" stroke-width="5"/>`;
+  o+=`<circle cx="${X(TIRv)}" cy="${Y(0)}" r="11" fill="#fff" stroke="#13231a" stroke-width="4"/>`+T_(X(TIRv),Y(0)+40,'TIR '+f('pct',TIRv),{a:'middle',w:800,s:22});
+  o+=`<circle cx="${X(t)}" cy="${Y(Math.max(-ym,Math.min(ym,van)))}" r="10" fill="${O1}"/>`+T_(X(t)+14,Y(Math.max(-ym,Math.min(ym,van)))-14,'tu tasa',{c:'#c2410c',w:700,s:18});
+  for(let i=0;i<=6;i++)o+=T_(X(i*.05),H-B+30,i*5+'%',{a:'middle',c:MU});o+=T_(L+pw/2,H-10,'Tasa que exiges',{a:'middle',c:MU,s:15});svg.innerHTML=o}
+$('#ti-t').oninput=drawTI;RO($('#ti-svg'),drawTI);onShow.tir=drawTI;
 
 /* ---------- RETO ---------- */
 const FNS=['VF','VA','PAGO','PAGOINT','PAGOPRIN','NPER','TASA','VNA','TIR'];
@@ -1124,6 +818,7 @@ function rR(){const q=RT[ri],a=ra2[ri];$('#rt-k').textContent=`Situación ${ri+1
   $('#rt-p').disabled=ri===0;$('#rt-n').disabled=ri===RT.length-1}
 $('#rt-fn').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;const a=ra2[ri]||(ra2[ri]=[]);if(a.includes(RT[ri][1])||a.includes(b.dataset.f))return;a.push(b.dataset.f);rR()};
 $('#rt-p').onclick=()=>{if(ri>0){ri--;rR()}};$('#rt-n').onclick=()=>{if(ri<RT.length-1){ri++;rR()}};$('#rt-r').onclick=()=>{ra2={};ri=0;rR()};rR();
+
 
 /* ---------- LABORATORIO ---------- */
 const COLS=['A','B','C'],NR=14;let CELL={},FMT={},lbSel='B4',lbCase='cr';
@@ -1181,6 +876,7 @@ $('#lb-mis').addEventListener('click',e=>{const b=e.target.closest('[data-h]');i
 segBind('#lb-case',lbLoad);segBind('#lb-fmt',v=>{if(v==='g')delete FMT[lbSel];else FMT[lbSel]=v;lbDraw()});
 lbLoad('cr');
 
+
 /* ---------- 14 QUIZ ---------- */
 const QZ=[
  ['Tienes las notas de un curso con un 0 por un estudiante que no se presentó. ¿Qué medida representa mejor la nota típica?',['La media','La mediana','El rango','La varianza'],1,'La mediana casi no se mueve con un valor atípico; la media sí.'],
@@ -1202,6 +898,7 @@ $('#qz').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||qa[qi]!=null)re
 $('#qz-d').onclick=e=>{const b=e.target.closest('[data-qi]');if(b){qi=+b.dataset.qi;rQ()}};
 $('#qz-p').onclick=()=>{if(qi>0){qi--;rQ()}};$('#qz-n').onclick=()=>{if(qi<QZ.length-1){qi++;rQ()}};
 $('#qz-r').onclick=()=>{qa={};qi=0;rQ()};rQ();
+
 
 const hi0=slides.findIndex(s=>'#'+s.id===location.hash);fit();go(Math.max(0,hi0));
 }
