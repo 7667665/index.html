@@ -6,7 +6,7 @@
 <title>Funciones avanzadas de Excel</title>
 <meta name="claude:search" content="Presentación interactiva de funciones avanzadas de Excel con una idea por diapositiva: media, mediana, moda, desviación estándar, forma, Estadística descriptiva, histograma y las funciones financieras VF, VA, PAGO, PAGOINT, PAGOPRIN, NPER, TASA, VNA y TIR. Cada diapositiva tiene una pregunta grande, el resultado, la fórmula en español y un solo control para moverlo. Fondo blanco y verde de Excel, con reto, laboratorio de fórmulas y cuestionario.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: clase de Excel, una idea a la vez, clara
    IDEA cada diapositiva es una pregunta con su respuesta grande, como una tarjeta de estudio
@@ -14,7 +14,7 @@
    COLOUR blanco, tinta #13231a, verde Excel #107c41, naranja #c2410c para lo que sale o resta
    TYPE Figtree 800 para preguntas y resultados, Inter para texto, JetBrains Mono para fórmulas
    LAYOUT lienzo 1600×900; pregunta + resultado + fórmula + control a la izquierda, dibujo a la derecha */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#ffffff;--ink:#13231a;--mut:#5b6b61;--g:#107c41;--gd:#0b5a2f;--gl:#e8f4ec;--ln:#dbe6df;--ac:#c2410c;--acl:#fff1e8;--card:#f4f9f6;--bl:#1c64c8}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#ffffff;--ink:#13231a;--mut:#5b6b61;--g:#107c41;--gd:#0b5a2f;--gl:#e8f4ec;--ln:#dbe6df;--ac:#13231a;--acl:#f1f3f2;--card:#f4f9f6;--bl:#1c64c8}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -167,6 +167,47 @@ body.flow .cover2{grid-template-columns:minmax(0,1fr)}
 .sumt{border-collapse:collapse;font-size:20px;width:100%}
 .sumt td{padding:9px 12px;border-bottom:1px solid var(--ln)}
 .sumt td:first-child{font:700 19px "JetBrains Mono",monospace;color:var(--g);white-space:nowrap}
+
+/* ===== minimalista ===== */
+.top{background:#fff;color:var(--ink);border-bottom:1px solid #e8ecea;min-height:54px}
+.top .ttl{font:600 16px Inter,sans-serif}.top .ttl span{color:var(--mut);opacity:1;font-weight:400}
+.top select,.top .nb{border:1px solid #e1e6e3;background:#fff;color:var(--ink)}
+.top .nb:hover{background:#f4f6f5}
+.top select option{color:var(--ink)}
+.bar{height:2px;background:#f1f3f2}.bar i{background:var(--ink);box-shadow:none}
+.sl::before{display:none}
+.sl{padding:56px 96px 40px}
+.tag{font:500 15px "JetBrains Mono",monospace;color:var(--mut);gap:14px}
+.tag .fn,.fin .tag .fn{background:none;color:var(--g);padding:0;font:600 15px "JetBrains Mono",monospace;letter-spacing:.02em}
+.q{font:600 54px/1.08 Figtree,sans-serif;letter-spacing:-.02em;margin:18px 0 30px}
+.res,.res.neg{font:200 128px/1 Inter,sans-serif;color:var(--ink);letter-spacing:-.05em}
+.res small{font:400 30px Inter,sans-serif;color:var(--mut);letter-spacing:0}
+.form,.fin .form{background:none;border:0;padding:0;margin:16px 0 40px;font:400 20px "JetBrains Mono",monospace;color:var(--mut)}
+.ctrl{font-size:19px;color:var(--mut)}.ctrl b{color:var(--ink);font-weight:500}
+.ctrl input[type=range],.fin .ctrl input[type=range]{accent-color:var(--ink);height:22px}
+.tip{font-size:19px}
+.bigbtn,.fin .bigbtn{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid #d5ddd8;background:#fff;color:var(--ink);font:500 17px Inter,sans-serif}
+.bigbtn.on,.bigbtn:hover,.fin .bigbtn.on,.fin .bigbtn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.cardn{background:#fff;border:1px solid #e1e6e3;font:300 38px Inter,sans-serif;border-radius:10px}
+.cardn.mid{background:#fff;color:var(--g);border:2px solid var(--g);transform:none;font-weight:500}
+.cardn.zero{background:#fff;color:#9aa69f}
+.cover2 h1{font:600 112px/.95 Figtree,sans-serif;letter-spacing:-.04em}
+.secs{gap:0}
+.secs button{background:none;border-radius:0;border-bottom:1px solid #e8ecea;padding:20px 0;font-size:20px}
+.secs button:hover{background:none;color:var(--g)}
+.secs b,.secs button.f b{background:none;color:var(--g);padding:0;font:600 16px "JetBrains Mono",monospace;min-width:5em}
+.stepbig .n{background:none;border:2px solid var(--g);color:var(--g);font:300 56px Inter,sans-serif}
+.stepbig .t{font:600 44px Figtree,sans-serif}
+.dots i.on{background:var(--ink)}
+.otab tr:first-child td{color:var(--ink);border-bottom:1px solid var(--ink)}
+.otab td:last-child{font-weight:400}
+.sumt td:first-child{color:var(--g);font-weight:600}
+.num,.num.fin,.num.pp{background:none;color:var(--g);border:1px solid var(--g)}
+.btn.pri,.btn.on,.seg button.on,.fns button.ok{background:var(--ink);border-color:var(--ink);color:#fff}
+.fns button,.rcard,.q button,.qo button,.mis li,.ctl{border-color:#e6ebe8}
+.rcard,.qo button{background:#fff}
+.lead{color:var(--mut)}
+.toast{background:var(--ink)}
 </style>
 <header class="top">
   <div class="ttl">Funciones avanzadas <span>· Unidad 2.3</span></div>
@@ -632,7 +673,7 @@ function histo(svg,counts,labels,opt={}){
 
 /* ---------- PORTADA ---------- */
 $$('.secs [data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
-const G1='#21a366',G2='#107c41',O1='#e8590c',GR='#e3ece6',MU='#5b6b61';
+const G1='#d3dbd6',G2='#107c41',O1='#107c41',GR='#f0f3f1',MU='#7a8a80',INK='#13231a';
 const T_=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'start'}" style="fill:${o.c||'#13231a'};font-size:${o.s||16}px;font-weight:${o.w||400}${o.ns?';stroke-width:0':''}">${t}</text>`;
 const sz=svg=>[svg.clientWidth,svg.clientHeight];
 
@@ -649,7 +690,7 @@ function drawMedia(){const svg=$('#me-svg'),[W,H]=sz(svg);const a=notas(),m=mean
   const L=56,R=20,T=40,B=60,pw=W-L-R,ph=H-T-B,n=a.length,bw=pw/n,Y=v=>T+ph-ph*v/20;let o='';
   for(let v=0;v<=20;v+=5)o+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${GR}"/>`+T_(L-10,Y(v)+5,v,{a:'end',c:MU});
   a.forEach((v,i)=>{const x=L+bw*i+bw*.16,w=bw*.68,z=i>=NT.length;o+=`<rect data-i="${z?'':i}" x="${x}" y="${Y(v)}" width="${w}" height="${Math.max(2,Y(0)-Y(v))}" rx="8" fill="${z?O1:G1}" style="cursor:${z?'default':'ns-resize'}"/>`+T_(x+w/2,Y(v)-10,v,{a:'middle',w:700,s:20})+T_(x+w/2,Y(0)+26,z?'nuevo':'E'+(i+1),{a:'middle',c:MU,s:14})});
-  o+=`<line x1="${L}" x2="${W-R}" y1="${Y(m)}" y2="${Y(m)}" stroke="${O1}" stroke-width="4" stroke-dasharray="12 7"/>`+T_(W-R,Y(m)-12,'Promedio '+NF.d2.format(m),{a:'end',c:'#c2410c',w:800,s:22});
+  o+=`<line x1="${L}" x2="${W-R}" y1="${Y(m)}" y2="${Y(m)}" stroke="${O1}" stroke-width="2"/>`+T_(W-R,Y(m)-12,'Promedio '+NF.d2.format(m),{a:'end',c:'#107c41',w:600,s:22});
   o+=T_(L+pw/2,H-8,'Cada barra es la nota de un estudiante',{a:'middle',c:MU,s:15});svg.innerHTML=o}
 {const svg=$('#me-svg');let di=null;const val=e=>{const r=svg.getBoundingClientRect(),s=r.height/svg.clientHeight,y=(e.clientY-r.top)/s,ph=svg.clientHeight-100;return Math.max(0,Math.min(20,Math.round(20*(40+ph-y)/ph)))};
   svg.addEventListener('pointerdown',e=>{const b=e.target.closest('rect[data-i]');if(!b||b.dataset.i==='')return;di=+b.dataset.i;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
@@ -661,7 +702,7 @@ function drawMediana(){const a=notas(),s=[...a].sort((x,y)=>x-y),n=s.length,md=m
 function drawModa(){const svg=$('#mo-svg'),[W,H]=sz(svg);const a=notas(),mo=mode(a);$('#mo-r').textContent=mo==null?'#N/D':mo;if(!W)return;
   const L=56,R=20,T=40,B=70,pw=W-L-R,ph=H-T-B,vals=Array.from({length:21},(_,v)=>v).filter(v=>v>=6),cnt=v=>a.filter(x=>x===v).length,mx=Math.max(4,...vals.map(cnt)),bw=pw/vals.length,Y=c=>T+ph-ph*c/mx;let o='';
   for(let c=0;c<=mx;c++)o+=`<line x1="${L}" x2="${W-R}" y1="${Y(c)}" y2="${Y(c)}" stroke="${GR}"/>`+T_(L-10,Y(c)+5,c,{a:'end',c:MU});
-  vals.forEach((v,i)=>{const c=cnt(v),x=L+bw*i+bw*.14,w=bw*.72,top=v===mo;o+=`<rect data-v="${v}" x="${L+bw*i}" y="${T}" width="${bw}" height="${ph}" fill="transparent" style="cursor:pointer"/>`;if(c)o+=`<rect x="${x}" y="${Y(c)}" width="${w}" height="${Y(0)-Y(c)}" rx="8" fill="${top?O1:G1}" pointer-events="none"/>`+T_(x+w/2,Y(c)-10,c,{a:'middle',w:700,s:20});o+=T_(x+w/2,Y(0)+26,v,{a:'middle',c:top?'#c2410c':MU,w:top?800:400,s:16})});
+  vals.forEach((v,i)=>{const c=cnt(v),x=L+bw*i+bw*.14,w=bw*.72,top=v===mo;o+=`<rect data-v="${v}" x="${L+bw*i}" y="${T}" width="${bw}" height="${ph}" fill="transparent" style="cursor:pointer"/>`;if(c)o+=`<rect x="${x}" y="${Y(c)}" width="${w}" height="${Y(0)-Y(c)}" rx="8" fill="${top?O1:G1}" pointer-events="none"/>`+T_(x+w/2,Y(c)-10,c,{a:'middle',w:700,s:20});o+=T_(x+w/2,Y(0)+26,v,{a:'middle',c:top?'#107c41':MU,w:top?800:400,s:16})});
   o+=T_(L+pw/2,H-10,'Nota · la altura es cuántos estudiantes la sacaron',{a:'middle',c:MU,s:15});svg.innerHTML=o}
 $('#mo-svg').addEventListener('click',e=>{const r=e.target.closest('[data-v]');if(!r)return;if(NT.length>=20){toast('Máximo 20 notas.');return}NT.push(+r.dataset.v);drawAll()});
 $('#mo-rs').onclick=()=>{NT=N0.slice();cero=false;zeroBtn();drawAll()};
@@ -678,7 +719,7 @@ function drawDesv(){const k=+$('#de-k').value,m0=mean(PA),a=PA.map(x=>clamp(m0+(
   for(let v=0;v<=20;v++)o+=`<line x1="${X(v)}" x2="${X(v)}" y1="${base}" y2="${base+8}" stroke="${MU}"/>`+(v%2===0?T_(X(v),base+30,v,{a:'middle',c:MU}):'');
   o+=`<line x1="${L}" x2="${W-R}" y1="${base}" y2="${base}" stroke="${MU}" stroke-width="2"/>`;
   const r=Math.min(10,pw/21/2.4);a.forEach(v=>{cnt[v]=(cnt[v]||0)+1;o+=`<circle cx="${X(v)}" cy="${base-r*1.2-(cnt[v]-1)*r*2.2}" r="${r}" fill="${G1}"/>`});
-  o+=`<line x1="${X(m)}" x2="${X(m)}" y1="44" y2="${base}" stroke="${O1}" stroke-width="4"/>`+T_(X(m)+10,64,'Media '+NF.d2.format(m),{c:'#c2410c',w:800,s:18});
+  o+=`<line x1="${X(m)}" x2="${X(m)}" y1="44" y2="${base}" stroke="${O1}" stroke-width="2"/>`+T_(X(m)+10,64,'Media '+NF.d2.format(m),{c:'#107c41',w:600,s:18});
   o+=T_(L+pw/2,H-12,'Nota (cada punto es un estudiante)',{a:'middle',c:MU,s:15});svg.innerHTML=o}
 $('#de-k').oninput=drawDesv;RO($('#de-svg'),drawDesv);onShow.desv=drawDesv;
 
@@ -689,7 +730,7 @@ function drawForma(){const g=+$('#fo-g').value,y=ZB.map(z=>g?(Math.exp(g*z)-1)/g
   const svg=$('#fo-svg'),[W,H]=sz(svg);if(!W)return;const L=50,R=20,T=40,B=60,pw=W-L-R,ph=H-T-B,c=Array.from({length:21},(_,v)=>a.filter(x=>x===v).length),mx=nice(Math.max(...c)),bw=pw/21,Y=v=>T+ph-ph*v/mx;let o='';
   for(let i=0;i<=4;i++){const v=mx*i/4;o+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${GR}"/>`+T_(L-8,Y(v)+5,NF.int.format(v),{a:'end',c:MU})}
   c.forEach((v,i)=>{o+=`<rect x="${L+bw*i+bw*.1}" y="${Y(v)}" width="${bw*.8}" height="${Y(0)-Y(v)}" rx="5" fill="${G1}"/>`;if(i%2===0)o+=T_(L+bw*(i+.5),Y(0)+24,i,{a:'middle',c:MU})});
-  if(Math.abs(sk)>=.3)o+=T_(sk>0?W-R-10:L+10,T+30,sk>0?'cola larga →':'← cola larga',{a:sk>0?'end':'start',c:'#c2410c',w:800,s:22});
+  if(Math.abs(sk)>=.3)o+=T_(sk>0?W-R-10:L+10,T+30,sk>0?'cola larga →':'← cola larga',{a:sk>0?'end':'start',c:'#107c41',w:600,s:22});
   o+=T_(L+pw/2,H-10,'Nota · la altura es cuántos estudiantes (de 200)',{a:'middle',c:MU,s:15});svg.innerHTML=o}
 $('#fo-g').oninput=drawForma;RO($('#fo-svg'),drawForma);onShow.forma=drawForma;
 
@@ -711,10 +752,10 @@ $('#hi-w').oninput=drawHist;RO($('#hi-svg'),drawHist);onShow.histograma=drawHist
 /* ---------- SIGNOS ---------- */
 let banco=false;
 function drawSg(){const svg=$('#sg-svg'),[W,H]=sz(svg);$('#sg-b').classList.toggle('on',banco);$('#sg-b').textContent=banco?'Ver desde ti':'Ver desde el banco';if(!W)return;
-  const mid=H/2,arr=(x,up,col,lab,val)=>{const y2=up?mid-200:mid+200,h=up?-1:1;return `<line x1="${x}" x2="${x}" y1="${mid}" y2="${y2-h*20}" stroke="${col}" stroke-width="14" stroke-linecap="round"/><path d="M${x-30},${y2-h*26} L${x+30},${y2-h*26} L${x},${y2+h*8}Z" fill="${col}"/>`+T_(x,up?y2-30:y2+52,val,{a:'middle',c:col,w:800,s:34})+T_(x,up?y2-70:y2+86,lab,{a:'middle',c:MU,s:18})};
+  const mid=H/2,arr=(x,up,col,lab,val)=>{const y2=up?mid-200:mid+200,h=up?-1:1;return `<line x1="${x}" x2="${x}" y1="${mid}" y2="${y2-h*20}" stroke="${col}" stroke-width="4" stroke-linecap="round"/><path d="M${x-14},${y2-h*20} L${x+14},${y2-h*20} L${x},${y2+h*4}Z" fill="${col}"/>`+T_(x,up?y2-30:y2+52,val,{a:'middle',c:col,w:600,s:34})+T_(x,up?y2-70:y2+86,lab,{a:'middle',c:MU,s:18})};
   let o=`<line x1="40" x2="${W-40}" y1="${mid}" y2="${mid}" stroke="${MU}" stroke-width="3"/>`+T_(40,mid-14,'hoy',{c:MU})+T_(W-40,mid-14,'meses →',{a:'end',c:MU});
-  o+=arr(W*.28,!banco,banco?O1:G2,banco?'el banco presta':'recibes el préstamo',banco?'−15.000':'+15.000');
-  o+=arr(W*.68,banco,banco?G2:O1,banco?'el banco cobra':'pagas la cuota',banco?'+326':'−326');
+  o+=arr(W*.28,!banco,banco?INK:G2,banco?'el banco presta':'recibes el préstamo',banco?'−15.000':'+15.000');
+  o+=arr(W*.68,banco,banco?G2:INK,banco?'el banco cobra':'pagas la cuota',banco?'+326':'−326');
   svg.innerHTML=o}
 $('#sg-b').onclick=()=>{banco=!banco;drawSg()};RO($('#sg-svg'),drawSg);onShow.signos=drawSg;
 
@@ -732,23 +773,23 @@ $('#vf-p').oninput=drawVF;RO($('#vf-svg'),drawVF);onShow.vf=drawVF;
 function drawVA(){const g=+$('#va-g').value,v=VA(.08,5,0,g);$('#va-gv').textContent=f('cur',g);$('#va-r').textContent=f('cur',v);$('#va-f').textContent=`=VA(8%; 5; 0; ${g})`;
   const svg=$('#va-svg'),[W,H]=sz(svg);if(!W)return;const T=60,B=80,ph=H-T-B,Y=x=>T+ph-ph*x/g,bw=Math.min(180,W*.25),x1=W*.25-bw/2,x2=W*.72-bw/2;let o='';
   o+=`<rect x="${x1}" y="${Y(-v)}" width="${bw}" height="${Y(0)-Y(-v)}" rx="12" fill="${O1}"/><rect x="${x2}" y="${T}" width="${bw}" height="${ph}" rx="12" fill="${G1}"/>`;
-  o+=T_(x1+bw/2,Y(-v)-14,f('cur',-v),{a:'middle',w:800,s:28,c:'#c2410c'})+T_(x2+bw/2,T-14,f('cur',g),{a:'middle',w:800,s:28,c:G2})+T_(x1+bw/2,H-B+34,'Hoy depositas',{a:'middle',c:MU,s:18})+T_(x2+bw/2,H-B+34,'En 5 años tienes',{a:'middle',c:MU,s:18});
+  o+=T_(x1+bw/2,Y(-v)-14,f('cur',-v),{a:'middle',w:600,s:28,c:'#107c41'})+T_(x2+bw/2,T-14,f('cur',g),{a:'middle',w:600,s:28,c:G2})+T_(x1+bw/2,H-B+34,'Hoy depositas',{a:'middle',c:MU,s:18})+T_(x2+bw/2,H-B+34,'En 5 años tienes',{a:'middle',c:MU,s:18});
   o+=`<path d="M${x1+bw+16},${Y(-v)+30} C ${W*.5},${Y(-v)-40} ${W*.5},${T+40} ${x2-20},${T+60}" fill="none" stroke="${MU}" stroke-width="3" stroke-dasharray="8 6"/>`+T_(W*.485,(Y(-v)+T)/2,'+ 8 % al año',{a:'middle',c:MU,w:700,s:18});svg.innerHTML=o}
 $('#va-g').oninput=drawVA;RO($('#va-svg'),drawVA);onShow.va=drawVA;
 
 /* ---------- PAGO ---------- */
 function drawPago(){const v=+$('#pa-v').value,p=PAGO(.11/12,60,v);$('#pa-vv').textContent=f('cur',v);$('#pa-r').textContent=f('cur2',p);$('#pa-f').textContent=`=PAGO(11%/12; 60; ${v})`;
   const svg=$('#pa-svg'),[W,H]=sz(svg);if(!W)return;const cols=10,rows=6,gap=10,cw=(W-40-gap*(cols-1))/cols,ch=Math.min(70,(H-120-gap*(rows-1))/rows);let o='';
-  for(let i=0;i<60;i++){const x=20+(i%cols)*(cw+gap),y=40+Math.floor(i/cols)*(ch+gap);o+=`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="10" fill="${O1}" opacity="${.55+.45*(1-i/60)}"/>`+T_(x+cw/2,y+ch/2+6,i+1,{a:'middle',c:'#fff',w:700,s:15,ns:1})}
-  o+=T_(W/2,40+rows*(ch+gap)+30,`60 cuotas de ${f('cur2',-p)} · total ${f('cur',-p*60)}`,{a:'middle',w:800,s:24});svg.innerHTML=o}
+  for(let i=0;i<60;i++){const x=20+(i%cols)*(cw+gap),y=40+Math.floor(i/cols)*(ch+gap);o+=`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="8" fill="#fff" stroke="#dfe5e1"/>`+T_(x+cw/2,y+ch/2+6,i+1,{a:'middle',c:MU,s:15,ns:1})}
+  o+=T_(W/2,40+rows*(ch+gap)+30,`60 cuotas de ${f('cur2',-p)} · total ${f('cur',-p*60)}`,{a:'middle',w:600,s:24});svg.innerHTML=o}
 $('#pa-v').oninput=drawPago;RO($('#pa-svg'),drawPago);onShow.pago=drawPago;
 
 /* ---------- PAGOINT / PAGOPRIN ---------- */
 function drawPI(){const k=+$('#pi-k').value,r=.11/12,i=PAGOINT(r,k,60,15000),c=PAGOPRIN(r,k,60,15000);$('#pi-kv').textContent='n.º '+k;$('#pi-i').textContent=f('cur2',-i);$('#pi-c').textContent=f('cur2',-c);$('#pi-f').textContent=`=PAGOINT(11%/12; ${k}; 60; 15000)`;
   const svg=$('#pi-svg'),[W,H]=sz(svg);if(!W)return;const L=20,R=20,T=60,B=60,pw=W-L-R,ph=H-T-B,p=-PAGO(r,60,15000),bw=pw/60;let o='';
   for(let n=1;n<=60;n++){const a=-PAGOINT(r,n,60,15000),hb=ph*(p-a)/p,ha=ph*a/p,x=L+bw*(n-1),sel=n===k;o+=`<g data-k="${n}" style="cursor:pointer" opacity="${sel?1:.55}"><rect x="${x}" y="${T}" width="${bw}" height="${ph}" fill="transparent"/><rect x="${x+.5}" y="${T+ph-hb}" width="${bw-1}" height="${hb}" fill="${G1}"/><rect x="${x+.5}" y="${T}" width="${bw-1}" height="${ha}" fill="${O1}"/></g>`}
-  const xs=L+bw*(k-.5);o+=`<line x1="${xs}" x2="${xs}" y1="${T-12}" y2="${T+ph}" stroke="#13231a" stroke-width="2"/>`+T_(Math.min(Math.max(xs,L+60),W-R-60),T-20,'cuota '+k,{a:'middle',w:800,s:18});
-  o+=T_(L,H-26,'cuota 1',{c:MU})+T_(W-R,H-26,'cuota 60',{a:'end',c:MU})+T_(L+pw/2,H-26,'naranja = interés · verde = capital',{a:'middle',w:700,s:16});svg.innerHTML=o}
+  const xs=L+bw*(k-.5);o+=`<line x1="${xs}" x2="${xs}" y1="${T-12}" y2="${T+ph}" stroke="#13231a" stroke-width="2"/>`+T_(Math.min(Math.max(xs,L+60),W-R-60),T-20,'cuota '+k,{a:'middle',w:600,s:18});
+  o+=T_(L,H-26,'cuota 1',{c:MU})+T_(W-R,H-26,'cuota 60',{a:'end',c:MU})+T_(L+pw/2,H-26,'verde = interés · gris = capital',{a:'middle',w:700,s:16});svg.innerHTML=o}
 $('#pi-k').oninput=drawPI;$('#pi-svg').addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g){$('#pi-k').value=g.dataset.k;drawPI()}});RO($('#pi-svg'),drawPI);onShow.pagoint=drawPI;
 
 /* ---------- NPER ---------- */
@@ -757,16 +798,16 @@ function drawNP(){const p=+$('#np-p').value,r=.16/12,n=NPER(r,-p,3000);$('#np-pv
   const svg=$('#np-svg'),[W,H]=sz(svg);if(!W)return;const N=isFinite(n)?Math.ceil(n):60,sal=[3000];for(let k=1;k<=N;k++)sal.push(Math.max(0,sal[k-1]*(1+r)-p));
   const L=70,R=20,T=40,B=60,pw=W-L-R,ph=H-T-B,mx=Math.max(3000,...sal)*1.05,X=k=>L+pw*k/N,Y=y=>T+ph-ph*y/mx,pts=sal.map((y,k)=>X(k)+','+Y(y)).join(' ');let o='';
   for(let i=0;i<=3;i++){const y=mx*i/3;o+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="${GR}"/>`+T_(L-8,Y(y)+5,short(y),{a:'end',c:MU})}
-  o+=`<polygon points="${L},${Y(0)} ${pts} ${X(N)},${Y(0)}" fill="${O1}" opacity=".15"/><polyline points="${pts}" fill="none" stroke="${O1}" stroke-width="5" stroke-linejoin="round"/>`;
-  if(isFinite(n))o+=`<circle cx="${X(N)}" cy="${Y(0)}" r="9" fill="${G2}"/>`+T_(X(N)-12,Y(0)-18,'¡pagada!',{a:'end',c:G2,w:800,s:20});
+  o+=`<polygon points="${L},${Y(0)} ${pts} ${X(N)},${Y(0)}" fill="${INK}" opacity=".04"/><polyline points="${pts}" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+  if(isFinite(n))o+=`<circle cx="${X(N)}" cy="${Y(0)}" r="9" fill="${G2}"/>`+T_(X(N)-12,Y(0)-18,'¡pagada!',{a:'end',c:G2,w:600,s:20});
   o+=T_(L,H-12,'mes 0',{c:MU})+T_(W-R,H-12,'mes '+N,{a:'end',c:MU})+T_(L+pw/2,H-12,'Lo que debes cada mes',{a:'middle',c:MU,s:15});svg.innerHTML=o}
 $('#np-p').oninput=drawNP;RO($('#np-svg'),drawNP);onShow.nper=drawNP;
 
 /* ---------- TASA ---------- */
 function drawTA(){const p=+$('#ta-p').value,t=TASA(12,-p,900);$('#ta-pv').textContent=f('cur',p);$('#ta-f').textContent=`=TASA(12; -${p}; 900)*12`;$('#ta-r').innerHTML=p*12<=900?'0 %':`${f('pct',t*12)}<small>al año</small>`;
   const svg=$('#ta-svg'),[W,H]=sz(svg);if(!W)return;const tt=p*12,mx=Math.max(900,tt),L=40,R=40,bh=110,w=x=>(W-L-R)*x/mx,y1=H/2-bh-30,y2=H/2+30;let o='';
-  o+=T_(L,y1-16,'De contado',{c:MU,s:20})+`<rect x="${L}" y="${y1}" width="${w(900)}" height="${bh}" rx="14" fill="${G1}"/>`+T_(L+20,y1+bh/2+12,'$900',{c:'#fff',w:800,s:34,ns:1});
-  o+=T_(L,y2-16,'En 12 cuotas de '+f('cur',p),{c:MU,s:20})+`<rect x="${L}" y="${y2}" width="${w(Math.min(900,tt))}" height="${bh}" rx="14" fill="${G1}"/>`+(tt>900?`<rect x="${L+w(900)-14}" y="${y2}" width="${w(tt-900)+14}" height="${bh}" rx="14" fill="${O1}"/>`+T_(L+w(900)+w(tt-900)/2,y2+bh+36,'+'+f('cur',tt-900)+' extra',{a:'middle',c:'#c2410c',w:800,s:24}):'')+T_(L+20,y2+bh/2+12,f('cur',tt),{c:'#fff',w:800,s:34,ns:1});
+  o+=T_(L,y1-16,'De contado',{c:MU,s:20})+`<rect x="${L}" y="${y1}" width="${w(900)}" height="${bh}" rx="10" fill="${INK}"/>`+T_(L+20,y1+bh/2+12,'$900',{c:'#fff',w:600,s:34,ns:1});
+  o+=T_(L,y2-16,'En 12 cuotas de '+f('cur',p),{c:MU,s:20})+`<rect x="${L}" y="${y2}" width="${w(Math.min(900,tt))}" height="${bh}" rx="10" fill="${INK}"/>`+(tt>900?`<rect x="${L+w(900)-14}" y="${y2}" width="${w(tt-900)+14}" height="${bh}" rx="10" fill="${O1}"/>`+T_(L+w(900)+w(tt-900)/2,y2+bh+36,'+'+f('cur',tt-900)+' extra',{a:'middle',c:'#107c41',w:600,s:24}):'')+T_(L+20,y2+bh/2+12,f('cur',tt),{c:'#fff',w:600,s:34,ns:1});
   svg.innerHTML=o}
 $('#ta-p').oninput=drawTA;RO($('#ta-svg'),drawTA);onShow.tasa=drawTA;
 
@@ -777,10 +818,10 @@ function drawVN(){const t=+$('#vn-t').value/100,van=FLP[0]+VNA(t,FLP.slice(1));$
   const svg=$('#vn-svg'),[W,H]=sz(svg);if(!W)return;const L=70,R=20,T=50,B=70,pw=W-L-R,ph=H-T-B,mx=10000,zero=T+ph*.45,Y=v=>zero-(v/mx)*ph*.45,bw=pw/6;let o='';
   o+=`<line x1="${L}" x2="${W-R}" y1="${zero}" y2="${zero}" stroke="${MU}" stroke-width="2"/>`;
   FLP.forEach((v,i)=>{const x=L+bw*i+bw*.18,w=bw*.64,d=i?v/P(1+t,i):v;
-    if(i){o+=`<rect x="${x}" y="${Y(v)}" width="${w}" height="${zero-Y(v)}" rx="8" fill="${G1}" opacity=".25"/><rect x="${x+w*.18}" y="${Y(d)}" width="${w*.64}" height="${zero-Y(d)}" rx="6" fill="${G1}"/>`+T_(x+w/2,Y(v)-10,short(v),{a:'middle',c:MU,s:15})+T_(x+w/2,Y(d)+22,short(d),{a:'middle',c:'#fff',w:700,s:14,ns:1})}
-    else o+=`<rect x="${x}" y="${zero}" width="${w}" height="${Y(v)-zero}" rx="8" fill="${O1}"/>`+T_(x+w/2,Y(v)+26,short(v),{a:'middle',c:'#c2410c',w:800,s:18});
+    if(i){o+=`<rect x="${x}" y="${Y(v)}" width="${w}" height="${zero-Y(v)}" rx="6" fill="#eef2ef"/><rect x="${x+w*.18}" y="${Y(d)}" width="${w*.64}" height="${zero-Y(d)}" rx="4" fill="${G2}"/>`+T_(x+w/2,Y(v)-10,short(v),{a:'middle',c:MU,s:15})}
+    else o+=`<rect x="${x}" y="${zero}" width="${w}" height="${Y(v)-zero}" rx="6" fill="${INK}"/>`+T_(x+w/2,Y(v)+26,short(v),{a:'middle',c:INK,w:600,s:18});
     o+=T_(x+w/2,H-B+40,'Año '+i,{a:'middle',c:MU})});
-  o+=T_(L+bw,T-16,'claro = lo que entra · oscuro = lo que vale hoy',{c:MU,s:16});svg.innerHTML=o}
+  o+=T_(L+bw,T-16,'gris = lo que entra · verde = lo que vale hoy',{c:MU,s:16});svg.innerHTML=o}
 $('#vn-t').oninput=drawVN;RO($('#vn-svg'),drawVN);onShow.vna=drawVN;
 
 /* ---------- TIR ---------- */
@@ -788,11 +829,11 @@ const TIRv=TIR(FLP);$('#ti-r').textContent=f('pct',TIRv);
 function drawTI(){const t=+$('#ti-t').value/100,van=FLP[0]+VNA(t,FLP.slice(1));$('#ti-tv').textContent=NF.d2.format(t*100).replace(/,00$/,'')+' %';
   $('#ti-tip').innerHTML=t<TIRv?`Tu tasa (${NF.d2.format(t*100).replace(/,00$/,'')} %) es menor que la TIR: <b style="color:var(--g)">conviene</b>.`:`Tu tasa supera la TIR: <b style="color:var(--ac)">no conviene</b>.`;
   const svg=$('#ti-svg'),[W,H]=sz(svg);if(!W)return;const L=80,R=20,T=40,B=60,pw=W-L-R,ph=H-T-B,rs=Array.from({length:61},(_,i)=>i*.005),vs=rs.map(x=>FLP[0]+VNA(x,FLP.slice(1))),ym=6000,X=x=>L+pw*x/.3,Y=v=>T+ph/2-ph/2*v/ym;let o='';
-  o+=`<rect x="${L}" y="${T}" width="${pw}" height="${ph/2}" fill="${G1}" opacity=".07"/><rect x="${L}" y="${T+ph/2}" width="${pw}" height="${ph/2}" fill="${O1}" opacity=".07"/>`+T_(W-R-10,T+30,'gana',{a:'end',c:G2,w:800,s:22})+T_(W-R-10,T+ph-14,'pierde',{a:'end',c:'#c2410c',w:800,s:22});
+  o+=`<rect x="${L}" y="${T}" width="${pw}" height="${ph/2}" fill="none"/><rect x="${L}" y="${T+ph/2}" width="${pw}" height="${ph/2}" fill="none"/>`+T_(W-R-10,T+30,'gana',{a:'end',c:G2,w:500,s:20})+T_(W-R-10,T+ph-14,'pierde',{a:'end',c:MU,w:500,s:20});
   o+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="${MU}" stroke-width="2"/>`;
-  o+=`<polyline points="${rs.map((x,i)=>X(x)+','+Y(Math.max(-ym,Math.min(ym,vs[i])))).join(' ')}" fill="none" stroke="${G2}" stroke-width="5"/>`;
-  o+=`<circle cx="${X(TIRv)}" cy="${Y(0)}" r="11" fill="#fff" stroke="#13231a" stroke-width="4"/>`+T_(X(TIRv),Y(0)+40,'TIR '+f('pct',TIRv),{a:'middle',w:800,s:22});
-  o+=`<circle cx="${X(t)}" cy="${Y(Math.max(-ym,Math.min(ym,van)))}" r="10" fill="${O1}"/>`+T_(X(t)+14,Y(Math.max(-ym,Math.min(ym,van)))-14,'tu tasa',{c:'#c2410c',w:700,s:18});
+  o+=`<polyline points="${rs.map((x,i)=>X(x)+','+Y(Math.max(-ym,Math.min(ym,vs[i])))).join(' ')}" fill="none" stroke="${INK}" stroke-width="2"/>`;
+  o+=`<circle cx="${X(TIRv)}" cy="${Y(0)}" r="11" fill="#fff" stroke="#13231a" stroke-width="4"/>`+T_(X(TIRv),Y(0)+40,'TIR '+f('pct',TIRv),{a:'middle',w:600,s:22});
+  o+=`<circle cx="${X(t)}" cy="${Y(Math.max(-ym,Math.min(ym,van)))}" r="10" fill="${O1}"/>`+T_(X(t)+14,Y(Math.max(-ym,Math.min(ym,van)))-14,'tu tasa',{c:'#107c41',w:700,s:18});
   for(let i=0;i<=6;i++)o+=T_(X(i*.05),H-B+30,i*5+'%',{a:'middle',c:MU});o+=T_(L+pw/2,H-10,'Tasa que exiges',{a:'middle',c:MU,s:15});svg.innerHTML=o}
 $('#ti-t').oninput=drawTI;RO($('#ti-svg'),drawTI);onShow.tir=drawTI;
 
