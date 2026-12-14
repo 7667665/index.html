@@ -235,6 +235,8 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink);fo
 .mis li i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--ln);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
 .mis li.ok{border-color:var(--g);background:var(--gl)}.mis li.ok i{background:var(--g);border-color:var(--g);color:#fff}
 .mis li button{margin-left:auto;border:0;background:none;color:var(--g);cursor:pointer;font-size:14px;text-decoration:underline}
+.how{font-size:15px;color:var(--mut);margin:8px 0 0;line-height:1.45}.how b{color:#4ade80}
+.axt{font:600 13px Inter,sans-serif;fill:#4ade80!important}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:8px 0}
 .legend i{display:inline-block;width:18px;height:4px;margin-right:6px;vertical-align:middle;border-radius:2px}
 </style>
@@ -260,6 +262,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink);fo
     <div>
       <div class="fig dp grow"><svg id="ce-svg" role="img" aria-label="Gráfico de puntos de las notas"></svg></div>
       <div class="legend"><span><i style="background:var(--ac)"></i>Media</span><span><i style="background:var(--g)"></i>Mediana</span><span><i style="background:var(--bl)"></i>Moda</span></div>
+      <p class="how"><b>Cómo leer:</b> Cada punto es un estudiante y la columna sobre un número muestra cuántos sacaron esa nota. La línea naranja (media) es el promedio; la verde punteada (mediana) deja la mitad de notas a cada lado; el triángulo azul marca la moda.</p>
     </div>
   </div>
 </section>
@@ -283,6 +286,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink);fo
     <div>
       <div class="fig dp grow"><svg id="di-svg" role="img" aria-label="Notas con banda de una desviación estándar"></svg></div>
       <div class="legend"><span><i style="background:var(--ac)"></i>Media</span><span><i style="background:color-mix(in srgb,var(--g) 30%,transparent);height:12px"></i>Media ± 1 desviación estándar (≈ 2 de cada 3 notas)</span><span><i style="background:var(--mut)"></i>Rango (mín. a máx.)</span></div>
+      <p class="how"><b>Cómo leer:</b> Si la franja verde es <b>angosta</b>, el curso es parejo (desviación pequeña); si es <b>ancha</b>, las notas están muy repartidas. La barra gris de arriba va de la nota más baja a la más alta.</p>
     </div>
   </div>
 </section>
@@ -301,7 +305,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink);fo
       <div class="note" id="fo-n"></div>
       <table class="xt" style="margin-top:6px"><tr><th>Valor</th><th>Asimetría</th><th>Curtosis</th></tr><tr><td>&gt; 0</td><td>Cola a la derecha</td><td>Más puntiaguda que la normal</td></tr><tr><td>≈ 0</td><td>Simétrica</td><td>Como la normal</td></tr><tr><td>&lt; 0</td><td>Cola a la izquierda</td><td>Más plana que la normal</td></tr></table>
     </div>
-    <div><div class="fig grow"><svg id="fo-svg" role="img" aria-label="Histograma de la forma elegida"></svg></div></div>
+    <div><div class="fig grow"><svg id="fo-svg" role="img" aria-label="Histograma de la forma elegida"></svg></div><p class="how"><b>Cómo leer:</b> cada barra cuenta cuántos de los 200 estudiantes sacaron esa nota. La <b>asimetría</b> dice hacia qué lado se estira la cola; la <b>curtosis</b>, si el centro es un pico alto o una meseta.</p></div>
   </div>
 </section>
 
@@ -371,6 +375,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink);fo
     </div>
     <div>
       <div class="fig grow"><svg id="hi-svg" role="img" aria-label="Histograma de frecuencias"></svg></div>
+      <p class="how"><b>Cómo leer:</b> cada barra es una clase y su altura dice cuántas notas caen en ella (escala izquierda). La línea naranja va sumando de izquierda a derecha hasta llegar a 100 % (escala derecha).</p>
       <div class="note" id="hi-n"></div>
     </div>
   </div>
@@ -398,7 +403,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink);fo
       <div class="fx" style="margin-top:10px"><span>fx</span><code id="ti-fx"></code></div>
       <div class="note" id="ti-n"></div>
     </div>
-    <div><div class="fig grow"><svg id="ti-svg" role="img" aria-label="Línea de tiempo de flujos de dinero"></svg></div></div>
+    <div><div class="fig grow"><svg id="ti-svg" role="img" aria-label="Línea de tiempo de flujos de dinero"></svg></div><p class="how"><b>Cómo leer:</b> la línea horizontal son los meses. Una flecha <b>verde hacia arriba</b> es dinero que recibes; una <b style="color:#ff8a4c">naranja hacia abajo</b>, dinero que pagas. El largo de la flecha indica el monto.</p></div>
   </div>
 </section>
 
@@ -422,7 +427,8 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink);fo
       <p id="vf-y2" style="margin:8px 0 0;font-size:15px;color:var(--mut)">Toca una barra del gráfico para ver el saldo de ese año.</p>
     </div>
     <div><div class="fig grow"><svg id="vf-svg" role="img" aria-label="Crecimiento del ahorro por año"></svg></div>
-      <div class="legend"><span><i style="background:var(--g);height:12px"></i>Lo que aportaste</span><span><i style="background:var(--ac);height:12px"></i>Intereses ganados</span></div></div>
+      <div class="legend"><span><i style="background:var(--g);height:12px"></i>Lo que aportaste</span><span><i style="background:var(--ac);height:12px"></i>Intereses ganados</span></div>
+      <p class="how"><b>Cómo leer:</b> cada barra es tu dinero al terminar ese año. La parte verde es lo que tú pusiste; la naranja, lo que ganó el interés. El naranja crece cada vez más rápido: es el <b>interés compuesto</b>.</p></div>
   </div>
 </section>
 
@@ -443,7 +449,8 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink);fo
       <table class="xt" id="pa-tb" style="font-size:14px"></table>
     </div>
     <div><div class="fig grow"><svg id="pa-svg" role="img" aria-label="Interés y capital de cada cuota"></svg></div>
-      <div class="legend"><span><i style="background:var(--ac);height:12px"></i>PAGOINT (interés)</span><span><i style="background:var(--g);height:12px"></i>PAGOPRIN (capital)</span><span>Toca una barra para elegir la cuota</span></div></div>
+      <div class="legend"><span><i style="background:var(--ac);height:12px"></i>PAGOINT (interés)</span><span><i style="background:var(--g);height:12px"></i>PAGOPRIN (capital)</span><span>Toca una barra para elegir la cuota</span></div>
+      <p class="how"><b>Cómo leer:</b> cada barra es una cuota y todas miden lo mismo (cuota fija). Dentro de cada una, el <b style="color:#ff8a4c">naranja</b> es interés y el <b>verde</b> es lo que baja tu deuda. Con el tiempo el naranja se achica y el verde crece.</p></div>
   </div>
 </section>
 
@@ -462,7 +469,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink);fo
       <div class="kpi"><small>Meses para pagarla</small><div class="big" id="np-big"></div></div>
       <div class="fx" style="margin-top:10px"><span>fx</span><code id="np-fx"></code></div>
       <p id="np-n" style="margin:10px 0 0"></p>
-      <div class="fig grow" style="margin-top:8px"><svg id="np-svg" role="img" aria-label="Saldo de la deuda mes a mes"></svg></div>
+      <div class="fig grow" style="margin-top:8px"><svg id="np-svg" role="img" aria-label="Saldo de la deuda mes a mes"></svg></div><p class="how"><b>Cómo leer:</b> la curva es lo que aún debes cada mes; donde toca 0 terminaste de pagar.</p>
     </div>
     <div>
       <h3 style="margin-top:0">TASA · ¿Cuánto interés esconde la oferta?</h3>
@@ -473,7 +480,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink);fo
       </div>
       <div class="kpis"><div class="kpi"><small>Tasa mensual</small><b id="ta-m"></b><code id="ta-fx"></code></div><div class="kpi"><small>Tasa anual (×12)</small><b id="ta-a"></b><code>=TASA(…)*12</code></div></div>
       <p id="ta-n2" style="margin:10px 0 0"></p>
-      <div class="fig grow" style="margin-top:8px"><svg id="ta-svg" role="img" aria-label="Precio de contado frente a lo pagado en cuotas"></svg></div>
+      <div class="fig grow" style="margin-top:8px"><svg id="ta-svg" role="img" aria-label="Precio de contado frente a lo pagado en cuotas"></svg></div><p class="how"><b>Cómo leer:</b> compara las dos barras; el pedazo naranja es el costo de comprar a cuotas.</p>
     </div>
   </div>
 </section>
@@ -499,7 +506,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink);fo
       <div class="kpis" id="vn-k"></div>
       <p id="vn-n" style="margin:10px 0 0"></p>
     </div>
-    <div><div class="fig grow"><svg id="vn-svg" role="img" aria-label="Perfil del VAN según la tasa"></svg></div></div>
+    <div><div class="fig grow"><svg id="vn-svg" role="img" aria-label="Perfil del VAN según la tasa"></svg></div><p class="how"><b>Cómo leer:</b> cada punto de la curva dice cuánto gana (arriba de 0) o pierde (abajo de 0) el proyecto según la tasa que exijas. El punto naranja es tu tasa actual; donde la curva cruza el 0 está la <b>TIR</b>.</p></div>
   </div>
 </section>
 
@@ -779,15 +786,19 @@ addEventListener('hashchange',()=>{const i=slides.findIndex(s=>'#'+s.id===locati
 /* ---------- utilidades de gráfico ---------- */
 const nice=m=>{if(m<=0)return 1;const p=10**Math.floor(Math.log10(m));for(const s of [1,2,2.5,5,10])if(s*p>=m)return s*p;return 10*p};
 const short=x=>{const a=Math.abs(x);return (x<0?'−':'')+'$'+(a>=1e6?NF.d2.format(a/1e6)+' M':a>=1e4?NF.int.format(a/1e3)+' mil':NF.int.format(a))};
+const yTit=(t,T,ph)=>`<text class="axt" transform="rotate(-90 13 ${T+ph/2})" x="13" y="${T+ph/2+4}" text-anchor="middle">${t}</text>`;
+const xTit=(t,x,y)=>`<text class="axt" x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+const note=(x,y,t,anc='start',col='#e8f3ec')=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-weight="700" style="fill:${col}">${t}</text>`;
 function histo(svg,counts,labels,opt={}){
   const W2=svg.clientWidth,H=svg.clientHeight;if(!W2||!H)return;
-  const L=46,R=opt.acc?52:14,T=16,Bm=opt.rot?54:34,pw=W2-L-R,ph=H-T-Bm,n=counts.length;
+  const L=opt.yt?66:46,R=opt.acc?(opt.y2t?74:52):14,T=16,Bm=(opt.rot?54:34)+(opt.xt?22:0),pw=W2-L-R,ph=H-T-Bm,n=counts.length;
   const cm=Math.max(1,...counts),st=Math.max(1,Math.ceil(nice(cm/4))),mx=Math.ceil(cm/st)*st+(Math.ceil(cm/st)*st-cm<st*.15?st:0),nt=mx/st,bw=pw/n;let o='';
   for(let i=0;i<=nt;i++){const v=st*i,y=T+ph-ph*i/nt;o+=`<line x1="${L}" x2="${W2-R}" y1="${y}" y2="${y}" stroke="var(--ln)"/><text x="${L-6}" y="${y+5}" text-anchor="end">${NF.int.format(v)}</text>`}
   counts.forEach((c,i)=>{const h=ph*c/mx,x=L+bw*i+bw*.08;o+=`<rect data-bi="${i}" class="${opt.anim?'gbar':''}" style="cursor:pointer;animation-delay:${i*40}ms" x="${x}" y="${T+ph-h}" width="${Math.max(1,bw*.84)}" height="${h}" fill="${opt.col||'url(#gG)'}" rx="5"><title>${esc(labels[i])}: ${c}</title></rect>`;if(c&&bw>22)o+=`<text x="${x+bw*.42}" y="${T+ph-h-6}" text-anchor="middle" font-weight="600">${c}</text>`;
     if(!opt.every||i%opt.every===0){const lx=L+bw*(i+.5);o+=opt.rot?`<text x="${lx}" y="${T+ph+16}" text-anchor="end" transform="rotate(-35 ${lx} ${T+ph+16})">${esc(labels[i])}</text>`:`<text x="${lx}" y="${T+ph+22}" text-anchor="middle">${esc(labels[i])}</text>`}});
   if(opt.acc){const tot=counts.reduce((a,b)=>a+b,0)||1;let s=0;const pts=counts.map((c,i)=>{s+=c;return [L+bw*(i+.5),T+ph-ph*s/tot]});o+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--ac)" stroke-width="3"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--ac)"/>`).join('');for(let i=0;i<=4;i++){const y=T+ph-ph*i/4;o+=`<text x="${W2-R+6}" y="${y+5}">${i*25}%</text>`}}
   o+=`<line x1="${L}" x2="${W2-R}" y1="${T+ph}" y2="${T+ph}" stroke="var(--mut)"/>`;
+  if(opt.yt)o+=yTit(opt.yt,T,ph);if(opt.xt)o+=xTit(opt.xt,L+pw/2,H-6);if(opt.y2t)o+=`<text class="axt" transform="rotate(90 ${W2-12} ${T+ph/2})" x="${W2-12}" y="${T+ph/2+4}" text-anchor="middle" style="fill:var(--ac)">${opt.y2t}</text>`;
   svg.innerHTML=o;
 }
 
@@ -796,7 +807,7 @@ $('#agenda').innerHTML=slides.slice(1).map((s,i)=>{const m=s.dataset.t.match(/^(
 $('#agenda').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)};
 $('#cv-m').textContent=NF.d2.format(mean(PA));$('#cv-p').textContent=f('cur2',PAGO(.11/12,60,15000));
 const cvBins=[8,10,12,14,16,18,20],cvC=cvBins.map((b,i)=>PA.filter(x=>x<=b&&(i?x>cvBins[i-1]:true)).length);
-const drawCv=()=>histo($('#cv-h'),cvC,cvBins.map((b,i)=>i?`${cvBins[i-1]+1}-${b}`:`≤${b}`),{anim:!RM});
+const drawCv=()=>histo($('#cv-h'),cvC,cvBins.map((b,i)=>i?`${cvBins[i-1]+1}-${b}`:`≤${b}`),{anim:!RM,yt:'N.º de estudiantes',xt:'Rango de notas'});
 RO($('#cv-h').parentNode,drawCv);onShow.portada=drawCv;
 
 /* ---------- 2 ACTIVAR ---------- */
@@ -835,15 +846,15 @@ $('#ac-ok').onclick=()=>{if(acSel==='Estadística descriptiva')go(5);else if(acS
 /* ---------- gráfico de puntos (3 y 4) ---------- */
 function dotplot(svg,a,mode2,onClick){
   const W2=svg.clientWidth,H=svg.clientHeight;if(!W2||!H)return;
-  const L=26,R=26,T=24,Bm=40,pw=W2-L-R,base=H-Bm,X=v=>L+pw*v/20;
+  const L=26,R=26,T=24,Bm=58,pw=W2-L-R,base=H-Bm,X=v=>L+pw*v/20;
   const cnt={},pts=[];a.forEach((v,i)=>{cnt[v]=(cnt[v]||0)+1;pts.push([v,cnt[v],i])});
   const maxc=Math.max(...Object.values(cnt),1),r=Math.min(11,(base-T-30)/(maxc*2.2),pw/21/2.3);
   let o=`<rect x="0" y="0" width="${W2}" height="${H}" fill="transparent" data-axis="1"/>`;
   const m=mean(a),s=sd(a);
-  if(mode2==='disp'){o+=`<rect x="${X(Math.max(0,m-s))}" y="${T}" width="${X(Math.min(20,m+s))-X(Math.max(0,m-s))}" height="${base-T}" fill="var(--g)" opacity=".16"/>`;
-    const mn=Math.min(...a),mx=Math.max(...a);o+=`<line x1="${X(mn)}" x2="${X(mx)}" y1="${T+6}" y2="${T+6}" stroke="var(--mut)" stroke-width="3"/><line x1="${X(mn)}" x2="${X(mn)}" y1="${T}" y2="${T+12}" stroke="var(--mut)" stroke-width="3"/><line x1="${X(mx)}" x2="${X(mx)}" y1="${T}" y2="${T+12}" stroke="var(--mut)" stroke-width="3"/>`}
+  if(mode2==='disp'){o+=`<rect x="${X(Math.max(0,m-s))}" y="${T}" width="${X(Math.min(20,m+s))-X(Math.max(0,m-s))}" height="${base-T}" fill="var(--g)" opacity=".16"/>`+`<text x="${(X(Math.max(0,m-s))+X(Math.min(20,m+s)))/2}" y="${T+62}" text-anchor="middle" font-weight="700" style="fill:#4ade80">media ± 1 desviación</text><text x="${(X(Math.max(0,m-s))+X(Math.min(20,m+s)))/2}" y="${T+80}" text-anchor="middle" style="fill:#4ade80">aquí está la mayoría</text>`;
+    const mn=Math.min(...a),mx=Math.max(...a);o+=`<line x1="${X(mn)}" x2="${X(mx)}" y1="${T+6}" y2="${T+6}" stroke="var(--mut)" stroke-width="3"/><text x="${X(mn)}" y="${T+28}" style="fill:var(--mut)" font-weight="700">Rango: de ${mn} a ${mx}</text><line x1="${X(mn)}" x2="${X(mn)}" y1="${T}" y2="${T+12}" stroke="var(--mut)" stroke-width="3"/><line x1="${X(mx)}" x2="${X(mx)}" y1="${T}" y2="${T+12}" stroke="var(--mut)" stroke-width="3"/>`}
   for(let v=0;v<=20;v++){o+=`<line x1="${X(v)}" x2="${X(v)}" y1="${base}" y2="${base+6}" stroke="var(--mut)"/><text x="${X(v)}" y="${base+24}" text-anchor="middle">${v}</text>`}
-  o+=`<line x1="${L}" x2="${W2-R}" y1="${base}" y2="${base}" stroke="var(--mut)" stroke-width="2"/>`;
+  o+=`<line x1="${L}" x2="${W2-R}" y1="${base}" y2="${base}" stroke="var(--mut)" stroke-width="2"/>`+xTit('Nota obtenida (sobre 20)',L+pw/2,H-8)+`<text x="${L}" y="${H-8}" style="fill:var(--mut)">Cada ● = 1 estudiante</text>`;
   pts.forEach(([v,k,i])=>o+=`<circle data-i="${i}" cx="${X(v)}" cy="${base-r*1.15-(k-1)*r*2.2}" r="${r}" fill="url(#dG)" stroke="#07120c" stroke-width="1.5" style="cursor:pointer"><title>Nota ${v} (toca para quitar)</title></circle>`);
   const line=(v,c,lb,dy,dash,anc)=>`<line x1="${X(v)}" x2="${X(v)}" y1="${T+4}" y2="${base}" stroke="${c}" stroke-width="3" ${dash?'stroke-dasharray="7 5"':''}/><text x="${X(v)+(anc==='end'?-8:8)}" y="${T+16+dy}" text-anchor="${anc||'start'}" font-weight="700" style="fill:${c}">${lb}</text>`;
   o+=line(m,'var(--ac)','Media '+NF.d2.format(m),0,false,mode2==='cent'&&median(a)>m?'end':'start');
@@ -898,7 +909,9 @@ function upd5(){const g=+$('#fo-g').value,h=+$('#fo-h').value,a=shape(g,h),sk=sk
   $('#fo-gv').textContent=g<-.05?'← izquierda':g>.05?'derecha →':'centrada';$('#fo-hv').textContent=h<-.05?'más plana':h>.05?'más puntiaguda':'normal';
   $('#fo-k').innerHTML=`<div class="kpi"><small>Coeficiente de asimetría</small><b>${NF.d2.format(sk)}</b><code>=COEFICIENTE.ASIMETRIA(A2:A201)</code></div><div class="kpi"><small>Curtosis</small><b>${NF.d2.format(ku)}</b><code>=CURTOSIS(A2:A201)</code></div>`;
   $('#fo-n').innerHTML=(Math.abs(sk)<.3?'Casi <b>simétrica</b>.':sk>0?'<b>Cola a la derecha</b>: muchas notas bajas y pocas muy altas (como los ingresos de una ciudad).':'<b>Cola a la izquierda</b>: muchas notas altas y pocas muy bajas (como un examen fácil).')+' '+(ku>.5?'Curtosis positiva: datos <b>amontonados</b> en el centro.':ku<-.5?'Curtosis negativa: datos <b>repartidos</b>, forma plana.':'Curtosis cerca de 0: parecida a la normal.')+' (200 datos de ejemplo.)';
-  const c=Array.from({length:21},(_,v)=>a.filter(x=>x===v).length);histo($('#fo-svg'),c,c.map((_,i)=>String(i)),{every:2});}
+  const c=Array.from({length:21},(_,v)=>a.filter(x=>x===v).length);histo($('#fo-svg'),c,c.map((_,i)=>String(i)),{every:2,yt:'N.º de estudiantes',xt:'Nota obtenida (0 a 20)'});
+  const sv=$('#fo-svg'),Wd=sv.clientWidth;if(Wd&&Math.abs(sk)>=.3)sv.insertAdjacentHTML('beforeend',note(sk>0?Wd-30:96,60,sk>0?'cola larga →':'← cola larga',sk>0?'end':'start','#ff8a4c'));
+  if(Wd&&Math.abs(sk)>=.3)sv.insertAdjacentHTML('beforeend',note(sk>0?96:Wd-30,34,'aquí se amontonan las notas',sk>0?'start':'end','#4ade80'));}
 segBind('#fo-seg',v=>{const [g,h]=v.split(';');$('#fo-g').value=g;$('#fo-h').value=h;upd5()});
 ['#fo-g','#fo-h'].forEach(id=>$(id).oninput=()=>{$$('#fo-seg button').forEach(b=>b.classList.remove('on'));upd5()});
 RO($('#fo-svg'),upd5);onShow.forma=upd5;
@@ -940,7 +953,7 @@ function upd7(){
   if($('#hi-par').checked){const o=C.map((c,i)=>[c,Lb[i]]).sort((x,y)=>y[0]-x[0]);C=o.map(x=>x[0]);Lb=o.map(x=>x[1])}
   const acc=$('#hi-acc').checked;let s=0;
   $('#hi-t').innerHTML='<table class="xt"><tr><th>Clase</th><th>Frecuencia</th>'+(acc?'<th>% acumulado</th>':'')+'</tr>'+C.map((c,i)=>{s+=c;return `<tr><td>${esc(Lb[i])}</td><td class="n">${c}</td>${acc?`<td class="n">${NF.pct2.format(s/a.length)}</td>`:''}</tr>`}).join('')+'</table>';
-  histo($('#hi-svg'),C,Lb.map(x=>x==='y mayor...'?'y mayor…':(auto||Lb.length>9)?x:'≤ '+x),{acc,rot:C.length>9});
+  histo($('#hi-svg'),C,Lb.map(x=>x==='y mayor...'?'y mayor…':(auto||Lb.length>9)?x:'≤ '+x),{acc,rot:C.length>9,yt:'Frecuencia (n.º de notas)',xt:'Clase (límite superior de la nota)',y2t:acc?'% acumulado':''});
   const mi=C.indexOf(Math.max(...C));
   $('#hi-n').innerHTML=(auto?'Con el rango de clases vacío, Excel crea clases de igual ancho entre el mínimo y el máximo; por eso salen límites con decimales. ':'')+`La clase con más notas es <b>${esc(Lb[mi])}</b> (${C[mi]} de ${a.length}). Con fórmula: <code>=FRECUENCIA(A2:A41; clases)</code>.`;
 }
@@ -995,10 +1008,12 @@ function upd9(){
     $('#vf-n').innerHTML=v>0?`Con ${f('cur',p)} al mes ya superas la meta sin depósito inicial: VA da positivo (${f('cur2',v)}), así que no necesitas depositar nada.`:`El resultado sale <b style="color:var(--ac)">negativo</b>: es dinero que sale hoy de tu bolsillo. Sumando ${f('cur',p)} al mes llegas a ${f('cur',g)}.`;
     const d=Math.max(0,-v);for(let k=1;k<=y;k++){const vv=VF(r,k*12,-p,-d),a=d+p*12*k;yrs.push([a,vv-a])}}
   const svg=$('#vf-svg'),Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;
-  const L=70,R=14,T=16,B=34,pw=Wd-L-R,ph=H-T-B,mx=nice(Math.max(...yrs.map(x=>x[0]+x[1]),1)),bw=pw/yrs.length;let o='';
+  const L=86,R=14,T=28,B=50,pw=Wd-L-R,ph=H-T-B,mx=nice(Math.max(...yrs.map(x=>x[0]+x[1]),1)),bw=pw/yrs.length;let o='';
   for(let i=0;i<=4;i++){const yy=T+ph-ph*i/4;o+=`<line x1="${L}" x2="${Wd-R}" y1="${yy}" y2="${yy}" stroke="var(--ln)"/><text x="${L-6}" y="${yy+5}" text-anchor="end">${short(mx*i/4)}</text>`}
   if(vfM==='va')o+=`<line x1="${L}" x2="${Wd-R}" y1="${T+ph-ph*g/mx}" y2="${T+ph-ph*g/mx}" stroke="var(--ink)" stroke-dasharray="6 4" stroke-width="2"/><text x="${L+6}" y="${T+ph-ph*g/mx-6}" font-weight="700">Meta</text>`;
-  yrs.forEach(([a,i],k)=>{const x=L+bw*k+bw*.12,w=bw*.76,ha=ph*a/mx,hi=ph*Math.max(0,i)/mx;o+=`<rect data-y="${k+1}" x="${x}" y="${T}" width="${w}" height="${ph}" fill="transparent" style="cursor:pointer"/><rect x="${x}" y="${T+ph-ha}" width="${w}" height="${ha}" fill="url(#gG)" pointer-events="none"><title>Año ${k+1}: aportado ${f('cur',a)}</title></rect><rect x="${x}" y="${T+ph-ha-hi}" width="${w}" height="${hi}" fill="url(#gA)" pointer-events="none"><title>Año ${k+1}: intereses ${f('cur',i)}</title></rect>`;if(yrs.length<=15||k%2===0||k===yrs.length-1)o+=`<text x="${x+w/2}" y="${H-12}" text-anchor="middle">${k+1}</text>`});
+  yrs.forEach(([a,i],k)=>{const x=L+bw*k+bw*.12,w=bw*.76,ha=ph*a/mx,hi=ph*Math.max(0,i)/mx;o+=`<rect data-y="${k+1}" x="${x}" y="${T}" width="${w}" height="${ph}" fill="transparent" style="cursor:pointer"/><rect x="${x}" y="${T+ph-ha}" width="${w}" height="${ha}" fill="url(#gG)" pointer-events="none"><title>Año ${k+1}: aportado ${f('cur',a)}</title></rect><rect x="${x}" y="${T+ph-ha-hi}" width="${w}" height="${hi}" fill="url(#gA)" pointer-events="none"><title>Año ${k+1}: intereses ${f('cur',i)}</title></rect>`;if(yrs.length<=15||k%2===0||k===yrs.length-1)o+=`<text x="${x+w/2}" y="${H-28}" text-anchor="middle">${k+1}</text>`});
+  {const [a,i]=yrs[yrs.length-1],xe=L+bw*(yrs.length-1)+bw*.5;o+=note(Math.min(xe,Wd-R-4),T+ph-ph*(a+i)/mx-8,'Total '+short(a+i),xe>Wd-120?'end':'middle')}
+  o+=yTit('Dinero acumulado',T,ph)+xTit('Año',L+pw/2,H-6);
   svg.innerHTML=o;
 }
 segBind('#vf-m',v=>{vfM=v;upd9()});
@@ -1016,12 +1031,14 @@ function upd10(){
   $('#pa-tb').innerHTML='<tr><th>Cuota</th><th>Pago</th><th>Interés</th><th>Capital</th><th>Saldo</th></tr>'+rowsT.join('');
   $('#pa-n2').innerHTML=`Interés + capital = cuota (${f('cur2',ip)} + ${f('cur2',pp)} = ${f('cur2',p)}). Saldo después de la cuota ${k}: <b>${f('cur2',Math.max(0,saldo))}</b>. En total pagas <b style="color:var(--ac)">${f('cur',-p*n-v)}</b> de intereses.`;
   const svg=$('#pa-svg'),Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;
-  const L=64,R=14,T=16,B=34,pw=Wd-L-R,ph=H-T-B,mx=nice(-p),bw=pw/n;let o='';
+  const L=84,R=14,T=16,B=50,pw=Wd-L-R,ph=H-T-B,mx=nice(-p),bw=pw/n;let o='';
   for(let i=0;i<=4;i++){const yy=T+ph-ph*i/4;o+=`<line x1="${L}" x2="${Wd-R}" y1="${yy}" y2="${yy}" stroke="var(--ln)"/><text x="${L-6}" y="${yy+5}" text-anchor="end">${short(mx*i/4)}</text>`}
   for(let i=1;i<=n;i++){const a=-PAGOINT(r,i,n,v),b=-PAGOPRIN(r,i,n,v),x=L+bw*(i-1),w=Math.max(1,bw-1),hb=ph*b/mx,ha=ph*a/mx,sel=i===k;
     o+=`<g data-k="${i}" style="cursor:pointer" opacity="${sel?1:.78}"><rect x="${x}" y="${T}" width="${bw}" height="${ph}" fill="transparent"/><rect x="${x}" y="${T+ph-hb}" width="${w}" height="${hb}" fill="url(#gG)"/><rect x="${x}" y="${T+ph-hb-ha}" width="${w}" height="${ha}" fill="url(#gA)"/><title>Cuota ${i}: interés ${f('cur2',a)} · capital ${f('cur2',b)}</title></g>`;
     if(sel)o+=`<rect x="${x-2}" y="${T+ph-hb-ha-2}" width="${w+4}" height="${hb+ha+4}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
-    if(i===1||i%12===0)o+=`<text x="${x+bw/2}" y="${H-12}" text-anchor="middle">${i}</text>`}
+    if(i===1||i%12===0)o+=`<text x="${x+bw/2}" y="${H-28}" text-anchor="middle">${i}</text>`}
+  const yTop=T+ph-ph*(-p)/mx;o+=note(L+8,yTop-30,'Al inicio: mucho interés (naranja)','start','#ff8a4c')+note(Wd-R-4,yTop-12,'Al final: casi todo es capital (verde)','end','#4ade80');
+  o+=yTit('Valor de la cuota',T,ph)+xTit('Número de cuota (mes)',L+pw/2,H-6);
   svg.innerHTML=o;
 }
 ['#pa-v','#pa-r','#pa-n','#pa-k'].forEach(id=>$(id).oninput=upd10);RO($('#pa-svg'),upd10);onShow.pago=upd10;
@@ -1044,14 +1061,14 @@ function upd11(){
 function npDraw(){const svg=$('#np-svg'),Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;
   const v=+$('#np-v').value,r=+$('#np-r').value/1200,p=+$('#np-p').value,n=NPER(r,-p,v),N=isFinite(n)?Math.ceil(n):60;
   const sal=[v];for(let k=1;k<=N&&k<=360;k++){sal.push(Math.max(0,sal[k-1]*(1+r)-p))}
-  const L=64,Rr=14,T=26,B=30,pw=Wd-L-Rr,ph=H-T-B,mx=nice(Math.max(...sal)),X=k=>L+pw*k/(sal.length-1||1),Y=y=>T+ph-ph*y/mx;let o='';
+  const L=80,Rr=14,T=26,B=40,pw=Wd-L-Rr,ph=H-T-B,mx=nice(Math.max(...sal)),X=k=>L+pw*k/(sal.length-1||1),Y=y=>T+ph-ph*y/mx;let o='';
   for(let i=0;i<=2;i++){const y=T+ph-ph*i/2;o+=`<line x1="${L}" x2="${Wd-Rr}" y1="${y}" y2="${y}" stroke="var(--ln)"/><text x="${L-6}" y="${y+5}" text-anchor="end">${short(mx*i/2)}</text>`}
   o+=`<polygon points="${L},${T+ph} ${sal.map((y,k)=>X(k)+','+Y(y)).join(' ')} ${X(sal.length-1)},${T+ph}" fill="url(#aA)"/><polyline points="${sal.map((y,k)=>X(k)+','+Y(y)).join(' ')}" fill="none" stroke="var(--ac)" stroke-width="3"/>`;
-  o+=`<text x="${L+6}" y="${T-8}" style="fill:var(--mut)">Saldo de la deuda mes a mes${isFinite(n)?'':' (no baja)'}</text><text x="${Wd-Rr}" y="${H-8}" text-anchor="end">${isFinite(n)?'mes '+N:'60 meses'}</text>`;svg.innerHTML=o}
+  o+=`<text x="${L+6}" y="${T-8}" style="fill:var(--mut)">Saldo de la deuda mes a mes${isFinite(n)?'':' (no baja)'}</text><text x="${Wd-Rr}" y="${H-8}" text-anchor="end">${isFinite(n)?'deuda en 0 en el mes '+N:'60 meses'}</text><text x="${L}" y="${H-8}">mes 0</text>`+yTit('Lo que debes',T,ph)+xTit('Meses →',L+pw/2,H-8);svg.innerHTML=o}
 function taDraw(){const svg=$('#ta-svg'),Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;
   const tv=+$('#ta-v').value,tt=+$('#ta-n').value*+$('#ta-p').value,mx=Math.max(tv,tt),L=130,Rr=90,bh=Math.min(56,(H-40)/2.6),y1=H/2-bh-8,y2=H/2+8,w=x=>(Wd-L-Rr)*x/mx;
   svg.innerHTML=`<text x="${L-10}" y="${y1+bh/2+5}" text-anchor="end">De contado</text><rect x="${L}" y="${y1}" width="${w(tv)}" height="${bh}" fill="url(#gGh)" rx="8"/><text x="${L+w(tv)+8}" y="${y1+bh/2+5}" font-weight="700">${f('cur',tv)}</text>`+
-  `<text x="${L-10}" y="${y2+bh/2+5}" text-anchor="end">En cuotas</text><rect x="${L}" y="${y2}" width="${w(Math.min(tv,tt))}" height="${bh}" fill="url(#gGh)" rx="8"/>${tt>tv?`<rect x="${L+w(tv)}" y="${y2}" width="${w(tt-tv)}" height="${bh}" fill="var(--ac)"/>`:''}<text x="${L+w(tt)+8}" y="${y2+bh/2+5}" font-weight="700">${f('cur',tt)}</text>`}
+  `<text x="${L-10}" y="${y2+bh/2+5}" text-anchor="end">En cuotas</text><rect x="${L}" y="${y2}" width="${w(Math.min(tv,tt))}" height="${bh}" fill="url(#gGh)" rx="8"/>${tt>tv?`<rect x="${L+w(tv)}" y="${y2}" width="${w(tt-tv)}" height="${bh}" fill="var(--ac)"/>`:''}<text x="${L+w(tt)+8}" y="${y2+bh/2+5}" font-weight="700">${f('cur',tt)}</text>${tt>tv?note(L+w(tv)+w(tt-tv)/2,y2+bh+24,'↑ lo extra que pagas: '+f('cur',tt-tv),'middle','#ff8a4c'):''}`}
 const u11=()=>{upd11();npDraw();taDraw()};
 ['#np-v','#np-r','#np-p','#ta-v','#ta-n','#ta-p'].forEach(id=>$(id).oninput=u11);RO($('#np-svg'),npDraw);RO($('#ta-svg'),taDraw);upd11();onShow.npertasa=u11;
 
@@ -1065,15 +1082,18 @@ function upd12(){
   $('#vn-k').innerHTML=`<div class="kpi"><small>VAN correcto</small><b style="color:${van>=0?'var(--g)':'var(--ac)'}">${f('cur2',van)}</b><code>=B1+VNA(${fx(r*100)}%; B2:B6)</code></div><div class="kpi"><small>TIR</small><b>${isFinite(tir)?f('pct2',tir):'#¡NUM!'}</b><code>=TIR(B1:B6)</code></div>`+(bad?`<div class="kpi" style="grid-column:1/-1;border-color:var(--ac)"><small>Error común: =VNA(${fx(r*100)}%; B1:B6)</small><b style="color:var(--ac)">${f('cur2',wrong)}</b><code>Descuenta también el año 0: subestima el VAN en ${f('cur2',van-wrong)}</code></div>`:'');
   $('#vn-n').innerHTML=!isFinite(tir)?'Con estos flujos no hay una TIR (el VAN no cruza el cero).':van>=0?`VAN positivo: con ${NF.d2.format(r*100)} % el proyecto <b style="color:var(--g)">crea valor</b>. Conviene mientras tu tasa sea menor que la TIR (${f('pct2',tir)}).`:`VAN negativo: con ${NF.d2.format(r*100)} % el proyecto <b style="color:var(--ac)">destruye valor</b>. Tu tasa supera la TIR (${f('pct2',tir)}).`;
   const svg=$('#vn-svg'),Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;
-  const L=74,R=20,T=24,B=40,pw=Wd-L-R,ph=H-T-B,rates=Array.from({length:81},(_,i)=>i*.005),vals=rates.map(x=>FL[0]+VNA(x,FL.slice(1)));
+  const L=90,R=20,T=24,B=54,pw=Wd-L-R,ph=H-T-B,rates=Array.from({length:81},(_,i)=>i*.005),vals=rates.map(x=>FL[0]+VNA(x,FL.slice(1)));
   const ymax=nice(Math.max(...vals.map(Math.abs),1)),X=x=>L+pw*x/.4,Y=v=>T+ph/2-ph/2*v/ymax;let o='';
   for(let i=-2;i<=2;i++){const v=ymax*i/2,y=Y(v);o+=`<line x1="${L}" x2="${Wd-R}" y1="${y}" y2="${y}" stroke="${i?'var(--ln)':'var(--mut)'}" stroke-width="${i?1:2}"/><text x="${L-6}" y="${y+5}" text-anchor="end">${short(v)}</text>`}
-  for(let i=0;i<=8;i++)o+=`<text x="${X(i*.05)}" y="${H-14}" text-anchor="middle">${i*5}%</text>`;
+  for(let i=0;i<=8;i++)o+=`<text x="${X(i*.05)}" y="${H-30}" text-anchor="middle">${i*5}%</text>`;
   const cpts=rates.map((x,i)=>X(x)+','+Y(Math.max(-ymax,Math.min(ymax,vals[i])))).join(' ');
-  o+=`<polygon points="${X(0)},${Y(0)} ${cpts} ${X(.4)},${Y(0)}" fill="url(#aG)" opacity=".8"/><polyline points="${cpts}" fill="none" stroke="#4ade80" color="#4ade80" stroke-width="4" stroke-linecap="round"/>`;
+  const pp=rates.map((x,i)=>X(x)+','+Y(Math.max(0,Math.min(ymax,vals[i])))).join(' '),pn=rates.map((x,i)=>X(x)+','+Y(Math.min(0,Math.max(-ymax,vals[i])))).join(' ');
+  o+=`<polygon points="${X(0)},${Y(0)} ${pp} ${X(.4)},${Y(0)}" fill="url(#aG)"/><polygon points="${X(0)},${Y(0)} ${pn} ${X(.4)},${Y(0)}" fill="#ff8a4c" opacity=".18"/>`;
+  o+=`<polygon points="0,0" fill="none"/><polyline points="${cpts}" fill="none" stroke="#4ade80" color="#4ade80" stroke-width="4" stroke-linecap="round"/>`;
   if(isFinite(tir)&&tir>=0&&tir<=.4)o+=`<circle cx="${X(tir)}" cy="${Y(0)}" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="${X(tir)}" y="${Y(0)+28}" text-anchor="middle" font-weight="700">TIR ${f('pct',tir)}</text>`;
   o+=`<line x1="${X(r)}" x2="${X(r)}" y1="${T}" y2="${T+ph}" stroke="var(--ac)" stroke-dasharray="6 4" stroke-width="2"/><circle cx="${X(r)}" cy="${Y(Math.max(-ymax,Math.min(ymax,van)))}" r="7" fill="var(--ac)"/><text x="${X(r)+10}" y="${Y(Math.max(-ymax,Math.min(ymax,van)))-10}" font-weight="700" style="fill:var(--ac)">VAN ${short(van)}</text>`;
-  o+=`<text x="${L+6}" y="${T+14}" style="fill:var(--mut)">VAN según la tasa de descuento</text>`;
+  o+=note(Wd-R-6,Y(0)-14,'▲ Arriba de 0: el proyecto CONVIENE','end','#4ade80')+note(Wd-R-6,Y(0)+26,'▼ Abajo de 0: NO conviene','end','#ff8a4c');
+  o+=yTit('VAN: ganancia en dinero de hoy',T,ph)+xTit('Tasa de descuento (lo que te pide tu dinero)',L+pw/2,H-6);
   svg.innerHTML=o;
 }
 $('#vn-r').oninput=upd12;
